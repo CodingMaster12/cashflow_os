@@ -9,8 +9,8 @@ Built so far:
 | Landing page | Done |
 | Demo (`/demo`) | All nine screens work on made-up data kept in the visitor's browser |
 | Forecast engine | Done in Python (for real businesses) and TypeScript (for the demo), checked against the same cases |
-| Accounts, business setup, team invites, audit log | Work locally. Off unless a sign-in service is configured |
-| Saving imports, invoices, forecasts and scenarios to an account | Not built. Waiting on the choice of hosted database |
+| Accounts, business setup, team invites, audit log | Work locally. The Neon database is ready; the API is not hosted yet, so they are off on the live site |
+| Saving imports, invoices, forecasts and scenarios to an account | Not built yet |
 
 ## Run the site and the demo
 
@@ -40,7 +40,21 @@ Needs Docker, Python 3.13 and [uv](https://docs.astral.sh/uv/). `scripts/setup.s
 cd services/api && uv sync && uv run alembic upgrade head && uv run uvicorn app.main:app --port 8000
 ```
 
-Then start the site as above. Emails arrive in the local mailbox at http://localhost:54324.
+Then start the site as above, in Chrome, Edge or Firefox: Safari refuses secure cookies on a plain `http://localhost` address. Emails arrive in the local mailbox at http://localhost:54324.
+
+The local sign-in service (`infra/auth`) stands in for Neon's. It runs the same open-source library, so you need no Neon account to work on this, and tests never touch real users.
+
+If you ran an older version of this project, delete `.env` and `apps/web/.env.local` before running `scripts/setup.sh`. The local database starts empty.
+
+## Put accounts online
+
+The database and sign-in run on [Neon](https://neon.com). `.env.example` explains each setting.
+
+1. Set up the database. As the owner, run `uv run alembic upgrade head` in `services/api` against Neon's direct address. On a new project, first create the API's role: `create role cashflow_api login password '...' nosuperuser nocreatedb nocreaterole nobypassrls;`
+2. In the Neon Console, reset the password of `cashflow_api` and copy its pooled address.
+3. Host `services/api` anywhere that runs Python. It needs `DATABASE_URL`, `NEON_AUTH_BASE_URL` and `SITE_URL`. Never give it the owner's address.
+4. Give the site `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET`, `API_URL` and `SITE_URL`. Accounts stay off until the first three are set.
+5. In Neon's Auth settings, require email verification by code, add the site's address as a trusted domain, turn off localhost, and connect your own email sender. Neon's shared sender is for testing only.
 
 ## Tests
 
@@ -58,7 +72,8 @@ Then start the site as above. Emails arrive in the local mailbox at http://local
 
 - `apps/web`: Next.js. `src/landing` is the canvas scene, `src/demo` the demo, `src/app/app` the signed-in app.
 - `services/api`: FastAPI and Postgres. Each table refuses rows from other businesses, using row-level security and a database role that cannot bypass it. The audit log is written by database triggers, and the API has no permission to edit it.
-- `infra`: local database, sign-in service and mailbox.
+- Sign-in: Neon Auth. The session sits in cookies that page scripts cannot read. `src/proxy.ts` checks it on every private page and passes a 15-minute token to the API, which verifies the signature and refuses unconfirmed emails.
+- `infra`: local database and stand-in sign-in service.
 - `mockup`: the approved design study.
 
 ## Forecast rules
@@ -75,5 +90,5 @@ Then start the site as above. Emails arrive in the local mailbox at http://local
 - The demo's "today" is fixed at January 4, 2027, so its numbers match the landing page.
 - Demo changes stay in one browser. Clearing site data removes them.
 - No rate limiting beyond the sign-in service's own, and no account deletion yet.
-- Real sign-up emails need an email provider.
+- Real sign-up emails need your own email provider connected in Neon.
 - The forecast is an estimate for planning, not accounting, tax, lending, legal or investment advice.

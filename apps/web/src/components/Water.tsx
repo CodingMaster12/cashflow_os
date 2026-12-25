@@ -9,6 +9,9 @@ type Props = { tone: Tone; level?: number; cash?: Mark; reserve?: Mark; person?:
 /** Share of the screen height, 0 at the bottom and 1 at the top, turned into a position. */
 const yOf = (at: number, h: number) => h * (.9 - Math.max(-.04, Math.min(1, at)) * .72);
 
+/** Frames the dots need to come to rest in a still picture. */
+const SETTLE = 12;
+
 /** The full-screen water behind sign-in and setup. Decoration only: the form says everything it shows. */
 export function Water(props: Props) {
   const now = useRef(props), stage = useRef<Stage | null>(null), tags = useRef<HTMLDivElement>(null);
@@ -21,14 +24,20 @@ export function Water(props: Props) {
     try { s = createStage(canvas, { still: calm.matches, dot: 1 }); } catch (e) { console.error(e); }
     if (!s) { canvas.remove(); document.body.classList.add("no-gl"); return () => { document.body.classList.remove("no-gl"); }; }
     stage.current = s; s.resize();
-    let frame = 0, prev = 0, slow = 16, step = 0;
+    let frame = 0, prev = 0, slow = 16, step = 0, shown = "", drawn = 0;
     const born = performance.now();
     const loop = (t: number) => {
       frame = requestAnimationFrame(loop);
-      if (document.hidden || (calm.matches && t - prev < 200)) return;
+      if (document.hidden || (calm.matches && t - prev < 100)) return;
       const gap = t - prev; prev = t;
       if (!calm.matches && gap < 400 && t - born > 3000) { slow = slow * .97 + gap * .03; if (slow > 30 && step < 2) { slow = 16; s.quality(++step); } }
       const { W, H } = s.size(), p = now.current, small = W < 760;
+      if (calm.matches) {
+        // A still picture: let the dots settle, then rest until something changes.
+        const key = JSON.stringify([p, W, H]);
+        if (key !== shown) { shown = key; drawn = 0; }
+        if (drawn++ >= SETTLE) return;
+      } else shown = "";
       const y = p.level === undefined ? H * (small ? .3 : .6) : yOf(p.level, H), r = p.reserve ? yOf(p.reserve.at, H) : H * 2;
       const unit = small ? Math.min(H * .098, W * .17) : Math.min(H * .22, W * .14);
       s.state.level = () => y; s.state.calm = 1e5; s.state.cut = small ? -1.95 : -2.4;

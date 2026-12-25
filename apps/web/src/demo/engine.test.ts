@@ -54,8 +54,8 @@ it("reads and shows money without arithmetic", () => {
   expect(["24000.00", "-1250.50", "999999999999.99"].map(v => showMoney(v))).toEqual(["$24,000", "−$1,250.50", "$999,999,999,999.99"]);
 });
 it("only ever sends people to our own pages", () => {
-  for (const bad of ["//evil.com", "https://evil.com/app", "/\\evil.com", "/app/../x", "/app?x=1", undefined, ["/app"]]) expect(nextPath(bad, "http://localhost:3000")).toBe("/app/overview");
-  expect(nextPath("http://localhost:3000/invite/ab-_1", "http://localhost:3000")).toBe("/invite/ab-_1");
+  for (const bad of ["//evil.com", "https://evil.com/app", "/\\evil.com", "/app/../x", "/app?x=1", "http://localhost:3000/invite/ab", undefined, ["/app"]]) expect(nextPath(bad)).toBe("/app/overview");
+  expect(nextPath("/invite/ab-_1")).toBe("/invite/ab-_1");
 });
 
 describe("cases shared with the Python engine", () => {

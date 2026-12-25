@@ -1,9 +1,9 @@
 import "server-only";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import type { components } from "./api-types";
-import { supabase } from "./auth";
+import { TOKEN_HEADER } from "./auth";
 
 type S = components["schemas"];
 export type Business = S["BusinessOut"];
@@ -22,7 +22,7 @@ export class ApiError extends Error {
 
 /** Calls the API as the signed-in user. The token goes server to server and never reaches the browser. */
 export async function api<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
-  const token = (await (await supabase()).auth.getSession()).data.session?.access_token;
+  const token = (await headers()).get(TOKEN_HEADER);
   if (!token) redirect("/login");
   let r: Response;
   try {

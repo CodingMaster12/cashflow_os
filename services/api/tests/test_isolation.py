@@ -2,12 +2,14 @@
 import time
 from uuid import UUID, uuid4
 
+import jwt
 import pytest
-from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.db import engine
 from app.main import app
 from tests.conftest import token
@@ -94,9 +96,17 @@ def test_owner_who_left_cannot_walk_back_in(person):
 
 def test_bad_tokens_are_refused(client):
     uid, mail = uuid4(), "a@example.com"
-    bad = [token(uid, mail, key=ec.generate_private_key(ec.SECP256R1())), token(uid, mail, exp=int(time.time()) - 60), token(uid, mail, aud="other"),
-           token(uid, mail, iss="https://evil.example"), token(uid, mail, role="anon"), token(uid, mail, is_anonymous=True), "junk",
+    good = jwt.decode(token(uid, mail), options={"verify_signature": False})
+    bad = [token(uid, mail, key=Ed25519PrivateKey.generate()), token(uid, mail, exp=int(time.time()) - 60), token(uid, mail, aud="other"),
+           token(uid, mail, iss="https://evil.example"), token(uid, mail, role="anon"), token(uid, mail, emailVerified=False), token(uid, mail, emailVerified="true"),
+           token(uid, mail, banned=True), jwt.encode(good, "a-shared-secret-that-is-long-enough", algorithm="HS256"), "junk",
            "eyJhbGciOiJub25lIn0.eyJzdWIiOiJ4In0."]
     for t in bad:
         assert client.get("/me", headers={"authorization": f"Bearer {t}"}).status_code == 401
     assert client.get("/me").status_code == 401
+
+
+def test_neon_token_details():
+    s = settings().model_copy(update={"neon_auth_base_url": "https://ep-x.neonauth.example/neondb/auth/"})
+    assert s.issuer == "https://ep-x.neonauth.example"
+    assert s.jwks_url == "https://ep-x.neonauth.example/neondb/auth/.well-known/jwks.json"

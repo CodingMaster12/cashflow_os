@@ -1,0 +1,1 @@
+{"name":"local-auth","private":true,"type":"module","engines":{"node":">=22"},"dependencies":{"better-auth":"1.7.32","nodemailer":"11.2.0","pg":"8.23.1"}}

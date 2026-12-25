@@ -36,3 +36,22 @@ jobs:
         working-directory: services/api
       - run: uv run ruff check . && uv run mypy app && uv run pytest -q
         working-directory: services/api
+  accounts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: apps/web/package-lock.json }
+      - uses: astral-sh/setup-uv@v6
+      - run: ./scripts/setup.sh && docker compose up -d --build --wait
+      - run: uv sync --locked && uv run alembic upgrade head
+        working-directory: services/api
+      - run: npm ci && npm run build && npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - name: Sign up, invite, reset a password
+        run: |
+          (cd services/api && uv run uvicorn app.main:app --port 8000) &
+          (cd apps/web && npx next start -p 3000) &
+          timeout 60 bash -c 'until curl -sf localhost:3000 > /dev/null && curl -sf localhost:8000/health > /dev/null; do sleep 1; done'
+          cd apps/web && npx playwright test accounts --workers 1 --trace off

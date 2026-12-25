@@ -4,24 +4,34 @@ import { expect, test, type Page } from "@playwright/test";
 const MAIL = "http://localhost:54324/api/v1", PASSWORD = "correct horse battery";
 const address = (who: string) => `${who}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
 
-async function emailedLink(to: string, subject: RegExp) {
+async function emailed(to: string, subject: RegExp, find: RegExp) {
   for (let i = 0; i < 40; i++) {
     const { messages } = await (await fetch(`${MAIL}/search?query=${encodeURIComponent(`to:${to}`)}`)).json();
-    const m = messages.find((x: { Subject: string }) => subject.test(x.Subject));
-    if (m) return /href="([^"]+)"/.exec((await (await fetch(`${MAIL}/message/${m.ID}`)).json()).HTML)![1].replaceAll("&amp;", "&");
+    const m = messages.find((x: { Subject: string }) => subject.test(x.Subject)); // Newest first.
+    if (m) {
+      const { HTML, Text } = await (await fetch(`${MAIL}/message/${m.ID}`)).json();
+      return find.exec(HTML || Text)![1].replaceAll("&amp;", "&");
+    }
     await new Promise(r => setTimeout(r, 250));
   }
   throw new Error(`No email to ${to}`);
 }
+const emailedLink = (to: string, subject: RegExp) => emailed(to, subject, /href="([^"]+)"/);
+const emailedCode = (to: string, subject: RegExp) => emailed(to, subject, /\b(\d{6})\b/);
+const otherThan = (code: string) => (code === "000000" ? "111111" : "000000");
 
-async function signUp(page: Page, name: string, email: string, from = "/signup") {
+async function fillSignUp(page: Page, name: string, email: string, from = "/signup") {
   await page.goto(from);
   await page.getByLabel("Your name").fill(name);
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
-  await page.goto(await emailedLink(email, /Confirm/));
+}
+
+async function signUp(page: Page, name: string, email: string, from?: string) {
+  await fillSignUp(page, name, email, from);
+  await page.getByLabel("6-digit code").fill(await emailedCode(email, /Verify/));
   await page.getByRole("button", { name: "Confirm email" }).click();
 }
 
@@ -69,25 +79,62 @@ test("sign up, set up, invite a viewer who cannot change anything", async ({ pag
   expect(errors).toEqual([]);
 });
 
-test("reset a password; private pages need a login; links only go home", async ({ page }) => {
+test("reset a password; private pages need a login; links only go home", async ({ page, browser }) => {
   await page.goto("/app/settings");
   await expect(page).toHaveURL(/login\?next=/);
   const email = address("rey");
   await signUp(page, "Rey", email, "/signup?next=//evil.example");
   await expect(page).toHaveURL(/localhost:\d+\/onboarding/);
-  await page.getByRole("button", { name: "Log out" }).click();
-  await page.getByRole("link", { name: "Forgot your password?" }).click();
-  await expect(page.getByRole("heading", { name: "Reset your password" })).toBeVisible();
-  await page.getByLabel("Email").fill(email);
-  await page.getByRole("button", { name: "Email me a link" }).click();
-  await page.goto(await emailedLink(email, /Reset/));
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByLabel("New password", { exact: true }).fill("a brand new password");
-  await page.getByRole("button", { name: "Save password" }).click();
-  await expect(page).toHaveURL(/onboarding/);
-  await page.getByRole("button", { name: "Log out" }).click();
+
+  const other = await (await browser.newContext()).newPage();
+  await other.goto("/login");
+  await other.getByRole("link", { name: "Forgot your password?" }).click();
+  await expect(other.getByRole("heading", { name: "Reset your password" })).toBeVisible();
+  await other.getByLabel("Email").fill(email);
+  await other.getByRole("button", { name: "Email me a code" }).click();
+  await other.getByRole("button", { name: "Save password" }).click();
+  await expect(other.getByText("Enter the 6 digits from the email.")).toBeVisible();
+  const code = await emailedCode(email, /Reset/);
+  await other.getByLabel("New password", { exact: true }).fill("a brand new password");
+  await other.getByLabel("6-digit code").fill(otherThan(code));
+  await other.getByRole("button", { name: "Save password" }).click();
+  await expect(other.getByText("That code is wrong or has expired.")).toBeVisible();
+  await other.getByLabel("6-digit code").fill(code);
+  await other.getByRole("button", { name: "Save password" }).click();
+  await expect(other).toHaveURL(/onboarding/);
+
+  await page.goto("/onboarding"); // The first browser is logged out by the reset.
+  await expect(page).toHaveURL(/login/);
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Log in" }).click();
   await expect(page.getByText("That email and password do not match.")).toBeVisible();
+});
+
+test("no way in without the code, and log out means out", async ({ page, context }) => {
+  const email = address("sky");
+  await fillSignUp(page, "Sky", email);
+  await page.goto("/app/overview");
+  await expect(page).toHaveURL(/login/);
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+  await page.getByRole("button", { name: "Log in" }).click();
+  await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
+  await page.getByRole("button", { name: "Send a new code" }).click();
+  await expect(page.getByText("Sent again.")).toBeVisible();
+  const code = await emailedCode(email, /Verify/);
+  await page.getByLabel("6-digit code").fill(`${code.slice(0, 3)} ${code.slice(3)}`);
+  await page.getByRole("button", { name: "Confirm email" }).click();
+  await expect(page).toHaveURL(/onboarding/);
+
+  const saved = await context.cookies();
+  expect(saved.filter(c => c.name.includes("session")).every(c => c.httpOnly && c.secure)).toBe(true);
+  await page.getByRole("button", { name: "Log out" }).click();
+  await expect(page).toHaveURL(/login/);
+  await context.addCookies(saved); // A copied cookie is dead too.
+  await page.goto("/onboarding");
+  await expect(page).toHaveURL(/login/);
+  // A made-up token header is thrown away before any page sees it.
+  const r = await page.request.get("/app/overview", { headers: { "x-cashflow-token": "forged" }, maxRedirects: 0 });
+  expect(r.status()).toBe(307);
 });
