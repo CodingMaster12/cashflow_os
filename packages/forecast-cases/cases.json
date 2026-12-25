@@ -1,0 +1,831 @@
+[
+ {
+  "name": "10,000 plus 2,500 minus 3,000 is 9,500",
+  "today": "2027-01-04",
+  "weekStart": 1,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [],
+  "items": [
+   {
+    "id": "a",
+    "direction": "in",
+    "kind": "invoice",
+    "amount": 250000,
+    "date": "2027-01-12",
+    "status": "expected",
+    "categoryId": "receipts",
+    "repeat": "none",
+    "until": null,
+    "paid": 0
+   },
+   {
+    "id": "b",
+    "direction": "out",
+    "kind": "bill",
+    "amount": 300000,
+    "date": "2027-01-12",
+    "status": "expected",
+    "categoryId": "materials",
+    "repeat": "none",
+    "until": null,
+    "paid": 0
+   }
+  ],
+  "assume": {
+   "delayDays": 0,
+   "pct": {},
+   "extras": [],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1000000,
+    950000,
+    950000,
+    950000,
+    950000,
+    950000,
+    950000,
+    950000,
+    950000,
+    950000,
+    950000,
+    950000,
+    950000
+   ],
+   "late": []
+  }
+ },
+ {
+  "name": "a paid invoice counts once, as the bank row",
+  "today": "2027-01-04",
+  "weekStart": 1,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [
+   {
+    "date": "2027-01-04",
+    "amount": 120000,
+    "excluded": false
+   }
+  ],
+  "items": [
+   {
+    "id": "a",
+    "direction": "in",
+    "kind": "invoice",
+    "amount": 120000,
+    "date": "2027-01-12",
+    "status": "paid",
+    "categoryId": "receipts",
+    "repeat": "none",
+    "until": null,
+    "paid": 120000
+   }
+  ],
+  "assume": {
+   "delayDays": 0,
+   "pct": {},
+   "extras": [],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000
+   ],
+   "late": []
+  }
+ },
+ {
+  "name": "an excluded bank row does not count",
+  "today": "2027-01-04",
+  "weekStart": 1,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [
+   {
+    "date": "2027-01-04",
+    "amount": 120000,
+    "excluded": true
+   }
+  ],
+  "items": [],
+  "assume": {
+   "delayDays": 0,
+   "pct": {},
+   "extras": [],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000
+   ],
+   "late": []
+  }
+ },
+ {
+  "name": "a bank row on the opening date is already in the balance",
+  "today": "2027-01-04",
+  "weekStart": 1,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [
+   {
+    "date": "2027-01-03",
+    "amount": 120000,
+    "excluded": false
+   }
+  ],
+  "items": [],
+  "assume": {
+   "delayDays": 0,
+   "pct": {},
+   "extras": [],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000
+   ],
+   "late": []
+  }
+ },
+ {
+  "name": "only what is left of a part-paid invoice counts",
+  "today": "2027-01-04",
+  "weekStart": 1,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [],
+  "items": [
+   {
+    "id": "a",
+    "direction": "in",
+    "kind": "invoice",
+    "amount": 120000,
+    "date": "2027-01-12",
+    "status": "expected",
+    "categoryId": "receipts",
+    "repeat": "none",
+    "until": null,
+    "paid": 50000
+   }
+  ],
+  "assume": {
+   "delayDays": 0,
+   "pct": {},
+   "extras": [],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1000000,
+    1070000,
+    1070000,
+    1070000,
+    1070000,
+    1070000,
+    1070000,
+    1070000,
+    1070000,
+    1070000,
+    1070000,
+    1070000,
+    1070000
+   ],
+   "late": []
+  }
+ },
+ {
+  "name": "drafts and cancelled items do not count",
+  "today": "2027-01-04",
+  "weekStart": 1,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [],
+  "items": [
+   {
+    "id": "a",
+    "direction": "in",
+    "kind": "invoice",
+    "amount": 120000,
+    "date": "2027-01-12",
+    "status": "draft",
+    "categoryId": "receipts",
+    "repeat": "none",
+    "until": null,
+    "paid": 0
+   },
+   {
+    "id": "b",
+    "direction": "in",
+    "kind": "invoice",
+    "amount": 120000,
+    "date": "2027-01-12",
+    "status": "cancelled",
+    "categoryId": "receipts",
+    "repeat": "none",
+    "until": null,
+    "paid": 0
+   }
+  ],
+  "assume": {
+   "delayDays": 0,
+   "pct": {},
+   "extras": [],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000
+   ],
+   "late": []
+  }
+ },
+ {
+  "name": "a monthly bill on the 31st keeps to month ends",
+  "today": "2027-01-04",
+  "weekStart": 1,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [],
+  "items": [
+   {
+    "id": "a",
+    "direction": "out",
+    "kind": "bill",
+    "amount": 50000,
+    "date": "2027-01-31",
+    "status": "expected",
+    "categoryId": "rent",
+    "repeat": "monthly",
+    "until": null,
+    "paid": 0
+   }
+  ],
+  "assume": {
+   "delayDays": 0,
+   "pct": {},
+   "extras": [],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1000000,
+    1000000,
+    1000000,
+    950000,
+    950000,
+    950000,
+    950000,
+    900000,
+    900000,
+    900000,
+    900000,
+    900000,
+    850000
+   ],
+   "late": []
+  }
+ },
+ {
+  "name": "a repeating item stops on its last day",
+  "today": "2027-01-04",
+  "weekStart": 1,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [],
+  "items": [
+   {
+    "id": "a",
+    "direction": "in",
+    "kind": "income",
+    "amount": 100,
+    "date": "2027-01-08",
+    "status": "expected",
+    "categoryId": "receipts",
+    "repeat": "weekly",
+    "until": "2027-01-22",
+    "paid": 0
+   }
+  ],
+  "assume": {
+   "delayDays": 0,
+   "pct": {},
+   "extras": [],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1000100,
+    1000200,
+    1000300,
+    1000300,
+    1000300,
+    1000300,
+    1000300,
+    1000300,
+    1000300,
+    1000300,
+    1000300,
+    1000300,
+    1000300
+   ],
+   "late": []
+  }
+ },
+ {
+  "name": "an item past its date is left out and reported",
+  "today": "2027-01-04",
+  "weekStart": 1,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [],
+  "items": [
+   {
+    "id": "a",
+    "direction": "in",
+    "kind": "invoice",
+    "amount": 120000,
+    "date": "2027-01-03",
+    "status": "expected",
+    "categoryId": "receipts",
+    "repeat": "none",
+    "until": null,
+    "paid": 0
+   }
+  ],
+  "assume": {
+   "delayDays": 0,
+   "pct": {},
+   "extras": [],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000
+   ],
+   "late": [
+    "a"
+   ]
+  }
+ },
+ {
+  "name": "cash can go negative",
+  "today": "2027-01-04",
+  "weekStart": 1,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [],
+  "items": [
+   {
+    "id": "a",
+    "direction": "out",
+    "kind": "bill",
+    "amount": 1500000,
+    "date": "2027-01-12",
+    "status": "expected",
+    "categoryId": "receipts",
+    "repeat": "none",
+    "until": null,
+    "paid": 0
+   }
+  ],
+  "assume": {
+   "delayDays": 0,
+   "pct": {},
+   "extras": [],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1000000,
+    -500000,
+    -500000,
+    -500000,
+    -500000,
+    -500000,
+    -500000,
+    -500000,
+    -500000,
+    -500000,
+    -500000,
+    -500000,
+    -500000
+   ],
+   "late": []
+  }
+ },
+ {
+  "name": "a Sunday belongs to the first week when weeks start on Monday",
+  "today": "2027-01-04",
+  "weekStart": 1,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [],
+  "items": [
+   {
+    "id": "a",
+    "direction": "in",
+    "kind": "invoice",
+    "amount": 120000,
+    "date": "2027-01-10",
+    "status": "expected",
+    "categoryId": "receipts",
+    "repeat": "none",
+    "until": null,
+    "paid": 0
+   }
+  ],
+  "assume": {
+   "delayDays": 0,
+   "pct": {},
+   "extras": [],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000
+   ],
+   "late": []
+  }
+ },
+ {
+  "name": "the same Sunday starts week two when weeks start on Sunday",
+  "today": "2027-01-04",
+  "weekStart": 7,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [],
+  "items": [
+   {
+    "id": "a",
+    "direction": "in",
+    "kind": "invoice",
+    "amount": 120000,
+    "date": "2027-01-10",
+    "status": "expected",
+    "categoryId": "receipts",
+    "repeat": "none",
+    "until": null,
+    "paid": 0
+   }
+  ],
+  "assume": {
+   "delayDays": 0,
+   "pct": {},
+   "extras": [],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1000000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000
+   ],
+   "late": []
+  }
+ },
+ {
+  "name": "invoices 14 days late",
+  "today": "2027-01-04",
+  "weekStart": 1,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [],
+  "items": [
+   {
+    "id": "a",
+    "direction": "in",
+    "kind": "invoice",
+    "amount": 120000,
+    "date": "2027-01-12",
+    "status": "expected",
+    "categoryId": "receipts",
+    "repeat": "none",
+    "until": null,
+    "paid": 0
+   },
+   {
+    "id": "b",
+    "direction": "out",
+    "kind": "bill",
+    "amount": 1000,
+    "date": "2027-01-12",
+    "status": "expected",
+    "categoryId": "receipts",
+    "repeat": "none",
+    "until": null,
+    "paid": 0
+   }
+  ],
+  "assume": {
+   "delayDays": 14,
+   "pct": {},
+   "extras": [],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1000000,
+    999000,
+    999000,
+    1119000,
+    1119000,
+    1119000,
+    1119000,
+    1119000,
+    1119000,
+    1119000,
+    1119000,
+    1119000,
+    1119000
+   ],
+   "late": []
+  }
+ },
+ {
+  "name": "a payment pulled earlier than today lands today",
+  "today": "2027-01-04",
+  "weekStart": 1,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [],
+  "items": [
+   {
+    "id": "a",
+    "direction": "in",
+    "kind": "invoice",
+    "amount": 120000,
+    "date": "2027-01-08",
+    "status": "expected",
+    "categoryId": "receipts",
+    "repeat": "none",
+    "until": null,
+    "paid": 0
+   }
+  ],
+  "assume": {
+   "delayDays": -14,
+   "pct": {},
+   "extras": [],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000,
+    1120000
+   ],
+   "late": []
+  }
+ },
+ {
+  "name": "a percentage rounds half a cent away from zero",
+  "today": "2027-01-04",
+  "weekStart": 1,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [],
+  "items": [
+   {
+    "id": "a",
+    "direction": "in",
+    "kind": "invoice",
+    "amount": 105,
+    "date": "2027-01-12",
+    "status": "expected",
+    "categoryId": "receipts",
+    "repeat": "none",
+    "until": null,
+    "paid": 0
+   },
+   {
+    "id": "b",
+    "direction": "out",
+    "kind": "bill",
+    "amount": 105,
+    "date": "2027-01-19",
+    "status": "expected",
+    "categoryId": "materials",
+    "repeat": "none",
+    "until": null,
+    "paid": 0
+   }
+  ],
+  "assume": {
+   "delayDays": 0,
+   "pct": {
+    "receipts": 10,
+    "materials": 10
+   },
+   "extras": [],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1000000,
+    1000116,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000
+   ],
+   "late": []
+  }
+ },
+ {
+  "name": "a purchase added to a scenario",
+  "today": "2027-01-04",
+  "weekStart": 1,
+  "reserve": 800000,
+  "opening": {
+   "amount": 1000000,
+   "asOf": "2027-01-03"
+  },
+  "txns": [],
+  "items": [],
+  "assume": {
+   "delayDays": 0,
+   "pct": {},
+   "extras": [
+    {
+     "direction": "out",
+     "amount": 600000,
+     "date": "2027-02-15",
+     "repeat": "none"
+    },
+    {
+     "direction": "out",
+     "amount": 74500,
+     "date": "2027-03-15",
+     "repeat": "monthly"
+    }
+   ],
+   "reserve": null
+  },
+  "expect": {
+   "closing": [
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    1000000,
+    400000,
+    400000,
+    400000,
+    400000,
+    325500,
+    325500,
+    325500
+   ],
+   "late": []
+  }
+ }
+]

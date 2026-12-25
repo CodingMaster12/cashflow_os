@@ -5,3 +5,9 @@ node_modules/
 !.env.example
 __pycache__/
 .venv/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
