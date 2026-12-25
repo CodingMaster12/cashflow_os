@@ -40,7 +40,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     yield
 
 
-app = FastAPI(title="CashFlow OS API", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="CashFlow OS API", version="0.1.0", lifespan=lifespan, openapi_url=None)  # Only our own site calls this, so no public docs page.
 app.include_router(businesses.router)
 app.include_router(team.router)
 
