@@ -1,20 +1,28 @@
 "use client";
 import Link from "next/link";
-import { confirmLink, forgot, logIn, resend, setPassword, signUp } from "@/app/actions/auth";
+import { confirmEmail, forgot, logIn, resend, resetPassword, signUp } from "@/app/actions/auth";
 import { Field, Password, Say, Submit, useForm } from "./ui";
 
 const to = (path: string, next: string) => (next === "/app/overview" ? path : `${path}?next=${encodeURIComponent(next)}`);
 
+const Code = ({ error }: { error?: string }) => <Field label="6-digit code" name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={12} autoFocus error={error} />;
+
 function CheckInbox({ email, next }: { email: string; next: string }) {
-  const { state, pending, form } = useForm(resend);
+  const { state, pending, form } = useForm(confirmEmail), again = useForm(resend);
   return (
     <>
       <h1>Check your email</h1>
-      <p>We sent a link to <b className="break-all">{email}</b>. Open it to finish signing up. It works for an hour.</p>
-      <form {...form} className="contents">
+      <p>We sent a code to <b className="break-all">{email}</b>. It works for 5 minutes.</p>
+      <form {...form} className="grid gap-4">
         <input type="hidden" name="email" value={email} /><input type="hidden" name="next" value={next} />
+        <Code error={state.fields?.code} />
         <Say state={state} />
-        <Submit pending={pending} busy="Sending…" line>Send it again</Submit>
+        <Submit pending={pending} busy="Checking…">Confirm email</Submit>
+      </form>
+      <form {...again.form} className="contents">
+        <input type="hidden" name="email" value={email} />
+        <Say state={again.state} />
+        <Submit pending={again.pending} busy="Sending…" line>Send a new code</Submit>
       </form>
       <p className="hint">Nothing there? Look in spam. If you already have an account, <Link href={to("/login", next)}>log in</Link> instead.</p>
     </>
@@ -60,46 +68,39 @@ export function LogIn({ next }: { next: string }) {
 
 export function Forgot() {
   const { state, pending, form } = useForm(forgot);
-  if (state.sent) return <><h1>Check your email</h1><p>If <b className="break-all">{state.sent}</b> has an account, a reset link is on its way. It works for an hour.</p><p><Link href="/login">Back to log in</Link></p></>;
+  if (state.sent) return <NewPassword email={state.sent} />;
   return (
     <>
       <h1>Reset your password</h1>
       <form {...form} className="grid gap-4">
         <Field label="Email" name="email" type="email" autoComplete="email" error={state.fields?.email} />
         <Say state={state} />
-        <Submit pending={pending} busy="Sending…">Email me a link</Submit>
+        <Submit pending={pending} busy="Sending…">Email me a code</Submit>
       </form>
       <p><Link href="/login">Back to log in</Link></p>
     </>
   );
 }
 
-/** A button, not an automatic redirect: mail scanners open links, and each link only works once. */
-export function Confirm({ token, type, next }: { token: string; type: string; next: string }) {
-  const { state, pending, form } = useForm(confirmLink), reset = type === "recovery";
-  if (state.error) return <><h1>That link is used up</h1><p>{state.error}</p><Link className="btn" href={reset ? "/forgot" : "/login"}>{reset ? "Get a new link" : "Log in to get a new link"}</Link></>;
-  return (
-    <>
-      <h1>{reset ? "Set a new password" : "One more click"}</h1>
-      <p>{reset ? "Continue to choose a new password." : "Confirm this is your email address and you are in."}</p>
-      <form {...form} className="contents">
-        <input type="hidden" name="token_hash" value={token} /><input type="hidden" name="type" value={type} /><input type="hidden" name="next" value={next} />
-        <Submit pending={pending} busy="Checking…">{reset ? "Continue" : "Confirm email"}</Submit>
-      </form>
-    </>
-  );
-}
-
-export function NewPassword() {
-  const { state, pending, form } = useForm(setPassword);
+function NewPassword({ email }: { email: string }) {
+  const { state, pending, form } = useForm(resetPassword), again = useForm(forgot);
   return (
     <>
       <h1>Choose a new password</h1>
+      <p>If <b className="break-all">{email}</b> has an account, a code is on its way. It works for 5 minutes.</p>
       <form {...form} className="grid gap-4">
+        <input type="hidden" name="email" value={email} />
+        <Code error={state.fields?.code} />
         <Password label="New password" fresh hint="At least 10 characters. Your other devices will be logged out." error={state.fields?.password} />
         <Say state={state} />
         <Submit pending={pending}>Save password</Submit>
       </form>
+      <form {...again.form} className="contents">
+        <input type="hidden" name="email" value={email} />
+        <Say state={again.state.sent ? { ok: "Sent again. It can take a minute to arrive." } : again.state} />
+        <Submit pending={again.pending} busy="Sending…" line>Send a new code</Submit>
+      </form>
+      <p><Link href="/login">Back to log in</Link></p>
     </>
   );
 }

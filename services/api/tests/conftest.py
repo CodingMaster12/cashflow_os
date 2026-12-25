@@ -10,7 +10,7 @@ import jwt
 import pytest
 from alembic import command
 from alembic.config import Config
-from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, make_url, text
 
@@ -19,7 +19,7 @@ from app.core.config import migration_url, settings
 
 NAME = f"cashflow_test_{os.getpid()}"
 OWNER = make_url(migration_url())
-KEY = ec.generate_private_key(ec.SECP256R1())
+KEY = Ed25519PrivateKey.generate()
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -48,15 +48,15 @@ def client(database: None) -> Iterator[TestClient]:
         yield c
 
 
-def token(uid: UUID, email: str, key: ec.EllipticCurvePrivateKey = KEY, **over: object) -> str:
-    claims = {"sub": str(uid), "email": email, "aud": "authenticated", "role": "authenticated", "iss": settings().issuer, "exp": int(time.time()) + 600}
-    return jwt.encode({**claims, **over}, key, algorithm="ES256")
+def token(uid: UUID, email: str, key: Ed25519PrivateKey = KEY, **over: object) -> str:
+    claims = {"sub": str(uid), "email": email, "emailVerified": True, "banned": False, "role": "authenticated", "aud": settings().issuer, "iss": settings().issuer, "exp": int(time.time()) + 600}
+    return jwt.encode({**claims, **over}, key, algorithm="EdDSA")
 
 
 class Person:
     def __init__(self, client: TestClient, name: str) -> None:
         self.id, self.email, self.client = uuid4(), f"{name}-{uuid4().hex[:8]}@example.com", client
-        self.headers = {"authorization": f"Bearer {token(self.id, self.email, user_metadata={'name': name})}"}
+        self.headers = {"authorization": f"Bearer {token(self.id, self.email, name=name)}"}
 
     def __call__(self, method: str, path: str, body: object = None):  # type: ignore[no-untyped-def]
         return self.client.request(method, path, json=body, headers=self.headers)

@@ -1,7 +1,7 @@
 """Accounts, businesses, members, invites, opening cash and the audit log.
 
-Everything lives in the "app" schema, which Supabase's public data API does not
-expose. The API connects as cashflow_api, which owns nothing, so row security
+Everything lives in the "app" schema, apart from Neon's sign-in tables in
+"neon_auth". The API connects as cashflow_api, which owns nothing, so row security
 applies to every statement it runs. The signed-in user is passed in the
 app.user_id setting for the length of one transaction.
 """

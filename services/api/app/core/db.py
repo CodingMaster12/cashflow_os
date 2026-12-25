@@ -7,7 +7,7 @@ from app.core.config import settings
 
 @lru_cache
 def engine() -> Engine:
-    # Prepared statements are off so this also works behind Supabase's transaction pooler.
+    # Prepared statements are off so this also works behind Neon's transaction pooler.
     made = create_engine(settings().database_url, pool_pre_ping=True, pool_size=5, max_overflow=5, connect_args={"prepare_threshold": None})
     with made.connect() as conn:
         unsafe = conn.scalar(text("""

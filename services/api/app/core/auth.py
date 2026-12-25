@@ -25,20 +25,21 @@ RANK: dict[str, int] = {"viewer": 0, "member": 1, "admin": 2, "owner": 3}
 
 @lru_cache
 def key_source() -> jwt.PyJWKClient:
-    return jwt.PyJWKClient(f"{settings().issuer}/.well-known/jwks.json", cache_keys=True, lifespan=600, timeout=5)
+    return jwt.PyJWKClient(settings().jwks_url, cache_keys=True, lifespan=600, timeout=5)
 
 
 def read_token(token: str) -> dict[str, Any]:
     try:
         key = key_source().get_signing_key_from_jwt(token)
         claims: dict[str, Any] = jwt.decode(
-            token, key.key, algorithms=["ES256", "RS256"], audience="authenticated", issuer=settings().issuer,
+            token, key.key, algorithms=["EdDSA"], audience=settings().issuer, issuer=settings().issuer,
             options={"require": ["exp", "sub", "aud", "iss"]}, leeway=10)
     except jwt.PyJWKClientConnectionError as e:
         raise Problem(503, "sign_in_unavailable", "Sign-in is unavailable right now. Try again in a minute.") from e
     except jwt.PyJWTError as e:
         raise Problem(401, "signed_out", "Please sign in again.") from e
-    if claims.get("role") != "authenticated" or claims.get("is_anonymous") or not claims.get("email"):
+    # Invites are matched by email, so an address nobody has confirmed must never count.
+    if claims.get("role") != "authenticated" or claims.get("emailVerified") is not True or claims.get("banned") or not claims.get("email"):
         raise Problem(401, "signed_out", "Please sign in again.")
     return claims
 
@@ -64,7 +65,7 @@ def caller(request: Request) -> Iterator[Caller]:
         user = db.get(User, uid)
         if user is None:
             # A name typed at sign-up is only a label; it never grants anything.
-            name = str((claims.get("user_metadata") or {}).get("name") or "").strip()[:80]
+            name = str(claims.get("name") or "").strip()[:80]
             db.execute(text("insert into app.users (id, email, name) values (:i, :e, :n) on conflict (id) do nothing"), {"i": uid, "e": email, "n": name})
             user = db.get_one(User, uid)
         elif user.email != email:
