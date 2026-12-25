@@ -1,15 +1,22 @@
+import re
 from functools import lru_cache
 from pathlib import Path
+from typing import Annotated
 from urllib.parse import urlsplit
 
+from pydantic import AfterValidator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT_ENV = Path(__file__).resolve().parents[4] / ".env"
 
 
+# Neon shows addresses that start with postgresql://. This names the driver, so they can be pasted as they are.
+Database = Annotated[str, AfterValidator(lambda v: re.sub(r"^postgres(ql)?://", "postgresql+psycopg://", v.strip()))]
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT_ENV, extra="ignore")
-    database_url: str
+    database_url: Database
     neon_auth_base_url: str
     site_url: str
     smtp_host: str = ""
@@ -31,7 +38,7 @@ class Settings(BaseSettings):
 
 class _Migration(BaseSettings):
     model_config = SettingsConfigDict(env_file=ROOT_ENV, extra="ignore")
-    migration_database_url: str
+    migration_database_url: Database
 
 
 @lru_cache

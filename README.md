@@ -9,8 +9,10 @@ Built so far:
 | Landing page | Done |
 | Demo (`/demo`) | All nine screens work on made-up data kept in the visitor's browser |
 | Forecast engine | Done in Python (for real businesses) and TypeScript (for the demo), checked against the same cases |
-| Accounts, business setup, team invites, audit log | Work locally. The Neon database is ready; the API is not hosted yet, so they are off on the live site |
+| Accounts, business setup, team invites, audit log | Work locally and against Neon. Off on the live site until its settings below are filled in |
 | Saving imports, invoices, forecasts and scenarios to an account | Not built yet |
+
+Live at https://cashflow-os-pied.vercel.app. Merging to `main` updates it.
 
 ## Run the site and the demo
 
@@ -51,8 +53,8 @@ If you ran an older version of this project, delete `.env` and `apps/web/.env.lo
 The database and sign-in run on [Neon](https://neon.com). `.env.example` explains each setting.
 
 1. Set up the database. As the owner, run `uv run alembic upgrade head` in `services/api` against Neon's direct address. On a new project, first create the API's role: `create role cashflow_api login password '...' nosuperuser nocreatedb nocreaterole nobypassrls;`
-2. In the Neon Console, reset the password of `cashflow_api` and copy its pooled address.
-3. Host `services/api` anywhere that runs Python. It needs `DATABASE_URL`, `NEON_AUTH_BASE_URL` and `SITE_URL`. Never give it the owner's address.
+2. In the Neon Console, reset the password of `cashflow_api` and copy its pooled address. It can be pasted as Neon shows it.
+3. Host `services/api`. On Vercel, make a project with that folder as its root; `vercel.json` holds the rest. It needs `DATABASE_URL`, `NEON_AUTH_BASE_URL` and `SITE_URL`. Never give it the owner's address.
 4. Give the site `NEON_AUTH_BASE_URL`, `NEON_AUTH_COOKIE_SECRET`, `API_URL` and `SITE_URL`. Accounts stay off until the first three are set.
 5. In Neon's Auth settings, require email verification by code, add the site's address as a trusted domain, turn off localhost, and connect your own email sender. Neon's shared sender is for testing only.
 

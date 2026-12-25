@@ -9,7 +9,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
 
-from app.core.config import settings
+from app.core.config import Settings, settings
 from app.core.db import engine
 from app.main import app
 from tests.conftest import token
@@ -110,3 +110,13 @@ def test_neon_token_details():
     s = settings().model_copy(update={"neon_auth_base_url": "https://ep-x.neonauth.example/neondb/auth/"})
     assert s.issuer == "https://ep-x.neonauth.example"
     assert s.jwks_url == "https://ep-x.neonauth.example/neondb/auth/.well-known/jwks.json"
+
+
+@pytest.mark.parametrize("start", ["postgres://", "postgresql://", "postgresql+psycopg://", " postgresql://"])
+def test_neon_address_can_be_pasted_as_is(start):
+    rest = "cashflow_api:pw@ep-x-pooler.example/neondb?sslmode=require&channel_binding=require"
+    assert Settings(database_url=start + rest, neon_auth_base_url="https://x.example", site_url="https://x.example").database_url == "postgresql+psycopg://" + rest
+
+
+def test_no_public_docs_page(client):
+    assert [client.get(p).status_code for p in ("/docs", "/redoc", "/openapi.json")] == [404] * 3

@@ -1,12 +1,10 @@
-import os
-
 from alembic import context
 from sqlalchemy import create_engine, text
 
 from app.core.config import migration_url
 from app.models import Base
 
-url = context.config.attributes.get("url") or os.environ.get("MIGRATION_DATABASE_URL") or migration_url()
+url = context.config.attributes.get("url") or migration_url()
 engine = create_engine(url)
 
 
