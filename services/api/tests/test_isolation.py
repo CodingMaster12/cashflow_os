@@ -1,4 +1,5 @@
 """One business must never see or touch another, through the API or beneath it."""
+import re
 import time
 from uuid import UUID, uuid4
 
@@ -25,12 +26,12 @@ def test_every_business_route_refuses_an_outsider(person):
         if not path.startswith("/businesses/{business_id}"):
             continue
         for method in methods:
-            url = path.replace("{business_id}", biz).replace("{user_id}", str(uuid4())).replace("{invite_id}", str(uuid4()))
-            send = {"role": "viewer"} if "members/" in path else body.get(path.rsplit("/", 1)[1], body["patch"]) if method in ("post", "patch") else None
+            url = re.sub(r"{\w+}", lambda _: str(uuid4()), path.replace("{business_id}", biz))
+            send = {"role": "viewer"} if "members/" in path else body.get(path.rsplit("/", 1)[1], body["patch"]) if method in ("post", "patch", "put") else None
             r = outsider(method.upper(), url, send)
             assert r.status_code == 404, f"{method} {path} answered {r.status_code}"
             seen += 1
-    assert seen >= 10
+    assert seen >= 34
 
 
 def test_outsider_gets_the_same_answer_for_real_and_made_up_ids(person):

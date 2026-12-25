@@ -21,3 +21,10 @@ DATABASE = {
     "invite_unusable": Problem(410, "invite_unusable", "This invite has expired, was cancelled or has already been used."),
     "invite_wrong_email": Problem(403, "invite_wrong_email", "This invite was sent to a different email address."),
 }
+
+# Other rules it enforces, by SQLSTATE.
+STATES = {
+    "23503": Problem(409, "in_use", "Something else still uses this, so it cannot be removed."),
+    "23505": Problem(409, "already_there", "That is already saved. Reload the page to see it."),
+    "42501": Problem(403, "forbidden", "Your role does not allow this."),  # Row security said no.
+}

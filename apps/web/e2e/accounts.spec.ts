@@ -1,49 +1,6 @@
 /** The whole account journey against the real local services: API, Postgres, auth and mailbox. */
-import { expect, test, type Page } from "@playwright/test";
-
-const MAIL = "http://localhost:54324/api/v1", PASSWORD = "correct horse battery";
-const address = (who: string) => `${who}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
-
-async function emailed(to: string, subject: RegExp, find: RegExp) {
-  for (let i = 0; i < 40; i++) {
-    const { messages } = await (await fetch(`${MAIL}/search?query=${encodeURIComponent(`to:${to}`)}`)).json();
-    const m = messages.find((x: { Subject: string }) => subject.test(x.Subject)); // Newest first.
-    if (m) {
-      const { HTML, Text } = await (await fetch(`${MAIL}/message/${m.ID}`)).json();
-      return find.exec(HTML || Text)![1].replaceAll("&amp;", "&");
-    }
-    await new Promise(r => setTimeout(r, 250));
-  }
-  throw new Error(`No email to ${to}`);
-}
-const emailedLink = (to: string, subject: RegExp) => emailed(to, subject, /href="([^"]+)"/);
-const emailedCode = (to: string, subject: RegExp) => emailed(to, subject, /\b(\d{6})\b/);
-const otherThan = (code: string) => (code === "000000" ? "111111" : "000000");
-
-async function fillSignUp(page: Page, name: string, email: string, from = "/signup") {
-  await page.goto(from);
-  await page.getByLabel("Your name").fill(name);
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
-  await page.getByRole("button", { name: "Create account" }).click();
-  await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
-}
-
-async function signUp(page: Page, name: string, email: string, from?: string) {
-  await fillSignUp(page, name, email, from);
-  await page.getByLabel("6-digit code").fill(await emailedCode(email, /Verify/));
-  await page.getByRole("button", { name: "Confirm email" }).click();
-}
-
-async function setUp(page: Page, name: string) {
-  await page.getByLabel("Business name").fill(name);
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByLabel("Cash across your business accounts").fill("24,000");
-  await page.getByRole("button", { name: "Continue" }).click();
-  await page.getByLabel("Your reserve").fill("8000");
-  await page.getByRole("button", { name: "Finish setup" }).click();
-  await expect(page.getByRole("heading", { name: "You have $16,000 above your reserve" })).toBeVisible();
-}
+import { expect, test } from "@playwright/test";
+import { address, emailedCode, emailedLink, fillSignUp, otherThan, PASSWORD, setUp, signUp } from "./people";
 
 test("sign up, set up, invite a viewer who cannot change anything", async ({ page, browser }) => {
   const errors: string[] = [];

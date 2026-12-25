@@ -1,8 +1,10 @@
-import { describe } from "@/lib/audit";
+"use client";
+import { useBook } from "@/book/context";
 import type { AuditEvent, Member } from "@/lib/api";
+import { namesFrom, tell } from "@/lib/audit";
 import { showMoment } from "@/lib/dates";
 
 export function Feed({ events, team, zone }: { events: AuditEvent[]; team: Member[]; zone: string }) {
-  const who = (id: string) => { const m = team.find(t => t.user_id === id); return m ? m.name || m.email : "a former teammate"; };
-  return <ol className="feed">{events.map(e => <li key={e.id}><span className="break-words">{describe(e, who)}</span><time dateTime={e.created_at}>{showMoment(e.created_at, zone)}</time>{e.reason && <q>{e.reason}</q>}</li>)}</ol>;
+  const { data } = useBook();
+  return <ol className="feed">{tell(events, namesFrom(team, data.categories)).map(e => <li key={e.id}><span className="break-words">{e.who} {e.text}</span><time dateTime={e.at}>{showMoment(e.at, zone)}</time>{e.reason && <q>{e.reason}</q>}</li>)}</ol>;
 }

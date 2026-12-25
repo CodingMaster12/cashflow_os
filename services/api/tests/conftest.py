@@ -38,7 +38,7 @@ def database() -> Iterator[None]:
     from app.core.db import engine
     engine().dispose()
     with admin.connect() as c:
-        c.execute(text(f"drop database {NAME} with (force)"))
+        c.execute(text(f"drop database {NAME}"))  # Not "with (force)": that is refused while autovacuum is in there.
 
 
 @pytest.fixture(scope="session")

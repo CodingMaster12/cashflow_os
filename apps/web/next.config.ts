@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // A bank file of 10,000 rows is about 2 MB once read. Vercel stops anything over 4.5 MB.
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   turbopack: {
     root: path.resolve(__dirname),
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },

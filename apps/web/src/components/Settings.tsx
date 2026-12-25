@@ -6,29 +6,29 @@ import { showMoney } from "@/lib/money";
 import { DAYS, INDUSTRIES, MONTHS, PROVINCES, ROLES, title, ZONE_FOR, ZONES } from "@/lib/options";
 import { Field, Say, Select, Submit, useForm } from "./ui";
 
-export function OpeningForm({ today }: { today: string }) {
-  const { state, pending, form } = useForm(saveOpening);
+export function OpeningForm({ biz }: { biz: Business }) {
+  const { state, pending, form } = useForm(saveOpening.bind(null, biz.id));
   return (
     <form {...form}>
-      <div className="pair"><Field label="New balance" name="cash" money error={state.fields?.cash ?? state.fields?.amount} /><Field label="Balance on" name="as_of" type="date" defaultValue={today} max={today} error={state.fields?.as_of} /></div>
+      <div className="pair"><Field label="New balance" name="cash" money error={state.fields?.cash ?? state.fields?.amount} /><Field label="Balance on" name="as_of" type="date" defaultValue={biz.today} max={biz.today} error={state.fields?.as_of} /></div>
       <Field label="Why is it changing?" name="reason" maxLength={500} placeholder="Weekly check against the bank" error={state.fields?.reason} />
       <Say state={state} /><div><Submit small pending={pending}>Update opening cash</Submit></div>
     </form>
   );
 }
 
-export function ReserveForm({ reserve }: { reserve: string }) {
-  const { state, pending, form } = useForm(saveReserve);
+export function ReserveForm({ biz }: { biz: Business }) {
+  const { state, pending, form } = useForm(saveReserve.bind(null, biz.id));
   return (
     <form {...form}>
-      <div className="pair"><Field label="Reserve" name="reserve" money defaultValue={showMoney(reserve, { plain: true })} error={state.fields?.reserve ?? state.fields?.reserve_amount} /><Field label="Reason (optional)" name="reason" maxLength={500} /></div>
+      <div className="pair"><Field label="Reserve" name="reserve" money defaultValue={showMoney(biz.reserve_amount, { plain: true })} error={state.fields?.reserve ?? state.fields?.reserve_amount} /><Field label="Reason (optional)" name="reason" maxLength={500} /></div>
       <Say state={state} /><div><Submit small pending={pending}>Save reserve</Submit></div>
     </form>
   );
 }
 
 export function BusinessForm({ biz }: { biz: Business }) {
-  const { state, pending, form } = useForm(saveSettings), [zone, setZone] = useState(biz.timezone);
+  const { state, pending, form } = useForm(saveSettings.bind(null, biz.id)), [zone, setZone] = useState(biz.timezone);
   return (
     <form {...form}>
       <Field label="Name" name="name" defaultValue={biz.name} maxLength={120} error={state.fields?.name} />
@@ -44,8 +44,8 @@ export function BusinessForm({ biz }: { biz: Business }) {
   );
 }
 
-function Person({ p, role }: { p: Member; role: Business["role"] }) {
-  const change = useForm(changeRole), remove = useForm(removePerson), [sure, setSure] = useState(false);
+function Person({ p, biz }: { p: Member; biz: Business }) {
+  const { role } = biz, change = useForm(changeRole.bind(null, biz.id)), remove = useForm(removePerson.bind(null, biz.id)), [sure, setSure] = useState(false);
   const mayEdit = role === "owner" || (role === "admin" && (p.role === "member" || p.role === "viewer")), roles = role === "owner" ? ["owner", "admin", "member", "viewer"] : ["member", "viewer"];
   const name = p.name || p.email;
   return (
@@ -65,18 +65,18 @@ function Person({ p, role }: { p: Member; role: Business["role"] }) {
   );
 }
 
-function OpenInvite({ i }: { i: Invite }) {
-  const { state, pending, form } = useForm(cancelInvite);
+function OpenInvite({ i, biz }: { i: Invite; biz: Business }) {
+  const { state, pending, form } = useForm(cancelInvite.bind(null, biz.id));
   return <li><span className="break-words">{i.email}<br /><span className="text-soft text-[15px]">Invited as {i.role}</span></span><form {...form} className="!block"><input type="hidden" name="invite" value={i.id} /><button className="link" disabled={pending}>Cancel<span className="sr-only"> invite for {i.email}</span></button></form>{state.error && <p className="err">{state.error}</p>}</li>;
 }
 
-export function People({ team, invites, role }: { team: Member[]; invites: Invite[]; role: Business["role"] }) {
-  const { state, pending, form } = useForm(invitePerson), [copied, setCopied] = useState(""), [pick, setPick] = useState<keyof typeof ROLES>("member");
+export function People({ biz, team, invites }: { biz: Business; team: Member[]; invites: Invite[] }) {
+  const { role } = biz, { state, pending, form } = useForm(invitePerson.bind(null, biz.id)), [copied, setCopied] = useState(""), [pick, setPick] = useState<keyof typeof ROLES>("member");
   const options: Record<string, string> = role === "owner" ? { admin: "Admin", member: "Member", viewer: "Viewer" } : { member: "Member", viewer: "Viewer" };
   return (
     <div className="grid gap-6">
-      <ul className="feed">{team.map(p => <Person key={p.user_id} p={p} role={role} />)}</ul>
-      {invites.length > 0 && <div><h4 className="font-bold mb-1">Waiting to join</h4><ul className="feed">{invites.map(i => <OpenInvite key={i.id} i={i} />)}</ul></div>}
+      <ul className="feed">{team.map(p => <Person key={p.user_id} p={p} biz={biz} />)}</ul>
+      {invites.length > 0 && <div><h4 className="font-bold mb-1">Waiting to join</h4><ul className="feed">{invites.map(i => <OpenInvite key={i.id} i={i} biz={biz} />)}</ul></div>}
       {(role === "owner" || role === "admin") && (
         <form {...form}>
           <h4 className="font-bold">Invite someone</h4>

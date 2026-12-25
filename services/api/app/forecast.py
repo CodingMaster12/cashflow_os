@@ -49,6 +49,7 @@ class Extra:
     amount: Decimal
     day: date
     repeat: Repeat = "none"
+    id: str = "scenario"
 
 
 @dataclass(frozen=True)
@@ -163,7 +164,7 @@ def forecast(
     for extra in assume.extras:
         signed = extra.amount if extra.direction == "in" else -extra.amount
         for day in occurrences(extra.day, extra.repeat, None, today, end):
-            add(Line("scenario", day, signed, False))
+            add(Line(extra.id, day, signed, False))
     lines.sort(key=lambda line: (line.day, -abs(line.amount)))
 
     cash = opening + sum((a.amount for a in actuals if opening_as_of < a.day <= today and not a.excluded), ZERO)

@@ -271,6 +271,18 @@
        ],
        "title": "Before"
       }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
      }
     ],
     "responses": {
@@ -657,6 +669,1407 @@
     }
    }
   },
+  "/businesses/{business_id}/book": {
+   "get": {
+    "summary": "Read",
+    "operationId": "read_businesses__business_id__book_get",
+    "parameters": [
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BookOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/undo": {
+   "post": {
+    "summary": "Undo Change",
+    "operationId": "undo_change_businesses__business_id__undo_post",
+    "parameters": [
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/UndoIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/categories": {
+   "post": {
+    "summary": "Add Category",
+    "operationId": "add_category_businesses__business_id__categories_post",
+    "parameters": [
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CategoryIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/categories/{category_id}": {
+   "patch": {
+    "summary": "Edit Category",
+    "operationId": "edit_category_businesses__business_id__categories__category_id__patch",
+    "parameters": [
+     {
+      "name": "category_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Category Id"
+      }
+     },
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CategoryPatch"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/rules/{rule_id}": {
+   "patch": {
+    "summary": "Edit Rule",
+    "operationId": "edit_rule_businesses__business_id__rules__rule_id__patch",
+    "parameters": [
+     {
+      "name": "rule_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Rule Id"
+      }
+     },
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RulePatch"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/notes": {
+   "post": {
+    "summary": "Add Note",
+    "operationId": "add_note_businesses__business_id__notes_post",
+    "parameters": [
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NoteIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/scenarios": {
+   "post": {
+    "summary": "Add Scenario",
+    "operationId": "add_scenario_businesses__business_id__scenarios_post",
+    "parameters": [
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ScenarioIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/scenarios/{scenario_id}": {
+   "patch": {
+    "summary": "Rename Scenario",
+    "operationId": "rename_scenario_businesses__business_id__scenarios__scenario_id__patch",
+    "parameters": [
+     {
+      "name": "scenario_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Scenario Id"
+      }
+     },
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ScenarioPatch"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Remove Scenario",
+    "operationId": "remove_scenario_businesses__business_id__scenarios__scenario_id__delete",
+    "parameters": [
+     {
+      "name": "scenario_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Scenario Id"
+      }
+     },
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/scenarios/{scenario_id}/assumptions": {
+   "put": {
+    "summary": "Set Assumptions",
+    "operationId": "set_assumptions_businesses__business_id__scenarios__scenario_id__assumptions_put",
+    "parameters": [
+     {
+      "name": "scenario_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Scenario Id"
+      }
+     },
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AssumptionsIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/scenarios/{scenario_id}/snapshots": {
+   "post": {
+    "summary": "Save Snapshot",
+    "operationId": "save_snapshot_businesses__business_id__scenarios__scenario_id__snapshots_post",
+    "parameters": [
+     {
+      "name": "scenario_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Scenario Id"
+      }
+     },
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SnapshotIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/transactions": {
+   "get": {
+    "summary": "List Transactions",
+    "operationId": "list_transactions_businesses__business_id__transactions_get",
+    "parameters": [
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 100,
+       "default": "",
+       "title": "Q"
+      }
+     },
+     {
+      "name": "show",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "all",
+        "none",
+        "imported",
+        "manual",
+        "excluded"
+       ],
+       "type": "string",
+       "default": "all",
+       "title": "Show"
+      }
+     },
+     {
+      "name": "category_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "uuid"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Category Id"
+      }
+     },
+     {
+      "name": "direction",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "in",
+          "out"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Direction"
+      }
+     },
+     {
+      "name": "since",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Since"
+      }
+     },
+     {
+      "name": "until",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Until"
+      }
+     },
+     {
+      "name": "offset",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 50000,
+       "minimum": 0,
+       "default": 0,
+       "title": "Offset"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 2000,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TransactionPage"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Add Transaction",
+    "operationId": "add_transaction_businesses__business_id__transactions_post",
+    "parameters": [
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TransactionIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/transactions/{transaction_id}/override": {
+   "put": {
+    "summary": "Correct",
+    "description": "A correction sits on top of the bank row. The row itself never changes.",
+    "operationId": "correct_businesses__business_id__transactions__transaction_id__override_put",
+    "parameters": [
+     {
+      "name": "transaction_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Transaction Id"
+      }
+     },
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OverrideIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "delete": {
+    "summary": "Reset",
+    "operationId": "reset_businesses__business_id__transactions__transaction_id__override_delete",
+    "parameters": [
+     {
+      "name": "transaction_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Transaction Id"
+      }
+     },
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/imports/preview": {
+   "post": {
+    "summary": "Preview Import",
+    "operationId": "preview_import_businesses__business_id__imports_preview_post",
+    "parameters": [
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PreviewIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Duplicate"
+         },
+         "title": "Response Preview Import Businesses  Business Id  Imports Preview Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/imports": {
+   "post": {
+    "summary": "Confirm Import",
+    "description": "All of it is saved or none of it is. Duplicates are looked for again here, in case someone else just imported the same file.",
+    "operationId": "confirm_import_businesses__business_id__imports_post",
+    "parameters": [
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ImportIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ImportDone"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/imports/{batch_id}/rejected": {
+   "get": {
+    "summary": "Rejected Rows",
+    "operationId": "rejected_rows_businesses__business_id__imports__batch_id__rejected_get",
+    "parameters": [
+     {
+      "name": "batch_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Batch Id"
+      }
+     },
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BatchRows"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/imports/{batch_id}": {
+   "delete": {
+    "summary": "Remove Import",
+    "description": "Takes a whole file back out, with any corrections made to its rows.",
+    "operationId": "remove_import_businesses__business_id__imports__batch_id__delete",
+    "parameters": [
+     {
+      "name": "batch_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Batch Id"
+      }
+     },
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/cash-items": {
+   "post": {
+    "summary": "Add Item",
+    "operationId": "add_item_businesses__business_id__cash_items_post",
+    "parameters": [
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/cash-items/{item_id}": {
+   "patch": {
+    "summary": "Edit Item",
+    "operationId": "edit_item_businesses__business_id__cash_items__item_id__patch",
+    "parameters": [
+     {
+      "name": "item_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Item Id"
+      }
+     },
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemPatch"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/cash-items/{item_id}/matches": {
+   "get": {
+    "summary": "Find Matches",
+    "description": "Bank rows that could be this item's payment, closest amount first.",
+    "operationId": "find_matches_businesses__business_id__cash_items__item_id__matches_get",
+    "parameters": [
+     {
+      "name": "item_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Item Id"
+      }
+     },
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/TransactionOut"
+         },
+         "title": "Response Find Matches Businesses  Business Id  Cash Items  Item Id  Matches Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/cash-items/{item_id}/payments": {
+   "post": {
+    "summary": "Pay",
+    "description": "Links an item to the bank row that settled it, so the same money is never counted twice.",
+    "operationId": "pay_businesses__business_id__cash_items__item_id__payments_post",
+    "parameters": [
+     {
+      "name": "item_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Item Id"
+      }
+     },
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PaymentIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/businesses/{business_id}/cash-items/{item_id}/payments/{transaction_id}": {
+   "delete": {
+    "summary": "Take Back",
+    "description": "Unlinks the two. The bank row stays, because the bank says it happened. One typed in by hand goes too.",
+    "operationId": "take_back_businesses__business_id__cash_items__item_id__payments__transaction_id__delete",
+    "parameters": [
+     {
+      "name": "item_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Item Id"
+      }
+     },
+     {
+      "name": "transaction_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Transaction Id"
+      }
+     },
+     {
+      "name": "business_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uuid",
+       "title": "Business Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changed"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/health": {
    "get": {
     "summary": "Health",
@@ -682,6 +2095,62 @@
  },
  "components": {
   "schemas": {
+   "AssumptionsIn": {
+    "properties": {
+     "delay_days": {
+      "type": "integer",
+      "maximum": 180.0,
+      "minimum": -60.0,
+      "title": "Delay Days",
+      "default": 0
+     },
+     "percents": {
+      "additionalProperties": {
+       "type": "integer",
+       "maximum": 500.0,
+       "minimum": -100.0
+      },
+      "propertyNames": {
+       "format": "uuid"
+      },
+      "type": "object",
+      "maxProperties": 200,
+      "title": "Percents"
+     },
+     "extras": {
+      "items": {
+       "$ref": "#/components/schemas/ScenarioExtra-Input"
+      },
+      "type": "array",
+      "maxItems": 30,
+      "title": "Extras"
+     },
+     "reserve_amount": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "decimal_places": 2,
+        "ge": 0,
+        "max_digits": 14
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reserve Amount"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "AssumptionsIn"
+   },
    "AuditOut": {
     "properties": {
      "id": {
@@ -761,6 +2230,22 @@
       "type": "string",
       "format": "date-time",
       "title": "Created At"
+     },
+     "change_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Change Id"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
      }
     },
     "type": "object",
@@ -776,7 +2261,9 @@
      "new_value",
      "reason",
      "source",
-     "created_at"
+     "created_at",
+     "change_id",
+     "label"
     ],
     "title": "AuditOut"
    },
@@ -807,6 +2294,160 @@
      "next_before"
     ],
     "title": "AuditPage"
+   },
+   "BatchOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "filename": {
+      "type": "string",
+      "title": "Filename"
+     },
+     "row_count": {
+      "type": "integer",
+      "title": "Row Count"
+     },
+     "accepted_count": {
+      "type": "integer",
+      "title": "Accepted Count"
+     },
+     "duplicate_count": {
+      "type": "integer",
+      "title": "Duplicate Count"
+     },
+     "rejected_count": {
+      "type": "integer",
+      "title": "Rejected Count"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "filename",
+     "row_count",
+     "accepted_count",
+     "duplicate_count",
+     "rejected_count",
+     "created_at"
+    ],
+    "title": "BatchOut"
+   },
+   "BatchRows": {
+    "properties": {
+     "header": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Header"
+     },
+     "rejected": {
+      "items": {
+       "$ref": "#/components/schemas/RejectedRow"
+      },
+      "type": "array",
+      "title": "Rejected"
+     }
+    },
+    "type": "object",
+    "required": [
+     "header",
+     "rejected"
+    ],
+    "title": "BatchRows"
+   },
+   "BookOut": {
+    "properties": {
+     "today": {
+      "type": "string",
+      "format": "date",
+      "title": "Today"
+     },
+     "categories": {
+      "items": {
+       "$ref": "#/components/schemas/CategoryOut"
+      },
+      "type": "array",
+      "title": "Categories"
+     },
+     "rules": {
+      "items": {
+       "$ref": "#/components/schemas/RuleOut"
+      },
+      "type": "array",
+      "title": "Rules"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/ItemOut"
+      },
+      "type": "array",
+      "title": "Items"
+     },
+     "scenarios": {
+      "items": {
+       "$ref": "#/components/schemas/ScenarioOut"
+      },
+      "type": "array",
+      "title": "Scenarios"
+     },
+     "batches": {
+      "items": {
+       "$ref": "#/components/schemas/BatchOut"
+      },
+      "type": "array",
+      "title": "Batches"
+     },
+     "notes": {
+      "items": {
+       "$ref": "#/components/schemas/NoteOut"
+      },
+      "type": "array",
+      "title": "Notes"
+     },
+     "forecast": {
+      "$ref": "#/components/schemas/ForecastOut"
+     },
+     "last_bank_day": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Last Bank Day"
+     },
+     "uncategorised": {
+      "type": "integer",
+      "title": "Uncategorised"
+     }
+    },
+    "type": "object",
+    "required": [
+     "today",
+     "categories",
+     "rules",
+     "items",
+     "scenarios",
+     "batches",
+     "notes",
+     "forecast",
+     "last_bank_day",
+     "uncategorised"
+    ],
+    "title": "BookOut",
+    "description": "Everything the app's screens need except the bank rows, which are read a page at a time."
    },
    "BusinessIn": {
     "properties": {
@@ -1137,6 +2778,168 @@
     ],
     "title": "BusinessRef"
    },
+   "CategoryIn": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "direction": {
+      "type": "string",
+      "enum": [
+       "in",
+       "out",
+       "both"
+      ],
+      "title": "Direction"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "direction"
+    ],
+    "title": "CategoryIn"
+   },
+   "CategoryOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "direction": {
+      "type": "string",
+      "title": "Direction"
+     },
+     "system_key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "System Key"
+     },
+     "active": {
+      "type": "boolean",
+      "title": "Active"
+     },
+     "rows": {
+      "type": "integer",
+      "title": "Rows"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "direction",
+     "system_key",
+     "active",
+     "rows"
+    ],
+    "title": "CategoryOut"
+   },
+   "CategoryPatch": {
+    "properties": {
+     "active": {
+      "type": "boolean",
+      "title": "Active"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "active"
+    ],
+    "title": "CategoryPatch"
+   },
+   "Changed": {
+    "properties": {
+     "change_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Change Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "change_id"
+    ],
+    "title": "Changed",
+    "description": "What one request did. Send change_id to /undo to put it back."
+   },
+   "Duplicate": {
+    "properties": {
+     "row": {
+      "type": "integer",
+      "title": "Row"
+     },
+     "why": {
+      "type": "string",
+      "title": "Why"
+     }
+    },
+    "type": "object",
+    "required": [
+     "row",
+     "why"
+    ],
+    "title": "Duplicate"
+   },
+   "ForecastOut": {
+    "properties": {
+     "cash": {
+      "type": "string",
+      "title": "Cash",
+      "decimal_places": 2
+     },
+     "reserve": {
+      "type": "string",
+      "title": "Reserve",
+      "decimal_places": 2
+     },
+     "weeks": {
+      "items": {
+       "$ref": "#/components/schemas/WeekOut"
+      },
+      "type": "array",
+      "title": "Weeks"
+     },
+     "late": {
+      "items": {
+       "type": "string",
+       "format": "uuid"
+      },
+      "type": "array",
+      "title": "Late"
+     }
+    },
+    "type": "object",
+    "required": [
+     "cash",
+     "reserve",
+     "weeks",
+     "late"
+    ],
+    "title": "ForecastOut"
+   },
    "HTTPValidationError": {
     "properties": {
      "detail": {
@@ -1149,6 +2952,167 @@
     },
     "type": "object",
     "title": "HTTPValidationError"
+   },
+   "ImportDone": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "filename": {
+      "type": "string",
+      "title": "Filename"
+     },
+     "row_count": {
+      "type": "integer",
+      "title": "Row Count"
+     },
+     "accepted_count": {
+      "type": "integer",
+      "title": "Accepted Count"
+     },
+     "duplicate_count": {
+      "type": "integer",
+      "title": "Duplicate Count"
+     },
+     "rejected_count": {
+      "type": "integer",
+      "title": "Rejected Count"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     },
+     "change_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Change Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "filename",
+     "row_count",
+     "accepted_count",
+     "duplicate_count",
+     "rejected_count",
+     "created_at",
+     "change_id"
+    ],
+    "title": "ImportDone"
+   },
+   "ImportIn": {
+    "properties": {
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/ImportRow"
+      },
+      "type": "array",
+      "maxItems": 10000,
+      "title": "Rows"
+     },
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "filename": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Filename"
+     },
+     "header": {
+      "items": {
+       "type": "string",
+       "maxLength": 300
+      },
+      "type": "array",
+      "maxItems": 60,
+      "title": "Header"
+     },
+     "keep": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "maxItems": 10000,
+      "title": "Keep",
+      "description": "Likely duplicates someone looked at and wants anyway"
+     },
+     "rejected": {
+      "items": {
+       "$ref": "#/components/schemas/RejectedRow"
+      },
+      "type": "array",
+      "maxItems": 10000,
+      "title": "Rejected"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "rows",
+     "id",
+     "filename",
+     "header",
+     "keep",
+     "rejected"
+    ],
+    "title": "ImportIn"
+   },
+   "ImportRow": {
+    "properties": {
+     "row": {
+      "type": "integer",
+      "maximum": 1000000.0,
+      "minimum": 1.0,
+      "title": "Row"
+     },
+     "day": {
+      "type": "string",
+      "format": "date",
+      "title": "Day"
+     },
+     "description": {
+      "type": "string",
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Description"
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Amount",
+      "decimal_places": 2,
+      "max_digits": 14
+     },
+     "reference": {
+      "type": "string",
+      "maxLength": 100,
+      "minLength": 0,
+      "title": "Reference",
+      "default": ""
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "row",
+     "day",
+     "description",
+     "amount"
+    ],
+    "title": "ImportRow"
    },
    "InviteCreated": {
     "properties": {
@@ -1278,6 +3242,555 @@
     ],
     "title": "InvitePreview"
    },
+   "ItemIn": {
+    "properties": {
+     "title": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Title"
+     },
+     "party": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 0,
+      "title": "Party",
+      "default": ""
+     },
+     "direction": {
+      "type": "string",
+      "enum": [
+       "in",
+       "out"
+      ],
+      "title": "Direction"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "invoice",
+       "bill",
+       "payroll",
+       "tax",
+       "rent",
+       "loan",
+       "income",
+       "other"
+      ],
+      "title": "Kind"
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Amount",
+      "decimal_places": 2,
+      "gt": 0,
+      "max_digits": 14
+     },
+     "expected_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Expected On"
+     },
+     "due_on": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due On"
+     },
+     "issued_on": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Issued On"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "draft",
+       "expected",
+       "confirmed",
+       "cancelled"
+      ],
+      "title": "Status"
+     },
+     "confidence": {
+      "type": "string",
+      "enum": [
+       "high",
+       "medium",
+       "low"
+      ],
+      "title": "Confidence"
+     },
+     "category_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Category Id"
+     },
+     "repeat": {
+      "type": "string",
+      "enum": [
+       "none",
+       "weekly",
+       "biweekly",
+       "monthly",
+       "quarterly",
+       "annual"
+      ],
+      "title": "Repeat",
+      "default": "none"
+     },
+     "repeat_until": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Repeat Until"
+     },
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "title",
+     "direction",
+     "kind",
+     "amount",
+     "expected_on",
+     "status",
+     "confidence",
+     "category_id",
+     "id"
+    ],
+    "title": "ItemIn"
+   },
+   "ItemOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "title": "Title"
+     },
+     "party": {
+      "type": "string",
+      "title": "Party"
+     },
+     "direction": {
+      "type": "string",
+      "enum": [
+       "in",
+       "out"
+      ],
+      "title": "Direction"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "invoice",
+       "bill",
+       "payroll",
+       "tax",
+       "rent",
+       "loan",
+       "income",
+       "other"
+      ],
+      "title": "Kind"
+     },
+     "amount": {
+      "type": "string",
+      "title": "Amount",
+      "decimal_places": 2
+     },
+     "expected_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Expected On"
+     },
+     "due_on": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due On"
+     },
+     "issued_on": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Issued On"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "draft",
+       "expected",
+       "confirmed",
+       "paid",
+       "cancelled"
+      ],
+      "title": "Status"
+     },
+     "confidence": {
+      "type": "string",
+      "enum": [
+       "high",
+       "medium",
+       "low"
+      ],
+      "title": "Confidence"
+     },
+     "category_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Category Id"
+     },
+     "repeat": {
+      "type": "string",
+      "enum": [
+       "none",
+       "weekly",
+       "biweekly",
+       "monthly",
+       "quarterly",
+       "annual"
+      ],
+      "title": "Repeat"
+     },
+     "repeat_until": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Repeat Until"
+     },
+     "original_amount": {
+      "type": "string",
+      "title": "Original Amount",
+      "decimal_places": 2
+     },
+     "original_on": {
+      "type": "string",
+      "format": "date",
+      "title": "Original On"
+     },
+     "payments": {
+      "items": {
+       "$ref": "#/components/schemas/PaymentOut"
+      },
+      "type": "array",
+      "title": "Payments"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "party",
+     "direction",
+     "kind",
+     "amount",
+     "expected_on",
+     "due_on",
+     "issued_on",
+     "status",
+     "confidence",
+     "category_id",
+     "repeat",
+     "repeat_until",
+     "original_amount",
+     "original_on",
+     "payments"
+    ],
+    "title": "ItemOut"
+   },
+   "ItemPatch": {
+    "properties": {
+     "title": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Title"
+     },
+     "party": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Party"
+     },
+     "direction": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "in",
+         "out"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Direction"
+     },
+     "kind": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "invoice",
+         "bill",
+         "payroll",
+         "tax",
+         "rent",
+         "loan",
+         "income",
+         "other"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kind"
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "decimal_places": 2,
+        "gt": 0,
+        "max_digits": 14
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Amount"
+     },
+     "expected_on": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Expected On"
+     },
+     "due_on": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Due On"
+     },
+     "issued_on": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Issued On"
+     },
+     "status": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "draft",
+         "expected",
+         "confirmed",
+         "cancelled"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status"
+     },
+     "confidence": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "high",
+         "medium",
+         "low"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confidence"
+     },
+     "category_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category Id"
+     },
+     "repeat": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "none",
+         "weekly",
+         "biweekly",
+         "monthly",
+         "quarterly",
+         "annual"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Repeat"
+     },
+     "repeat_until": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Repeat Until"
+     },
+     "reason": {
+      "type": "string",
+      "maxLength": 500,
+      "title": "Reason",
+      "default": ""
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "title": "ItemPatch"
+   },
+   "LineOut": {
+    "properties": {
+     "source": {
+      "type": "string",
+      "title": "Source",
+      "description": "The id of the cash item, or of the scenario's own extra"
+     },
+     "day": {
+      "type": "string",
+      "format": "date",
+      "title": "Day"
+     },
+     "amount": {
+      "type": "string",
+      "title": "Amount",
+      "decimal_places": 2
+     },
+     "confirmed": {
+      "type": "boolean",
+      "title": "Confirmed"
+     }
+    },
+    "type": "object",
+    "required": [
+     "source",
+     "day",
+     "amount",
+     "confirmed"
+    ],
+    "title": "LineOut"
+   },
    "MeOut": {
     "properties": {
      "id": {
@@ -1349,6 +3862,53 @@
      "you"
     ],
     "title": "MemberOut"
+   },
+   "NoteIn": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "body": {
+      "type": "string",
+      "maxLength": 1000,
+      "minLength": 1,
+      "title": "Body"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "body"
+    ],
+    "title": "NoteIn"
+   },
+   "NoteOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "body": {
+      "type": "string",
+      "title": "Body"
+     },
+     "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Created At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "body",
+     "created_at"
+    ],
+    "title": "NoteOut"
    },
    "OpeningIn": {
     "properties": {
@@ -1422,6 +3982,189 @@
     ],
     "title": "OpeningOut"
    },
+   "OverrideIn": {
+    "properties": {
+     "category_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category Id"
+     },
+     "excluded": {
+      "type": "boolean",
+      "title": "Excluded"
+     },
+     "reason": {
+      "type": "string",
+      "maxLength": 500,
+      "title": "Reason",
+      "default": ""
+     },
+     "rule": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 120,
+        "minLength": 3
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rule",
+      "description": "Also file every matching row this way from now on"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "category_id",
+     "excluded"
+    ],
+    "title": "OverrideIn"
+   },
+   "PaymentIn": {
+    "properties": {
+     "transaction_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Transaction Id"
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "decimal_places": 2,
+        "gt": 0,
+        "max_digits": 14
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Amount"
+     },
+     "day": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Day"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "transaction_id"
+    ],
+    "title": "PaymentIn",
+    "description": "Either a bank row that is already here, or a new one typed in by hand."
+   },
+   "PaymentOut": {
+    "properties": {
+     "transaction_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Transaction Id"
+     },
+     "amount": {
+      "type": "string",
+      "title": "Amount",
+      "decimal_places": 2
+     },
+     "day": {
+      "type": "string",
+      "format": "date",
+      "title": "Day"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "typed_in": {
+      "type": "boolean",
+      "title": "Typed In"
+     }
+    },
+    "type": "object",
+    "required": [
+     "transaction_id",
+     "amount",
+     "day",
+     "description",
+     "typed_in"
+    ],
+    "title": "PaymentOut"
+   },
+   "PreviewIn": {
+    "properties": {
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/ImportRow"
+      },
+      "type": "array",
+      "maxItems": 10000,
+      "title": "Rows"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "rows"
+    ],
+    "title": "PreviewIn"
+   },
+   "RejectedRow": {
+    "properties": {
+     "row": {
+      "type": "integer",
+      "maximum": 1000000.0,
+      "minimum": 1.0,
+      "title": "Row"
+     },
+     "reason": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Reason"
+     },
+     "cells": {
+      "items": {
+       "type": "string",
+       "maxLength": 300
+      },
+      "type": "array",
+      "maxItems": 60,
+      "title": "Cells"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "row",
+     "reason",
+     "cells"
+    ],
+    "title": "RejectedRow"
+   },
    "RoleIn": {
     "properties": {
      "role": {
@@ -1442,6 +4185,409 @@
     ],
     "title": "RoleIn"
    },
+   "RuleOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "contains": {
+      "type": "string",
+      "title": "Contains"
+     },
+     "category_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Category Id"
+     },
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "contains",
+     "category_id",
+     "enabled"
+    ],
+    "title": "RuleOut"
+   },
+   "RulePatch": {
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "enabled"
+    ],
+    "title": "RulePatch"
+   },
+   "ScenarioExtra-Input": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Title"
+     },
+     "direction": {
+      "type": "string",
+      "enum": [
+       "in",
+       "out"
+      ],
+      "title": "Direction"
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Amount",
+      "decimal_places": 2,
+      "gt": 0,
+      "max_digits": 14
+     },
+     "day": {
+      "type": "string",
+      "format": "date",
+      "title": "Day"
+     },
+     "repeat": {
+      "type": "string",
+      "enum": [
+       "none",
+       "weekly",
+       "biweekly",
+       "monthly",
+       "quarterly",
+       "annual"
+      ],
+      "title": "Repeat",
+      "default": "none"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "direction",
+     "amount",
+     "day"
+    ],
+    "title": "ScenarioExtra"
+   },
+   "ScenarioExtra-Output": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "title": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Title"
+     },
+     "direction": {
+      "type": "string",
+      "enum": [
+       "in",
+       "out"
+      ],
+      "title": "Direction"
+     },
+     "amount": {
+      "type": "string",
+      "title": "Amount",
+      "decimal_places": 2,
+      "gt": 0
+     },
+     "day": {
+      "type": "string",
+      "format": "date",
+      "title": "Day"
+     },
+     "repeat": {
+      "type": "string",
+      "enum": [
+       "none",
+       "weekly",
+       "biweekly",
+       "monthly",
+       "quarterly",
+       "annual"
+      ],
+      "title": "Repeat",
+      "default": "none"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "direction",
+     "amount",
+     "day"
+    ],
+    "title": "ScenarioExtra"
+   },
+   "ScenarioIn": {
+    "properties": {
+     "delay_days": {
+      "type": "integer",
+      "maximum": 180.0,
+      "minimum": -60.0,
+      "title": "Delay Days",
+      "default": 0
+     },
+     "percents": {
+      "additionalProperties": {
+       "type": "integer",
+       "maximum": 500.0,
+       "minimum": -100.0
+      },
+      "propertyNames": {
+       "format": "uuid"
+      },
+      "type": "object",
+      "maxProperties": 200,
+      "title": "Percents"
+     },
+     "extras": {
+      "items": {
+       "$ref": "#/components/schemas/ScenarioExtra-Input"
+      },
+      "type": "array",
+      "maxItems": 30,
+      "title": "Extras"
+     },
+     "reserve_amount": {
+      "anyOf": [
+       {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "type": "string"
+         }
+        ],
+        "decimal_places": 2,
+        "ge": 0,
+        "max_digits": 14
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reserve Amount"
+     },
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "Name"
+     },
+     "scenario_type": {
+      "type": "string",
+      "enum": [
+       "cautious",
+       "optimistic",
+       "custom"
+      ],
+      "title": "Scenario Type",
+      "default": "custom"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "name"
+    ],
+    "title": "ScenarioIn"
+   },
+   "ScenarioOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "scenario_type": {
+      "type": "string",
+      "enum": [
+       "cautious",
+       "optimistic",
+       "custom"
+      ],
+      "title": "Scenario Type"
+     },
+     "delay_days": {
+      "type": "integer",
+      "title": "Delay Days"
+     },
+     "percents": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "propertyNames": {
+       "format": "uuid"
+      },
+      "type": "object",
+      "title": "Percents"
+     },
+     "extras": {
+      "items": {
+       "$ref": "#/components/schemas/ScenarioExtra-Output"
+      },
+      "type": "array",
+      "title": "Extras"
+     },
+     "reserve_amount": {
+      "anyOf": [
+       {
+        "type": "string",
+        "decimal_places": 2
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reserve Amount"
+     },
+     "snapshots": {
+      "items": {
+       "$ref": "#/components/schemas/SnapshotOut"
+      },
+      "type": "array",
+      "title": "Snapshots"
+     },
+     "forecast": {
+      "$ref": "#/components/schemas/ForecastOut"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "scenario_type",
+     "delay_days",
+     "percents",
+     "extras",
+     "reserve_amount",
+     "snapshots",
+     "forecast"
+    ],
+    "title": "ScenarioOut"
+   },
+   "ScenarioPatch": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 1,
+      "title": "Name"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "title": "ScenarioPatch"
+   },
+   "SnapshotIn": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "title": "SnapshotIn"
+   },
+   "SnapshotOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "as_of": {
+      "type": "string",
+      "format": "date",
+      "title": "As Of"
+     },
+     "low_amount": {
+      "type": "string",
+      "title": "Low Amount",
+      "decimal_places": 2
+     },
+     "low_week": {
+      "type": "integer",
+      "title": "Low Week"
+     },
+     "end_amount": {
+      "type": "string",
+      "title": "End Amount",
+      "decimal_places": 2
+     },
+     "weeks_below": {
+      "type": "integer",
+      "title": "Weeks Below"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "version",
+     "as_of",
+     "low_amount",
+     "low_week",
+     "end_amount",
+     "weeks_below"
+    ],
+    "title": "SnapshotOut"
+   },
    "TokenIn": {
     "properties": {
      "token": {
@@ -1457,6 +4603,201 @@
      "token"
     ],
     "title": "TokenIn"
+   },
+   "TransactionIn": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "day": {
+      "type": "string",
+      "format": "date",
+      "title": "Day"
+     },
+     "description": {
+      "type": "string",
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Description"
+     },
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Amount",
+      "description": "Money in is positive, money out is negative",
+      "decimal_places": 2,
+      "max_digits": 14
+     },
+     "category_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category Id"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "id",
+     "day",
+     "description",
+     "amount"
+    ],
+    "title": "TransactionIn"
+   },
+   "TransactionOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Id"
+     },
+     "batch_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Batch Id"
+     },
+     "source_row": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Source Row"
+     },
+     "day": {
+      "type": "string",
+      "format": "date",
+      "title": "Day"
+     },
+     "description": {
+      "type": "string",
+      "title": "Description"
+     },
+     "amount": {
+      "type": "string",
+      "title": "Amount",
+      "decimal_places": 2
+     },
+     "reference": {
+      "type": "string",
+      "title": "Reference"
+     },
+     "category_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Category Id",
+      "description": "What the file or a rule gave this row. A correction never replaces it."
+     },
+     "fixed_category_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "uuid"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fixed Category Id"
+     },
+     "excluded": {
+      "type": "boolean",
+      "title": "Excluded"
+     },
+     "fix_reason": {
+      "type": "string",
+      "title": "Fix Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "batch_id",
+     "source_row",
+     "day",
+     "description",
+     "amount",
+     "reference",
+     "category_id",
+     "fixed_category_id",
+     "excluded",
+     "fix_reason"
+    ],
+    "title": "TransactionOut"
+   },
+   "TransactionPage": {
+    "properties": {
+     "rows": {
+      "items": {
+       "$ref": "#/components/schemas/TransactionOut"
+      },
+      "type": "array",
+      "title": "Rows"
+     },
+     "count": {
+      "type": "integer",
+      "title": "Count"
+     },
+     "net": {
+      "type": "string",
+      "title": "Net",
+      "decimal_places": 2
+     }
+    },
+    "type": "object",
+    "required": [
+     "rows",
+     "count",
+     "net"
+    ],
+    "title": "TransactionPage"
+   },
+   "UndoIn": {
+    "properties": {
+     "change_id": {
+      "type": "string",
+      "format": "uuid",
+      "title": "Change Id"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "change_id"
+    ],
+    "title": "UndoIn"
    },
    "ValidationError": {
     "properties": {
@@ -1497,6 +4838,69 @@
      "type"
     ],
     "title": "ValidationError"
+   },
+   "WeekOut": {
+    "properties": {
+     "number": {
+      "type": "integer",
+      "title": "Number"
+     },
+     "start": {
+      "type": "string",
+      "format": "date",
+      "title": "Start"
+     },
+     "opening": {
+      "type": "string",
+      "title": "Opening",
+      "decimal_places": 2
+     },
+     "confirmed_in": {
+      "type": "string",
+      "title": "Confirmed In",
+      "decimal_places": 2
+     },
+     "expected_in": {
+      "type": "string",
+      "title": "Expected In",
+      "decimal_places": 2
+     },
+     "confirmed_out": {
+      "type": "string",
+      "title": "Confirmed Out",
+      "decimal_places": 2
+     },
+     "expected_out": {
+      "type": "string",
+      "title": "Expected Out",
+      "decimal_places": 2
+     },
+     "closing": {
+      "type": "string",
+      "title": "Closing",
+      "decimal_places": 2
+     },
+     "lines": {
+      "items": {
+       "$ref": "#/components/schemas/LineOut"
+      },
+      "type": "array",
+      "title": "Lines"
+     }
+    },
+    "type": "object",
+    "required": [
+     "number",
+     "start",
+     "opening",
+     "confirmed_in",
+     "expected_in",
+     "confirmed_out",
+     "expected_out",
+     "closing",
+     "lines"
+    ],
+    "title": "WeekOut"
    }
   }
  }
