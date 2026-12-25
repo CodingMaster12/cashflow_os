@@ -26,6 +26,8 @@ npm run dev
 
 Open http://localhost:3000. With no sign-in service set, the account pages send people to the demo.
 
+To pack the landing page and demo into one file you can open or share, run `npm run build`, then `node preview/build.mjs preview.html`.
+
 ## Run it with accounts
 
 Needs Docker, Python 3.13 and [uv](https://docs.astral.sh/uv/). `scripts/setup.sh` writes local secrets to files Git ignores.
