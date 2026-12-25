@@ -13,11 +13,12 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 from starlette.exceptions import HTTPException
 
-from app.api import businesses, team
+from app.api import book, businesses, records, team
 from app.core.db import engine
-from app.core.errors import DATABASE, Problem
+from app.core.errors import DATABASE, STATES, Problem
 
 MAX_BODY = 64 * 1024
+MAX_IMPORT = 4 * 1024 * 1024  # Vercel itself stops at 4.5 MB.
 log = logging.getLogger("cashflow")
 
 
@@ -43,6 +44,8 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="CashFlow OS API", version="0.1.0", lifespan=lifespan, openapi_url=None)  # Only our own site calls this, so no public docs page.
 app.include_router(businesses.router)
 app.include_router(team.router)
+app.include_router(book.router)
+app.include_router(records.router)
 
 
 def problem(request: Request, status: int, code: str, message: str, fields: dict[str, str] | None = None) -> JSONResponse:
@@ -58,7 +61,8 @@ async def around(request: Request, call_next: Callable[[Request], Awaitable[Resp
     request.state.id = given if re.fullmatch(r"[\w-]{8,64}", given) else uuid4().hex
     began = time.perf_counter()
     length = request.headers.get("content-length", "")
-    if "transfer-encoding" in request.headers or (length and (not length.isdigit() or int(length) > MAX_BODY)):
+    most = MAX_IMPORT if re.search(r"/imports(/preview)?$", request.url.path) else MAX_BODY
+    if "transfer-encoding" in request.headers or (length and (not length.isdigit() or int(length) > most)):
         response: Response = problem(request, 413, "too_large", "That request is too large.")
     else:
         try:
@@ -95,11 +99,12 @@ async def on_invalid(request: Request, e: RequestValidationError) -> JSONRespons
 async def on_database(request: Request, e: DBAPIError) -> JSONResponse:
     state = getattr(e.orig, "sqlstate", None)
     if state == "P0001":
-        rule = DATABASE.get(str(e.orig).splitlines()[0])
-        if rule:
-            return problem(request, rule.status, rule.code, rule.message)
-    if state == "42501":  # Row security said no.
-        return problem(request, 403, "forbidden", "Your role does not allow this.")
+        broken = DATABASE.get(str(e.orig).splitlines()[0])
+        if broken:
+            return problem(request, broken.status, broken.code, broken.message)
+    if state in STATES:
+        rule = STATES[state]
+        return problem(request, rule.status, rule.code, rule.message)
     log.error("database", extra={"request_id": request.state.id, "error": state or type(e.orig).__name__})
     return problem(request, 500, "server_error", "Something went wrong on our side. Nothing was saved.")
 

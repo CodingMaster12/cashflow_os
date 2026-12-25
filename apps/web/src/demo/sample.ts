@@ -1,5 +1,5 @@
 /** A made-up Ontario HVAC contractor. The same every time, so "Reset" really resets. */
-import type { CashItem, Category, Data, Txn } from "./types";
+import type { CashItem, Category, Data, Txn } from "@/book/types";
 
 export const TODAY = "2027-01-04", ACTOR = "You (demo)";
 const CATS: [string, string, Category["direction"]][] = [
@@ -7,7 +7,7 @@ const CATS: [string, string, Category["direction"]][] = [
   ["insurance", "Insurance", "out"], ["utilities", "Utilities", "out"], ["software", "Software", "out"], ["taxes", "Taxes", "out"], ["debt", "Debt service", "out"], ["draw", "Owner draw", "out"], ["other", "Other", "both"]];
 
 const item = (i: Partial<CashItem> & Pick<CashItem, "id" | "title" | "direction" | "kind" | "amount" | "date" | "categoryId">): CashItem => ({
-  party: "", due: null, issued: null, status: "expected", confidence: "medium", repeat: "none", until: null, paid: 0, links: [], original: { amount: i.amount, date: i.date }, ...i });
+  party: "", due: null, issued: null, status: "expected", confidence: "medium", repeat: "none", until: null, paid: 0, payments: [], original: { amount: i.amount, date: i.date }, ...i });
 const YEAR = "2027-12-31";
 const items: CashItem[] = [
   item({ id: "furnace", title: "Furnace install", short: "Furnace", party: "Homeowner, Hamilton", direction: "in", kind: "invoice", amount: 1420000, date: "2027-01-20", due: "2027-01-15", issued: "2026-12-16", categoryId: "receipts" }),
@@ -33,7 +33,7 @@ const txns: Txn[] = rows.map(([date, description, amount, categoryId], n) => ({ 
 export const sample = (): Data => structuredClone<Data>({
   settings: { name: "Sample HVAC contractor", industry: "hvac", province: "ON", weekStart: 1, fiscalMonth: 1, reserve: 800000, opening: { amount: 2400000, asOf: "2027-01-03" } },
   openings: [{ amount: 2400000, asOf: "2027-01-03", reason: "First balance" }],
-  categories: CATS.map(([id, name, direction]) => ({ id, name, direction, active: true })),
+  categories: CATS.map(([id, name, direction]) => ({ id, name, direction, active: true, key: id })),
   rules: [{ id: "r1", contains: "FUEL CARD", categoryId: "fuel", on: true }, { id: "r2", contains: "PAYROLL", categoryId: "payroll", on: true }],
   txns, items, notes: [],
   scenarios: [
@@ -55,4 +55,3 @@ export const SAMPLE_CSV = `Date,Description,Withdrawals,Deposits,Reference
 2026-12-30,BANK FEE,,,
 2027-01-04,E-TRANSFER SERVICE CALL 2311,,525.00,CA7802
 `;
-export const TEMPLATE_CSV = "date,description,amount,currency,account,reference\r\n2027-01-04,E-transfer from customer,1250.00,CAD,Chequing,\r\n2027-01-05,Parts supplier,-312.45,CAD,Chequing,\r\n";

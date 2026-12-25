@@ -195,6 +195,384 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/businesses/{business_id}/book": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read */
+        get: operations["read_businesses__business_id__book_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Undo Change */
+        post: operations["undo_change_businesses__business_id__undo_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Category */
+        post: operations["add_category_businesses__business_id__categories_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/categories/{category_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Edit Category */
+        patch: operations["edit_category_businesses__business_id__categories__category_id__patch"];
+        trace?: never;
+    };
+    "/businesses/{business_id}/rules/{rule_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Edit Rule */
+        patch: operations["edit_rule_businesses__business_id__rules__rule_id__patch"];
+        trace?: never;
+    };
+    "/businesses/{business_id}/notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Note */
+        post: operations["add_note_businesses__business_id__notes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/scenarios": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Scenario */
+        post: operations["add_scenario_businesses__business_id__scenarios_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/scenarios/{scenario_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Remove Scenario */
+        delete: operations["remove_scenario_businesses__business_id__scenarios__scenario_id__delete"];
+        options?: never;
+        head?: never;
+        /** Rename Scenario */
+        patch: operations["rename_scenario_businesses__business_id__scenarios__scenario_id__patch"];
+        trace?: never;
+    };
+    "/businesses/{business_id}/scenarios/{scenario_id}/assumptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Assumptions */
+        put: operations["set_assumptions_businesses__business_id__scenarios__scenario_id__assumptions_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/scenarios/{scenario_id}/snapshots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Save Snapshot */
+        post: operations["save_snapshot_businesses__business_id__scenarios__scenario_id__snapshots_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Transactions */
+        get: operations["list_transactions_businesses__business_id__transactions_get"];
+        put?: never;
+        /** Add Transaction */
+        post: operations["add_transaction_businesses__business_id__transactions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/transactions/{transaction_id}/override": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Correct
+         * @description A correction sits on top of the bank row. The row itself never changes.
+         */
+        put: operations["correct_businesses__business_id__transactions__transaction_id__override_put"];
+        post?: never;
+        /** Reset */
+        delete: operations["reset_businesses__business_id__transactions__transaction_id__override_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/imports/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview Import */
+        post: operations["preview_import_businesses__business_id__imports_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirm Import
+         * @description All of it is saved or none of it is. Duplicates are looked for again here, in case someone else just imported the same file.
+         */
+        post: operations["confirm_import_businesses__business_id__imports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/imports/{batch_id}/rejected": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Rejected Rows */
+        get: operations["rejected_rows_businesses__business_id__imports__batch_id__rejected_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/imports/{batch_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove Import
+         * @description Takes a whole file back out, with any corrections made to its rows.
+         */
+        delete: operations["remove_import_businesses__business_id__imports__batch_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/cash-items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Item */
+        post: operations["add_item_businesses__business_id__cash_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/cash-items/{item_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Edit Item */
+        patch: operations["edit_item_businesses__business_id__cash_items__item_id__patch"];
+        trace?: never;
+    };
+    "/businesses/{business_id}/cash-items/{item_id}/matches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find Matches
+         * @description Bank rows that could be this item's payment, closest amount first.
+         */
+        get: operations["find_matches_businesses__business_id__cash_items__item_id__matches_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/cash-items/{item_id}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pay
+         * @description Links an item to the bank row that settled it, so the same money is never counted twice.
+         */
+        post: operations["pay_businesses__business_id__cash_items__item_id__payments_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/businesses/{business_id}/cash-items/{item_id}/payments/{transaction_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Take Back
+         * @description Unlinks the two. The bank row stays, because the bank says it happened. One typed in by hand goes too.
+         */
+        delete: operations["take_back_businesses__business_id__cash_items__item_id__payments__transaction_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/health": {
         parameters: {
             query?: never;
@@ -216,6 +594,22 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AssumptionsIn */
+        AssumptionsIn: {
+            /**
+             * Delay Days
+             * @default 0
+             */
+            delay_days: number;
+            /** Percents */
+            percents?: {
+                [key: string]: number;
+            };
+            /** Extras */
+            extras?: components["schemas"]["ScenarioExtra-Input"][];
+            /** Reserve Amount */
+            reserve_amount?: (number | string) | null;
+        };
         /** AuditOut */
         AuditOut: {
             /** Id */
@@ -245,6 +639,10 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /** Change Id */
+            change_id: string | null;
+            /** Label */
+            label: string;
         };
         /** AuditPage */
         AuditPage: {
@@ -252,6 +650,64 @@ export interface components {
             events: components["schemas"]["AuditOut"][];
             /** Next Before */
             next_before: number | null;
+        };
+        /** BatchOut */
+        BatchOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Filename */
+            filename: string;
+            /** Row Count */
+            row_count: number;
+            /** Accepted Count */
+            accepted_count: number;
+            /** Duplicate Count */
+            duplicate_count: number;
+            /** Rejected Count */
+            rejected_count: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /** BatchRows */
+        BatchRows: {
+            /** Header */
+            header: string[];
+            /** Rejected */
+            rejected: components["schemas"]["RejectedRow"][];
+        };
+        /**
+         * BookOut
+         * @description Everything the app's screens need except the bank rows, which are read a page at a time.
+         */
+        BookOut: {
+            /**
+             * Today
+             * Format: date
+             */
+            today: string;
+            /** Categories */
+            categories: components["schemas"]["CategoryOut"][];
+            /** Rules */
+            rules: components["schemas"]["RuleOut"][];
+            /** Items */
+            items: components["schemas"]["ItemOut"][];
+            /** Scenarios */
+            scenarios: components["schemas"]["ScenarioOut"][];
+            /** Batches */
+            batches: components["schemas"]["BatchOut"][];
+            /** Notes */
+            notes: components["schemas"]["NoteOut"][];
+            forecast: components["schemas"]["ForecastOut"];
+            /** Last Bank Day */
+            last_bank_day: string | null;
+            /** Uncategorised */
+            uncategorised: number;
         };
         /** BusinessIn */
         BusinessIn: {
@@ -362,10 +818,145 @@ export interface components {
              */
             role: "owner" | "admin" | "member" | "viewer";
         };
+        /** CategoryIn */
+        CategoryIn: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "in" | "out" | "both";
+        };
+        /** CategoryOut */
+        CategoryOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Direction */
+            direction: string;
+            /** System Key */
+            system_key: string | null;
+            /** Active */
+            active: boolean;
+            /** Rows */
+            rows: number;
+        };
+        /** CategoryPatch */
+        CategoryPatch: {
+            /** Active */
+            active: boolean;
+        };
+        /**
+         * Changed
+         * @description What one request did. Send change_id to /undo to put it back.
+         */
+        Changed: {
+            /**
+             * Change Id
+             * Format: uuid
+             */
+            change_id: string;
+        };
+        /** Duplicate */
+        Duplicate: {
+            /** Row */
+            row: number;
+            /** Why */
+            why: string;
+        };
+        /** ForecastOut */
+        ForecastOut: {
+            /** Cash */
+            cash: string;
+            /** Reserve */
+            reserve: string;
+            /** Weeks */
+            weeks: components["schemas"]["WeekOut"][];
+            /** Late */
+            late: string[];
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
+        };
+        /** ImportDone */
+        ImportDone: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Filename */
+            filename: string;
+            /** Row Count */
+            row_count: number;
+            /** Accepted Count */
+            accepted_count: number;
+            /** Duplicate Count */
+            duplicate_count: number;
+            /** Rejected Count */
+            rejected_count: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Change Id
+             * Format: uuid
+             */
+            change_id: string;
+        };
+        /** ImportIn */
+        ImportIn: {
+            /** Rows */
+            rows: components["schemas"]["ImportRow"][];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Filename */
+            filename: string;
+            /** Header */
+            header: string[];
+            /**
+             * Keep
+             * @description Likely duplicates someone looked at and wants anyway
+             */
+            keep: number[];
+            /** Rejected */
+            rejected: components["schemas"]["RejectedRow"][];
+        };
+        /** ImportRow */
+        ImportRow: {
+            /** Row */
+            row: number;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Description */
+            description: string;
+            /** Amount */
+            amount: number | string;
+            /**
+             * Reference
+             * @default
+             */
+            reference: string;
         };
         /** InviteCreated */
         InviteCreated: {
@@ -431,6 +1022,180 @@ export interface components {
             /** Email Matches */
             email_matches: boolean;
         };
+        /** ItemIn */
+        ItemIn: {
+            /** Title */
+            title: string;
+            /**
+             * Party
+             * @default
+             */
+            party: string;
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "in" | "out";
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "invoice" | "bill" | "payroll" | "tax" | "rent" | "loan" | "income" | "other";
+            /** Amount */
+            amount: number | string;
+            /**
+             * Expected On
+             * Format: date
+             */
+            expected_on: string;
+            /** Due On */
+            due_on?: string | null;
+            /** Issued On */
+            issued_on?: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "draft" | "expected" | "confirmed" | "cancelled";
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "high" | "medium" | "low";
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /**
+             * Repeat
+             * @default none
+             * @enum {string}
+             */
+            repeat: "none" | "weekly" | "biweekly" | "monthly" | "quarterly" | "annual";
+            /** Repeat Until */
+            repeat_until?: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+        };
+        /** ItemOut */
+        ItemOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Title */
+            title: string;
+            /** Party */
+            party: string;
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "in" | "out";
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "invoice" | "bill" | "payroll" | "tax" | "rent" | "loan" | "income" | "other";
+            /** Amount */
+            amount: string;
+            /**
+             * Expected On
+             * Format: date
+             */
+            expected_on: string;
+            /** Due On */
+            due_on: string | null;
+            /** Issued On */
+            issued_on: string | null;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "draft" | "expected" | "confirmed" | "paid" | "cancelled";
+            /**
+             * Confidence
+             * @enum {string}
+             */
+            confidence: "high" | "medium" | "low";
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /**
+             * Repeat
+             * @enum {string}
+             */
+            repeat: "none" | "weekly" | "biweekly" | "monthly" | "quarterly" | "annual";
+            /** Repeat Until */
+            repeat_until: string | null;
+            /** Original Amount */
+            original_amount: string;
+            /**
+             * Original On
+             * Format: date
+             */
+            original_on: string;
+            /** Payments */
+            payments: components["schemas"]["PaymentOut"][];
+        };
+        /** ItemPatch */
+        ItemPatch: {
+            /** Title */
+            title?: string | null;
+            /** Party */
+            party?: string | null;
+            /** Direction */
+            direction?: ("in" | "out") | null;
+            /** Kind */
+            kind?: ("invoice" | "bill" | "payroll" | "tax" | "rent" | "loan" | "income" | "other") | null;
+            /** Amount */
+            amount?: (number | string) | null;
+            /** Expected On */
+            expected_on?: string | null;
+            /** Due On */
+            due_on?: string | null;
+            /** Issued On */
+            issued_on?: string | null;
+            /** Status */
+            status?: ("draft" | "expected" | "confirmed" | "cancelled") | null;
+            /** Confidence */
+            confidence?: ("high" | "medium" | "low") | null;
+            /** Category Id */
+            category_id?: string | null;
+            /** Repeat */
+            repeat?: ("none" | "weekly" | "biweekly" | "monthly" | "quarterly" | "annual") | null;
+            /** Repeat Until */
+            repeat_until?: string | null;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+        };
+        /** LineOut */
+        LineOut: {
+            /**
+             * Source
+             * @description The id of the cash item, or of the scenario's own extra
+             */
+            source: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Amount */
+            amount: string;
+            /** Confirmed */
+            confirmed: boolean;
+        };
         /** MeOut */
         MeOut: {
             /**
@@ -463,6 +1228,31 @@ export interface components {
             role: "owner" | "admin" | "member" | "viewer";
             /** You */
             you: boolean;
+        };
+        /** NoteIn */
+        NoteIn: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Body */
+            body: string;
+        };
+        /** NoteOut */
+        NoteOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Body */
+            body: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
         };
         /** OpeningIn */
         OpeningIn: {
@@ -501,6 +1291,71 @@ export interface components {
              */
             created_at: string;
         };
+        /** OverrideIn */
+        OverrideIn: {
+            /** Category Id */
+            category_id: string | null;
+            /** Excluded */
+            excluded: boolean;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /**
+             * Rule
+             * @description Also file every matching row this way from now on
+             */
+            rule?: string | null;
+        };
+        /**
+         * PaymentIn
+         * @description Either a bank row that is already here, or a new one typed in by hand.
+         */
+        PaymentIn: {
+            /**
+             * Transaction Id
+             * Format: uuid
+             */
+            transaction_id: string;
+            /** Amount */
+            amount?: (number | string) | null;
+            /** Day */
+            day?: string | null;
+        };
+        /** PaymentOut */
+        PaymentOut: {
+            /**
+             * Transaction Id
+             * Format: uuid
+             */
+            transaction_id: string;
+            /** Amount */
+            amount: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Description */
+            description: string;
+            /** Typed In */
+            typed_in: boolean;
+        };
+        /** PreviewIn */
+        PreviewIn: {
+            /** Rows */
+            rows: components["schemas"]["ImportRow"][];
+        };
+        /** RejectedRow */
+        RejectedRow: {
+            /** Row */
+            row: number;
+            /** Reason */
+            reason: string;
+            /** Cells */
+            cells: string[];
+        };
         /** RoleIn */
         RoleIn: {
             /**
@@ -509,10 +1364,254 @@ export interface components {
              */
             role: "owner" | "admin" | "member" | "viewer";
         };
+        /** RuleOut */
+        RuleOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Contains */
+            contains: string;
+            /**
+             * Category Id
+             * Format: uuid
+             */
+            category_id: string;
+            /** Enabled */
+            enabled: boolean;
+        };
+        /** RulePatch */
+        RulePatch: {
+            /** Enabled */
+            enabled: boolean;
+        };
+        /** ScenarioExtra */
+        "ScenarioExtra-Input": {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Title */
+            title: string;
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "in" | "out";
+            /** Amount */
+            amount: number | string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * Repeat
+             * @default none
+             * @enum {string}
+             */
+            repeat: "none" | "weekly" | "biweekly" | "monthly" | "quarterly" | "annual";
+        };
+        /** ScenarioExtra */
+        "ScenarioExtra-Output": {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Title */
+            title: string;
+            /**
+             * Direction
+             * @enum {string}
+             */
+            direction: "in" | "out";
+            /** Amount */
+            amount: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * Repeat
+             * @default none
+             * @enum {string}
+             */
+            repeat: "none" | "weekly" | "biweekly" | "monthly" | "quarterly" | "annual";
+        };
+        /** ScenarioIn */
+        ScenarioIn: {
+            /**
+             * Delay Days
+             * @default 0
+             */
+            delay_days: number;
+            /** Percents */
+            percents?: {
+                [key: string]: number;
+            };
+            /** Extras */
+            extras?: components["schemas"]["ScenarioExtra-Input"][];
+            /** Reserve Amount */
+            reserve_amount?: (number | string) | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Scenario Type
+             * @default custom
+             * @enum {string}
+             */
+            scenario_type: "cautious" | "optimistic" | "custom";
+        };
+        /** ScenarioOut */
+        ScenarioOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Scenario Type
+             * @enum {string}
+             */
+            scenario_type: "cautious" | "optimistic" | "custom";
+            /** Delay Days */
+            delay_days: number;
+            /** Percents */
+            percents: {
+                [key: string]: number;
+            };
+            /** Extras */
+            extras: components["schemas"]["ScenarioExtra-Output"][];
+            /** Reserve Amount */
+            reserve_amount: string | null;
+            /** Snapshots */
+            snapshots: components["schemas"]["SnapshotOut"][];
+            forecast: components["schemas"]["ForecastOut"];
+        };
+        /** ScenarioPatch */
+        ScenarioPatch: {
+            /** Name */
+            name: string;
+        };
+        /** SnapshotIn */
+        SnapshotIn: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+        };
+        /** SnapshotOut */
+        SnapshotOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Version */
+            version: number;
+            /**
+             * As Of
+             * Format: date
+             */
+            as_of: string;
+            /** Low Amount */
+            low_amount: string;
+            /** Low Week */
+            low_week: number;
+            /** End Amount */
+            end_amount: string;
+            /** Weeks Below */
+            weeks_below: number;
+        };
         /** TokenIn */
         TokenIn: {
             /** Token */
             token: string;
+        };
+        /** TransactionIn */
+        TransactionIn: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Description */
+            description: string;
+            /**
+             * Amount
+             * @description Money in is positive, money out is negative
+             */
+            amount: number | string;
+            /** Category Id */
+            category_id?: string | null;
+        };
+        /** TransactionOut */
+        TransactionOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Batch Id */
+            batch_id: string | null;
+            /** Source Row */
+            source_row: number | null;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /** Description */
+            description: string;
+            /** Amount */
+            amount: string;
+            /** Reference */
+            reference: string;
+            /**
+             * Category Id
+             * @description What the file or a rule gave this row. A correction never replaces it.
+             */
+            category_id: string | null;
+            /** Fixed Category Id */
+            fixed_category_id: string | null;
+            /** Excluded */
+            excluded: boolean;
+            /** Fix Reason */
+            fix_reason: string;
+        };
+        /** TransactionPage */
+        TransactionPage: {
+            /** Rows */
+            rows: components["schemas"]["TransactionOut"][];
+            /** Count */
+            count: number;
+            /** Net */
+            net: string;
+        };
+        /** UndoIn */
+        UndoIn: {
+            /**
+             * Change Id
+             * Format: uuid
+             */
+            change_id: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -526,6 +1625,30 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** WeekOut */
+        WeekOut: {
+            /** Number */
+            number: number;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /** Opening */
+            opening: string;
+            /** Confirmed In */
+            confirmed_in: string;
+            /** Expected In */
+            expected_in: string;
+            /** Confirmed Out */
+            confirmed_out: string;
+            /** Expected Out */
+            expected_out: string;
+            /** Closing */
+            closing: string;
+            /** Lines */
+            lines: components["schemas"]["LineOut"][];
         };
     };
     responses: never;
@@ -725,6 +1848,7 @@ export interface operations {
         parameters: {
             query?: {
                 before?: number | null;
+                limit?: number;
             };
             header?: never;
             path: {
@@ -1000,6 +2124,838 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BusinessRef"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_businesses__business_id__book_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BookOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    undo_change_businesses__business_id__undo_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UndoIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_category_businesses__business_id__categories_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_category_businesses__business_id__categories__category_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                category_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CategoryPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_rule_businesses__business_id__rules__rule_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                rule_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RulePatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_note_businesses__business_id__notes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_scenario_businesses__business_id__scenarios_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScenarioIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_scenario_businesses__business_id__scenarios__scenario_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scenario_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rename_scenario_businesses__business_id__scenarios__scenario_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scenario_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScenarioPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_assumptions_businesses__business_id__scenarios__scenario_id__assumptions_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scenario_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssumptionsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_snapshot_businesses__business_id__scenarios__scenario_id__snapshots_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scenario_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SnapshotIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_transactions_businesses__business_id__transactions_get: {
+        parameters: {
+            query?: {
+                q?: string;
+                show?: "all" | "none" | "imported" | "manual" | "excluded";
+                category_id?: string | null;
+                direction?: ("in" | "out") | null;
+                since?: string | null;
+                until?: string | null;
+                offset?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_transaction_businesses__business_id__transactions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransactionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    correct_businesses__business_id__transactions__transaction_id__override_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transaction_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OverrideIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reset_businesses__business_id__transactions__transaction_id__override_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                transaction_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    preview_import_businesses__business_id__imports_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Duplicate"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    confirm_import_businesses__business_id__imports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportDone"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    rejected_rows_businesses__business_id__imports__batch_id__rejected_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                batch_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchRows"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_import_businesses__business_id__imports__batch_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                batch_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_item_businesses__business_id__cash_items_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_item_businesses__business_id__cash_items__item_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    find_matches_businesses__business_id__cash_items__item_id__matches_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransactionOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    pay_businesses__business_id__cash_items__item_id__payments_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    take_back_businesses__business_id__cash_items__item_id__payments__transaction_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                item_id: string;
+                transaction_id: string;
+                business_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Changed"];
                 };
             };
             /** @description Validation Error */

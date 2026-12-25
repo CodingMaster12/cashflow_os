@@ -9,8 +9,9 @@ Built so far:
 | Landing page | Done |
 | Demo (`/demo`) | All nine screens work on made-up data kept in the visitor's browser |
 | Forecast engine | Done in Python (for real businesses) and TypeScript (for the demo), checked against the same cases |
-| Accounts, business setup, team invites, audit log | Work locally and against Neon. Off on the live site until its settings below are filled in |
-| Saving imports, invoices, forecasts and scenarios to an account | Not built yet |
+| Accounts, business setup, team invites, audit log | Done |
+| Saving imports, invoices, bills, payments, categories, rules, scenarios and notes to an account, with undo | Done. A database set up before this needs migration `0002` before the new code goes live |
+| Invite and sign-up emails from your own address | Not built yet. Invites give a link to copy |
 
 Live at https://cashflow-os-pied.vercel.app. Merging to `main` updates it.
 
@@ -72,8 +73,8 @@ The database and sign-in run on [Neon](https://neon.com). `.env.example` explain
 
 ## How it fits together
 
-- `apps/web`: Next.js. `src/landing` is the canvas scene, `src/demo` the demo, `src/app/app` the signed-in app.
-- `services/api`: FastAPI and Postgres. Each table refuses rows from other businesses, using row-level security and a database role that cannot bypass it. The audit log is written by database triggers, and the API has no permission to edit it.
+- `apps/web`: Next.js. `src/landing` is the canvas scene. `src/book` holds the screens, shared by the demo (`src/demo`, saves to the browser) and real accounts (`src/account`, saves to the API). Every change is one typed command in `src/book/commands.ts`.
+- `services/api`: FastAPI and Postgres. Each table refuses rows from other businesses, using row-level security and a database role that cannot bypass it. The audit log is written by database triggers, and the API has no permission to edit it. Undo reads that log, and refuses if someone has changed the same record since.
 - Sign-in: Neon Auth. The session sits in cookies that page scripts cannot read. `src/proxy.ts` checks it on every private page and passes a 15-minute token to the API, which verifies the signature and refuses unconfirmed emails.
 - `infra`: local database and stand-in sign-in service.
 - `mockup`: the approved design study.
@@ -91,6 +92,7 @@ The database and sign-in run on [Neon](https://neon.com). `.env.example` explain
 
 - The demo's "today" is fixed at January 4, 2027, so its numbers match the landing page.
 - Demo changes stay in one browser. Clearing site data removes them.
+- A repeating item is dropped from the forecast once its day passes. If its bank row has not been imported yet, today's cash is too high until it is. If its row is imported on the day itself, it counts twice until the next day.
 - No rate limiting beyond the sign-in service's own, and no account deletion yet.
 - Real sign-up emails need your own email provider connected in Neon.
 - The forecast is an estimate for planning, not accounting, tax, lending, legal or investment advice.

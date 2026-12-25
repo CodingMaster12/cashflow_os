@@ -18,3 +18,4 @@ export const useSearchParams = () => new URLSearchParams(useUrl().split("?")[1])
 export default function Link({ href, onClick, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
   return <a href={href} {...rest} onClick={e => { onClick?.(e); e.preventDefault(); go(href); }} />;
 }
+export const useLinkStatus = () => ({ pending: false });

@@ -1,21 +1,21 @@
 import { createRoot } from "react-dom/client";
-import { DemoShell } from "@/demo/Shell";
-import { Audit } from "@/demo/screens/Audit";
-import { CashItems } from "@/demo/screens/CashItems";
-import { Forecast } from "@/demo/screens/Forecast";
-import { Imports } from "@/demo/screens/Imports";
-import { Insights } from "@/demo/screens/Insights";
-import { Overview } from "@/demo/screens/Overview";
-import { Scenarios } from "@/demo/screens/Scenarios";
-import { Settings } from "@/demo/screens/Settings";
-import { Transactions } from "@/demo/screens/Transactions";
+import { DemoBook } from "@/demo/DemoBook";
+import { Audit } from "@/demo/Audit";
+import { CashItems } from "@/book/screens/CashItems";
+import { Forecast } from "@/book/screens/Forecast";
+import { Imports } from "@/book/screens/Imports";
+import { Insights } from "@/book/screens/Insights";
+import { Overview } from "@/book/screens/Overview";
+import { Scenarios } from "@/book/screens/Scenarios";
+import { Settings } from "@/demo/Settings";
+import { Transactions } from "@/book/screens/Transactions";
 import { Landing } from "@/landing/Landing";
 import { usePathname } from "./next";
 
 const SCREENS: Record<string, () => React.ReactNode> = { overview: Overview, forecast: Forecast, transactions: Transactions, "cash-items": CashItems, scenarios: Scenarios, insights: Insights, imports: Imports, settings: Settings, "audit-log": Audit };
 function App() {
   const path = usePathname(), Screen = SCREENS[path.slice(6)];
-  return Screen ? <DemoShell accounts={false}><Screen key={path} /></DemoShell> : <Landing accounts={false} />;
+  return Screen ? <DemoBook accounts={false}><Screen key={path} /></DemoBook> : <Landing accounts={false} />;
 }
 // The host page blocks downloads and printing, so say so instead of doing nothing.
 document.addEventListener("click", e => {

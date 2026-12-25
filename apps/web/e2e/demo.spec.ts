@@ -40,10 +40,11 @@ test("moving an invoice changes the forecast, survives a reload and is logged", 
   for (let i = 0; i < 9; i++) await page.keyboard.press("ArrowRight");
   await expect(tag).toHaveAttribute("aria-valuenow", "12");
   await expect(page.getByRole("heading", { level: 2 })).toHaveText(/runs out of cash|dips under/);
+  await expect(page.getByText(/^Moved Furnace install/)).toBeVisible(); // Saved once, after the last press.
   await page.reload();
   await expect(tag).toHaveAttribute("aria-valuenow", "12");
   await page.getByRole("link", { name: "Audit log", exact: true }).click();
-  await expect(page.getByText(/moved Furnace install/).first()).toBeVisible();
+  await expect(page.getByText(/moved Furnace install/)).toHaveCount(1);
 });
 
 test("dragging with a mouse works and undo puts it back", async ({ page }) => {
@@ -72,6 +73,9 @@ test("import the sample file, then the same file again brings in nothing new", a
   await page.getByRole("button", { name: "Try the sample file" }).click();
   await expect(page.getByText("0 rows will import.")).toBeVisible();
   await page.getByRole("button", { name: "Cancel" }).click();
+  await page.getByRole("button", { name: "Remove sample-chequing.csv" }).click();
+  await page.getByRole("button", { name: "Yes, remove 6 rows" }).click();
+  await expect(page.getByRole("button", { name: "Remove sample-chequing.csv" })).toHaveCount(0);
   await page.locator("input[type=file]").setInputFiles({ name: "x.csv", mimeType: "text/csv", buffer: Buffer.from("%PDF-1.7") });
   await expect(page.getByText("This is not a CSV file.")).toBeVisible();
 });
@@ -93,6 +97,12 @@ test("add a bill, record a payment, and see neither counted twice", async ({ pag
   await page.getByRole("link", { name: "Overview" }).click();
   await expect(figure(page, "Cash today")).toHaveText("$23,000");
   await expect(figure(page, "Lowest point")).toHaveText("$10,090");
+  await page.getByRole("link", { name: "Cash items" }).click();
+  await page.getByRole("button", { name: /Paid or cancelled/ }).click();
+  await page.getByRole("button", { name: "New ladder", exact: true }).click();
+  await page.getByRole("button", { name: /Take back/ }).click();
+  await page.getByRole("link", { name: "Overview" }).click();
+  await expect(figure(page, "Cash today")).toHaveText("$24,000");
 });
 
 test("a scenario never changes the base forecast", async ({ page }) => {

@@ -7,7 +7,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Annotated, Any, Literal
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import jwt
 from fastapi import Depends, Request
@@ -49,6 +49,8 @@ class Caller:
     """The signed-in user and one database transaction that can only see their data."""
     db: Session
     user: User
+    change: UUID
+    """Marks everything this request changes, so it can be undone together."""
 
     def because(self, reason: str) -> None:
         self.db.execute(text("select set_config('app.reason', :r, true)"), {"r": reason})
@@ -61,7 +63,8 @@ def caller(request: Request) -> Iterator[Caller]:
     claims = read_token(token)
     uid, email = UUID(claims["sub"]), str(claims["email"])
     with Session(engine(), expire_on_commit=False) as db, db.begin():
-        db.execute(text("select set_config('app.user_id', :u, true)"), {"u": str(uid)})
+        change = uuid4()
+        db.execute(text("select set_config('app.user_id', :u, true), set_config('app.change', :c, true)"), {"u": str(uid), "c": str(change)})
         user = db.get(User, uid)
         if user is None:
             # A name typed at sign-up is only a label; it never grants anything.
@@ -71,7 +74,7 @@ def caller(request: Request) -> Iterator[Caller]:
         elif user.email != email:
             user.email = email
             db.flush()
-        yield Caller(db, user)
+        yield Caller(db, user, change)
 
 
 CallerDep = Annotated[Caller, Depends(caller, scope="function")]
@@ -93,7 +96,7 @@ def member(business_id: UUID, who: CallerDep) -> Member:
         .where(Business.id == business_id, Membership.user_id == who.user.id)).one_or_none()
     if row is None:
         raise not_found()
-    return Member(who.db, who.user, row[0], row[1])
+    return Member(who.db, who.user, who.change, row[0], row[1])
 
 
 def admin(m: Annotated[Member, Depends(member)]) -> Member:
@@ -101,5 +104,11 @@ def admin(m: Annotated[Member, Depends(member)]) -> Member:
     return m
 
 
+def editor(m: Annotated[Member, Depends(member)]) -> Member:
+    m.needs("member")
+    return m
+
+
 ViewerDep = Annotated[Member, Depends(member)]
+EditorDep = Annotated[Member, Depends(editor)]
 AdminDep = Annotated[Member, Depends(admin)]

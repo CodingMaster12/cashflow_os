@@ -1,7 +1,8 @@
 from datetime import date, datetime
+from typing import Annotated
 from zoneinfo import ZoneInfo
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 from sqlalchemy import select
 
 from app.core.auth import AdminDep, CallerDep, Member, ViewerDep
@@ -51,7 +52,7 @@ def create_business(body: BusinessIn, who: CallerDep) -> BusinessOut:
     who.db.flush()
     who.db.add(OpeningBalance(business_id=business.id, created_by=who.user.id, **body.opening.model_dump()))
     who.db.flush()
-    return show(Member(who.db, who.user, business, "owner"))
+    return show(Member(who.db, who.user, who.change, business, "owner"))
 
 
 @router.get("/businesses/{business_id}")
@@ -85,7 +86,7 @@ def set_opening(body: OpeningIn, m: AdminDep) -> BusinessOut:
 
 
 @router.get("/businesses/{business_id}/audit-log")
-def audit_log(m: ViewerDep, before: int | None = None) -> AuditPage:
-    q = select(AuditEvent).where(AuditEvent.business_id == m.business.id).order_by(AuditEvent.id.desc()).limit(51)
+def audit_log(m: ViewerDep, before: int | None = None, limit: Annotated[int, Query(ge=1, le=1000)] = 50) -> AuditPage:
+    q = select(AuditEvent).where(AuditEvent.business_id == m.business.id).order_by(AuditEvent.id.desc()).limit(limit + 1)
     rows = list(m.db.scalars(q.where(AuditEvent.id < before) if before else q))
-    return AuditPage(events=[AuditOut.model_validate(r) for r in rows[:50]], next_before=rows[49].id if len(rows) > 50 else None)
+    return AuditPage(events=[AuditOut.model_validate(r) for r in rows[:limit]], next_before=rows[limit - 1].id if len(rows) > limit else None)
