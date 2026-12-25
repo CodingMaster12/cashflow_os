@@ -54,4 +54,4 @@ jobs:
           (cd services/api && uv run uvicorn app.main:app --port 8000) &
           (cd apps/web && npx next start -p 3000) &
           timeout 60 bash -c 'until curl -sf localhost:3000 > /dev/null && curl -sf localhost:8000/health > /dev/null; do sleep 1; done'
-          cd apps/web && npx playwright test accounts --trace off
+          cd apps/web && npx playwright test accounts --workers 1 --trace off
