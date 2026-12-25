@@ -8,12 +8,13 @@ from uuid import uuid4
 
 from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 from starlette.exceptions import HTTPException
 
 from app.api import book, businesses, records, team
+from app.core.config import settings
 from app.core.db import engine
 from app.core.errors import DATABASE, STATES, Problem
 
@@ -107,6 +108,12 @@ async def on_database(request: Request, e: DBAPIError) -> JSONResponse:
         return problem(request, rule.status, rule.code, rule.message)
     log.error("database", extra={"request_id": request.state.id, "error": state or type(e.orig).__name__})
     return problem(request, 500, "server_error", "Something went wrong on our side. Nothing was saved.")
+
+
+@app.get("/", include_in_schema=False)
+def front_door() -> RedirectResponse:
+    """The API has no pages, so someone who opens its address goes to the site."""
+    return RedirectResponse(settings().site_url)
 
 
 @app.get("/health")
