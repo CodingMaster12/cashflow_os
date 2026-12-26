@@ -1,21 +1,22 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { createBusiness } from "@/app/actions/business";
-import { DAYS, INDUSTRIES, MONTHS, PROVINCES, STATE_WORD, type Tone } from "@/lib/options";
+import { DAYS, INDUSTRIES, MONTHS, PROVINCES, STATE_WORD, type Tone, ZONE_FOR } from "@/lib/options";
+import { todayIn } from "@/lib/dates";
 import { readMoney, showMoney } from "@/lib/money";
 import { Field, Say, Select, Submit, useForm } from "./ui";
 import { Water } from "./Water";
 
 const STEP_OF: Record<string, number> = { name: 0, industry: 0, province: 0, cash: 1, as_of: 1, reserve: 2 };
-const today = () => new Date().toLocaleDateString("en-CA");
 
 export function Onboarding() {
   const { state, pending, form } = useForm(createBusiness);
-  const [step, setStep] = useState(0), [v, setV] = useState({ name: "", cash: "", reserve: "", as_of: "" }), [tried, setTried] = useState(-1);
-  const [max, setMax] = useState(""), head = useRef<HTMLHeadingElement>(null), first = useRef(true), [seen, setSeen] = useState(state);
+  const [step, setStep] = useState(0), [v, setV] = useState({ name: "", cash: "", reserve: "", as_of: null as string | null }), [tried, setTried] = useState(-1);
+  const [zone, setZone] = useState(ZONE_FOR.ON), [max, setMax] = useState(""), head = useRef<HTMLHeadingElement>(null), first = useRef(true), [seen, setSeen] = useState(state);
   const put = (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement>) => setV({ ...v, [k]: e.target.value });
-  // The date depends on the person's own clock, so it is filled in the browser.
-  useEffect(() => { const d = today(); setMax(d); setV(x => (x.as_of ? x : { ...x, as_of: d })); }, []); // eslint-disable-line react-hooks/set-state-in-effect
+  // The server judges "today" by the business's own time zone, which can still be on yesterday's date.
+  useEffect(() => { setMax(todayIn(zone)); }, [zone]); // eslint-disable-line react-hooks/set-state-in-effect
+  const asOf = v.as_of ?? max;
   useEffect(() => { if (first.current) first.current = false; else head.current?.focus(); }, [step]);
   if (seen !== state) {
     setSeen(state);
@@ -30,7 +31,7 @@ export function Onboarding() {
   const local: Record<string, string | undefined> = {
     name: v.name.trim() ? undefined : "Enter your business name.",
     cash: cash ? undefined : "Enter an amount, like 24,000. Use a minus if you are overdrawn.",
-    as_of: !v.as_of ? "Pick the date of that balance." : v.as_of > max ? "Pick today or an earlier date." : undefined,
+    as_of: !asOf ? "Pick the date of that balance." : asOf > max ? "Pick today or an earlier date." : undefined,
     reserve: keep ? undefined : "Enter an amount, or 0 if you do not keep one.",
   };
   const problem = (k: string) => (tried >= STEP_OF[k] ? local[k] : undefined) ?? state.fields?.[k];
@@ -52,7 +53,7 @@ export function Onboarding() {
             <fieldset className="field"><legend className="mb-2">Trade</legend><div className="pickset">
               {Object.entries(INDUSTRIES).map(([k, t]) => <label key={k}><input type="radio" name="industry" value={k} defaultChecked={k === "hvac"} /><span>{t}</span></label>)}
             </div></fieldset>
-            <Select label="Province" name="province" options={PROVINCES} defaultValue="ON" />
+            <Select label="Province" name="province" options={PROVINCES} defaultValue="ON" onChange={e => setZone(ZONE_FOR[e.target.value])} />
             <details><summary className="cursor-pointer font-semibold py-2">Week and fiscal year</summary><div className="pair pt-2">
               <Select label="Your week starts" name="week_start_day" options={DAYS} defaultValue="1" />
               <Select label="Fiscal year starts" name="fiscal_year_start_month" options={MONTHS} defaultValue="1" />
@@ -61,7 +62,7 @@ export function Onboarding() {
           <section hidden={step !== 1} className="grid gap-4">
             <h1 ref={step === 1 ? head : null} tabIndex={-1} className="outline-none">How much is in the bank?</h1>
             <Field label="Cash across your business accounts" name="cash" money="big" value={v.cash} onChange={put("cash")} placeholder="24,000" error={problem("cash")} hint="Copy it from your bank’s website. We never ask for your bank login." />
-            <Field label="Balance on" name="as_of" type="date" value={v.as_of} max={max} onChange={put("as_of")} error={problem("as_of") ?? state.fields?.["opening.as_of"]} />
+            <Field label="Balance on" name="as_of" type="date" value={asOf} max={max} onChange={put("as_of")} error={problem("as_of") ?? state.fields?.["opening.as_of"]} />
           </section>
           <section hidden={step !== 2} className="grid gap-4">
             <h1 ref={step === 2 ? head : null} tabIndex={-1} className="outline-none">What should you never dip below?</h1>
