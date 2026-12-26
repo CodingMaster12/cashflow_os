@@ -1,8 +1,5 @@
-const DAY = 864e5;
-const utc = (iso: string) => Date.parse(`${iso}T00:00:00Z`);
-
+/** "2026-12-26" becomes "Dec 26, 2026", whatever time zone the reader is in. */
 export const showDay = (iso: string) =>
-  new Date(utc(iso)).toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-export const daysBetween = (from: string, to: string) => Math.round((utc(to) - utc(from)) / DAY);
-export const showMoment = (iso: string, timeZone: string) =>
+  new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+export const showMoment = (iso: string, timeZone?: string) =>
   new Date(iso).toLocaleString("en-CA", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone });

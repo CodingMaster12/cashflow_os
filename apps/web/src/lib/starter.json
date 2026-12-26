@@ -1,0 +1,542 @@
+{
+ "read_on": "2026-12-26",
+ "openings": [
+  {
+   "key": "A",
+   "field": "fin",
+   "title": "Club treasurer’s handover",
+   "who": "Parent groups and booster clubs that change treasurer every year",
+   "today": "MoneyMinder and BeeKeeper, about $299 a year each",
+   "difference": "Built around the handover: a second person checks the bank statement monthly, and the next treasurer gets a finished book in June.",
+   "scores": {
+    "profit": 6,
+    "demand": 7,
+    "room": 5,
+    "ease": 8,
+    "paying": 8
+   },
+   "why": {
+    "profit": "Low running cost, but clubs are small and want a low yearly price.",
+    "demand": "More than 22,000 PTA units, plus an estimated 60,000 other parent groups.",
+    "room": "BeeKeeper already has approvals. We found nobody selling the handover itself.",
+    "ease": "Accounts, roles, bank file import, undo and a change history already work in our current build.",
+    "paying": "Clubs pay $299 a year for this kind of tool now."
+   },
+   "wrong": [
+    "BeeKeeper already offers approvals, so “two people sign” alone will not win.",
+    "Clubs probably buy once a year, near the start of school. A launch in spring could look like failure.",
+    "We found single cases of theft, not a count of how often it happens."
+   ],
+   "test": "Ask 10 club treasurers how the last handover went. Carry on only if 4 say they would pay $149.",
+   "place": 0
+  },
+  {
+   "key": "E",
+   "field": "edu",
+   "title": "School funding receipt check",
+   "who": "Families claiming back costs from state education accounts",
+   "today": "The state’s own payment portal, plus a shoebox of receipts",
+   "difference": "Checks each receipt before it is sent, so it is not held for manual review.",
+   "scores": {
+    "profit": 6,
+    "demand": 8,
+    "room": 5,
+    "ease": 6,
+    "paying": 6
+   },
+   "why": {
+    "profit": "Reading receipts costs a little per page.",
+    "demand": "Families in Arkansas described long waits for repayment in June 2026.",
+    "room": "Portals flag bad receipts after sending. Few tools check them before.",
+    "ease": "Rules differ by state and change.",
+    "paying": "Families feel the wait, but have not been asked to pay for this."
+   },
+   "wrong": [
+    "Arkansas said in October that repayments now take almost half the time they did in June. The pain may be fading.",
+    "One rule change by a state could end the product."
+   ],
+   "test": "Collect 20 rejected claims from parent groups and see whether a check would have caught them.",
+   "place": 1
+  },
+  {
+   "key": "G",
+   "field": "act",
+   "title": "Solo swim teacher’s desk",
+   "who": "Independent swim teachers with under 60 pupils",
+   "today": "Jackrabbit from $49 a month, or SwimKit at $999 a year",
+   "difference": "One teacher, one pool, weather and make-up lessons handled by text.",
+   "scores": {
+    "profit": 5,
+    "demand": 6,
+    "room": 6,
+    "ease": 7,
+    "paying": 6
+   },
+   "why": {
+    "profit": "Text messages cost money in every country.",
+    "demand": "Steady, seasonal, hard to count.",
+    "room": "Today’s tools are built and priced for swim schools.",
+    "ease": "Bookings, reminders and card payments, nothing unusual.",
+    "paying": "They pay for general booking apps."
+   },
+   "wrong": [
+    "A free booking app may be good enough.",
+    "We found no source that speaks for solo teachers directly."
+   ],
+   "test": "Offer five local teachers a free month and watch who still uses it in week three.",
+   "place": 2
+  },
+  {
+   "key": "C",
+   "field": "fin",
+   "title": "Tiny condo board books",
+   "who": "Self-run condo and home associations under 25 units",
+   "today": "Easy HOA at $49 a month, PayHOA, or a spreadsheet",
+   "difference": "A flat price for the smallest boards, with no fee on bank transfers.",
+   "scores": {
+    "profit": 6,
+    "demand": 6,
+    "room": 4,
+    "ease": 6,
+    "paying": 7
+   },
+   "why": {
+    "profit": "Pays monthly and rarely leaves.",
+    "demand": "Many small boards, slow to change.",
+    "room": "Good flat-fee tools already exist.",
+    "ease": "Owner accounts and dues need care.",
+    "paying": "$49 a month is normal here."
+   },
+   "wrong": [
+    "Reviewers mostly call the current tools good value.",
+    "Holding dues means payment rules in each place."
+   ],
+   "test": "Find 10 boards still on spreadsheets and ask what stopped them from switching.",
+   "place": 3
+  },
+  {
+   "key": "D",
+   "field": "edu",
+   "title": "Classroom aide goal log",
+   "who": "Special education teachers and the aides who record progress",
+   "today": "AbleSpace has a free tier; districts buy larger systems",
+   "difference": "A two-tap log for aides that works offline and fills in the teacher’s report.",
+   "scores": {
+    "profit": 6,
+    "demand": 8,
+    "room": 4,
+    "ease": 4,
+    "paying": 5
+   },
+   "why": {
+    "profit": "Districts pay well, slowly.",
+    "demand": "In one Iowa study more than 1 in 5 teachers worked over 15 extra hours a week.",
+    "room": "A free product already covers much of this.",
+    "ease": "Student records carry strict privacy law.",
+    "paying": "Teachers have little of their own money for tools."
+   },
+   "wrong": [
+    "Student privacy law makes a cheap, hands-off launch unsafe.",
+    "Selling to districts takes months."
+   ],
+   "test": "Do not build until a school has agreed to the privacy terms.",
+   "place": 4
+  },
+  {
+   "key": "B",
+   "field": "fin",
+   "title": "Market stall tax book",
+   "who": "Makers who sell at fairs in several states",
+   "today": "Rate calculators and general tax software",
+   "difference": "One page per fair: the rate, what was sold, and what is owed to whom.",
+   "scores": {
+    "profit": 5,
+    "demand": 6,
+    "room": 6,
+    "ease": 5,
+    "paying": 5
+   },
+   "why": {
+    "profit": "Rate data may cost money.",
+    "demand": "Selling at a fair can mean registering in that state.",
+    "room": "Calculators exist. A book per event does not appear to.",
+    "ease": "Every state has its own forms.",
+    "paying": "Sellers earn little and watch costs."
+   },
+   "wrong": [
+    "A wrong tax rate harms the customer.",
+    "We found no maker complaining about price."
+   ],
+   "test": "Check the rates for one state by hand and offer it to 10 sellers there.",
+   "place": 5
+  },
+  {
+   "key": "H",
+   "field": "act",
+   "title": "One-league referee desk",
+   "who": "A single youth league with 20 to 60 referees",
+   "today": "Assignr from $240 a year; ArbiterSports by quote",
+   "difference": "One league, one price, referees paid the same week.",
+   "scores": {
+    "profit": 5,
+    "demand": 6,
+    "room": 3,
+    "ease": 5,
+    "paying": 6
+   },
+   "why": {
+    "profit": "Paying people adds cost and checks.",
+    "demand": "Every league needs it.",
+    "room": "Several cheap tools already aim at small leagues.",
+    "ease": "Paying referees brings tax forms.",
+    "paying": "Leagues budget for it."
+   },
+   "wrong": [
+    "Cheap rivals are already here."
+   ],
+   "test": "Only worth it with a league as partner.",
+   "place": 6
+  },
+  {
+   "key": "I",
+   "field": "act",
+   "title": "Volunteer pickleball mornings",
+   "who": "Free clubs that run open play in public parks",
+   "today": "CourtReserve at about $50 a month, or a group chat",
+   "difference": "A sign-up sheet and fair rotation for people with no budget.",
+   "scores": {
+    "profit": 4,
+    "demand": 7,
+    "room": 3,
+    "ease": 6,
+    "paying": 4
+   },
+   "why": {
+    "profit": "Volunteers pay little.",
+    "demand": "24.3 million players in 2025.",
+    "room": "Crowded, with free options.",
+    "ease": "A small app.",
+    "paying": "Most play is free."
+   },
+   "wrong": [
+    "Growth slowed to 1.3% in the first half of 2026."
+   ],
+   "test": "Better as a free tool that brings people to something else.",
+   "place": 7
+  },
+  {
+   "key": "F",
+   "field": "edu",
+   "title": "Homeschool co-op desk",
+   "who": "Parent-run teaching groups",
+   "today": "Homeschool-Life at $9.50 a family a year; HomeschoolGo at $199 a year",
+   "difference": "Fair sharing of volunteer hours.",
+   "scores": {
+    "profit": 4,
+    "demand": 5,
+    "room": 3,
+    "ease": 6,
+    "paying": 4
+   },
+   "why": {
+    "profit": "Prices are already very low.",
+    "demand": "Real, but well served.",
+    "room": "At least three products fit.",
+    "ease": "Straightforward.",
+    "paying": "Used to paying almost nothing."
+   },
+   "wrong": [
+    "Incumbents are cheap and good enough."
+   ],
+   "test": "Drop it.",
+   "place": 8
+  }
+ ],
+ "findings": [
+  {
+   "opening": "A",
+   "kind": "price",
+   "claim": "MoneyMinder charges a flat $299 a year with no set-up or per-user fee.",
+   "source": "moneyminder.com",
+   "url": "https://moneyminder.com/?p=15",
+   "trust": 3
+  },
+  {
+   "opening": "A",
+   "kind": "rival",
+   "claim": "BeeKeeper, at $299.40 a year, already offers board approvals.",
+   "source": "business-software.com",
+   "url": "https://www.business-software.com/blog/pta-accounting-software/",
+   "trust": 1
+  },
+  {
+   "opening": "A",
+   "kind": "complaint",
+   "claim": "A reviewer says what matters is handing the program down to a new treasurer every year.",
+   "source": "Capterra reviews",
+   "url": "https://www.capterra.com/p/147716/MoneyMinder/reviews",
+   "trust": 2
+  },
+  {
+   "opening": "A",
+   "kind": "complaint",
+   "claim": "Another says the club ended the year with far less money than the software showed.",
+   "source": "Capterra reviews",
+   "url": "https://www.capterra.com/p/147716/MoneyMinder/reviews",
+   "trust": 2
+  },
+  {
+   "opening": "A",
+   "kind": "demand",
+   "claim": "National PTA counts more than 22,000 units. There is no official count of other parent groups.",
+   "source": "pta.org",
+   "url": "https://www.pta.org/home/About-National-Parent-Teacher-Association/join/presence-of-pta",
+   "trust": 3
+  },
+  {
+   "opening": "A",
+   "kind": "rule",
+   "claim": "State investigators found a club’s lack of two required signatures to be a weakness.",
+   "source": "Tennessee Comptroller, 2025",
+   "url": "https://www.comptroller.tn.gov/content/dam/cot/ia/advanced-search/2025/school-support-organization/OakRidgeHighSchoolNavyJROTCBoosterClubReport.pdf",
+   "trust": 3
+  },
+  {
+   "opening": "A",
+   "kind": "demand",
+   "claim": "A former dance team treasurer misused at least $7,267 of club money.",
+   "source": "Tennessee Comptroller, 2017",
+   "url": "https://comptroller.tn.gov/content/dam/cot/ia/advanced-search/2017/school-support-organization/arlingtonmiddleschooldanceteamboosterclub.pdf",
+   "trust": 3
+  },
+  {
+   "opening": "E",
+   "kind": "complaint",
+   "claim": "Arkansas families spoke out about delayed repayments in June 2026.",
+   "source": "Camden News",
+   "url": "https://www.camdenarknews.com/news/2026/jun/22/families-speak-out-over-delayed-reimbursements/",
+   "trust": 2
+  },
+  {
+   "opening": "E",
+   "kind": "against",
+   "claim": "By October the state said repayments took almost half the time they did in June.",
+   "source": "Arkansas Democrat-Gazette",
+   "url": "https://www.nwaonline.com/news/2026/oct/04/arkansas-touts-faster-payment-processing-for/",
+   "trust": 2
+  },
+  {
+   "opening": "E",
+   "kind": "rule",
+   "claim": "Missing, non-itemized and duplicate receipts are sent for manual review.",
+   "source": "Arizona Christian Homeschools",
+   "url": "https://arizonachristianhomeschools.com/resources/how-long-does-classwallet-reimbursement-take",
+   "trust": 1
+  },
+  {
+   "opening": "G",
+   "kind": "price",
+   "claim": "Jackrabbit Swim is listed at $49 a month for up to 100 students.",
+   "source": "Capterra",
+   "url": "https://capterra.com/p/172589/Jackrabbit-Swim/",
+   "trust": 2
+  },
+  {
+   "opening": "G",
+   "kind": "price",
+   "claim": "SwimKit is listed at a flat $999 a year.",
+   "source": "Capterra",
+   "url": "https://www.capterra.com/p/10036971/SwimKit/",
+   "trust": 2
+  },
+  {
+   "opening": "D",
+   "kind": "demand",
+   "claim": "Of about 190 Iowa special education teachers, more than 20% worked over 15 extra hours a week.",
+   "source": "Northwestern College, Iowa",
+   "url": "https://nwcommons.nwciowa.edu/cgi/viewcontent.cgi?article=1691&context=education_masters",
+   "trust": 2
+  },
+  {
+   "opening": "D",
+   "kind": "rival",
+   "claim": "AbleSpace offers a free starting tier for goal tracking.",
+   "source": "ablespace.io",
+   "url": "https://ablespace.io/pricing/",
+   "trust": 3
+  },
+  {
+   "opening": "C",
+   "kind": "price",
+   "claim": "Easy HOA lists a plan for 1 to 25 units at $49 a month.",
+   "source": "Capterra",
+   "url": "https://www.capterra.com/p/237509/Easy-HOA/pricing/",
+   "trust": 2
+  },
+  {
+   "opening": "C",
+   "kind": "complaint",
+   "claim": "PayHOA reviewers mention card fees and price worries for small associations.",
+   "source": "GetApp reviews",
+   "url": "https://www.getapp.com/real-estate-property-software/a/payhoa/reviews/",
+   "trust": 2
+  },
+  {
+   "opening": "B",
+   "kind": "rule",
+   "claim": "Selling in person at an event generally creates a tax duty in that state.",
+   "source": "Stripe guide",
+   "url": "https://stripe.com/us/resources/more/craft-fair-sales-tax",
+   "trust": 2
+  },
+  {
+   "opening": "B",
+   "kind": "rival",
+   "claim": "A free toolkit offers a sales tax calculator for all US states, but no book per event.",
+   "source": "vendortools.app",
+   "url": "https://vendortools.app/",
+   "trust": 3
+  },
+  {
+   "opening": "H",
+   "kind": "price",
+   "claim": "Assignr’s smallest plan is $240 a year. Direct deposit and tax forms cost extra.",
+   "source": "assignr.com",
+   "url": "https://www.assignr.com/pricing/",
+   "trust": 3
+  },
+  {
+   "opening": "H",
+   "kind": "complaint",
+   "claim": "A rival’s review says Arbiter’s customers complain of bugs, complex screens and high cost.",
+   "source": "faircall.org",
+   "url": "https://www.faircall.org/blog-posts/choosing-the-right-assigning-software",
+   "trust": 1
+  },
+  {
+   "opening": "I",
+   "kind": "demand",
+   "claim": "24.3 million Americans played pickleball in 2025, up 22.8% in a year.",
+   "source": "SFIA",
+   "url": "https://sfia.org/research/u-s-pickleball-participation/",
+   "trust": 3
+  },
+  {
+   "opening": "I",
+   "kind": "against",
+   "claim": "Growth slowed to 1.3% in the first half of 2026.",
+   "source": "SFIA mid-year report",
+   "url": "https://sfia.org/?p=10831",
+   "trust": 3
+  },
+  {
+   "opening": "F",
+   "kind": "price",
+   "claim": "Homeschool-Life charges $9.50 a family a year.",
+   "source": "homeschool-life.com",
+   "url": "https://www.homeschool-life.com/class-registration",
+   "trust": 3
+  },
+  {
+   "opening": "F",
+   "kind": "price",
+   "claim": "HomeschoolGo’s first plan is listed at $199 a year.",
+   "source": "GetApp",
+   "url": "https://www.getapp.com/all-software/a/homeschoolgo/",
+   "trust": 2
+  }
+ ],
+ "plan": {
+  "opening": "A",
+  "promise": "A finished book for the next treasurer, checked by two people all year.",
+  "customer": "club",
+  "price": 149,
+  "period": "year",
+  "price_note": "About half of what the two main rivals charge. Yearly, because clubs budget once a year.",
+  "buyer": "The buyer is the incoming treasurer or the club president, usually a parent with a full-time job. We expect them to look for help around the June handover and again in August. That is a guess to test.",
+  "features": [
+   {
+    "group": "first",
+    "name": "Bank file import",
+    "detail": "Drop in the bank’s CSV. Money in and out sorts itself.",
+    "ready": true
+   },
+   {
+    "group": "first",
+    "name": "Second-person check",
+    "detail": "Someone who cannot spend confirms the bank balance each month.",
+    "ready": false
+   },
+   {
+    "group": "first",
+    "name": "The handover book",
+    "detail": "One link in June: balances, open bills, logins to pass on, and what is due next.",
+    "ready": false
+   },
+   {
+    "group": "first",
+    "name": "Who changed what",
+    "detail": "Every edit is kept and can be undone.",
+    "ready": true
+   },
+   {
+    "group": "later",
+    "name": "Receipts by photo",
+    "detail": "Snap a receipt and match it to a payment.",
+    "ready": false
+   },
+   {
+    "group": "later",
+    "name": "Budget against actual",
+    "detail": "One page the board can read in a meeting.",
+    "ready": false
+   },
+   {
+    "group": "later",
+    "name": "Year-end pack",
+    "detail": "The figures an accountant asks for.",
+    "ready": false
+   },
+   {
+    "group": "never",
+    "name": "Taking payments",
+    "detail": "Holding club money brings licences and risk.",
+    "ready": false
+   },
+   {
+    "group": "never",
+    "name": "Selling tickets or merchandise",
+    "detail": "Others do this well.",
+    "ready": false
+   }
+  ],
+  "channels": [
+   {
+    "name": "Free handover checklist",
+    "detail": "A page people search for in May and June. The product is the easy way to finish it.",
+    "cost": "$0",
+    "strength": 5
+   },
+   {
+    "name": "District handbooks",
+    "detail": "Many districts publish club rules and tool lists. Ask to be on them.",
+    "cost": "$0",
+    "strength": 4
+   },
+   {
+    "name": "The person who leaves",
+    "detail": "Each handover invites the next treasurer. One club becomes a yearly renewal.",
+    "cost": "$0",
+    "strength": 4
+   },
+   {
+    "name": "Search ads in August",
+    "detail": "Only after 10 clubs have paid, and only with your yes.",
+    "cost": "from $100",
+    "strength": 2
+   }
+  ],
+  "hosting_cost": 240,
+  "ai_cost": 120
+ }
+}

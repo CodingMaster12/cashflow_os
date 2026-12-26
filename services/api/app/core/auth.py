@@ -3,6 +3,7 @@
 The token proves who the user is. Roles are never read from it: they come from
 the memberships table on every request, so a removed member loses access at once.
 """
+import hashlib
 from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import lru_cache
@@ -17,7 +18,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.core.db import engine
 from app.core.errors import Problem, forbidden, not_found
-from app.models import Business, Membership, User
+from app.models import Membership, User, Workspace
 
 Role = Literal["owner", "admin", "member", "viewer"]
 RANK: dict[str, int] = {"viewer": 0, "member": 1, "admin": 2, "owner": 3}
@@ -82,7 +83,7 @@ CallerDep = Annotated[Caller, Depends(caller, scope="function")]
 
 @dataclass
 class Member(Caller):
-    business: Business
+    workspace: Workspace
     role: str
 
     def needs(self, role: Role) -> None:
@@ -90,13 +91,17 @@ class Member(Caller):
             raise forbidden()
 
 
-def member(business_id: UUID, who: CallerDep) -> Member:
-    row = who.db.execute(
-        select(Business, Membership.role).join(Membership, Membership.business_id == Business.id)
-        .where(Business.id == business_id, Membership.user_id == who.user.id)).one_or_none()
+def membership(db: Session, workspace_id: UUID, user_id: UUID) -> tuple[Workspace, str]:
+    row = db.execute(
+        select(Workspace, Membership.role).join(Membership, Membership.workspace_id == Workspace.id)
+        .where(Workspace.id == workspace_id, Membership.user_id == user_id)).one_or_none()
     if row is None:
         raise not_found()
-    return Member(who.db, who.user, who.change, row[0], row[1])
+    return row[0], row[1]
+
+
+def member(workspace_id: UUID, who: CallerDep) -> Member:
+    return Member(who.db, who.user, who.change, *membership(who.db, workspace_id, who.user.id))
 
 
 def admin(m: Annotated[Member, Depends(member)]) -> Member:
@@ -112,3 +117,29 @@ def editor(m: Annotated[Member, Depends(member)]) -> Member:
 ViewerDep = Annotated[Member, Depends(member)]
 EditorDep = Annotated[Member, Depends(editor)]
 AdminDep = Annotated[Member, Depends(admin)]
+
+
+def digest(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+KEY_START = "lf_"
+
+
+def helper(request: Request) -> Iterator[Member]:
+    """A program with a key. It sees one workspace, and the database refuses it anything that needs a person's yes."""
+    scheme, _, key = request.headers.get("authorization", "").partition(" ")
+    refused = Problem(401, "bad_key", "This helper key does not work. Make a new one in Settings.")
+    if scheme.lower() != "bearer" or not key.startswith(KEY_START) or len(key) > 100:
+        raise refused
+    with Session(engine(), expire_on_commit=False) as db, db.begin():
+        found = db.execute(text("select business_id, user_id from app.use_helper_key(:h)"), {"h": digest(key)}).one_or_none()
+        if found is None:
+            raise refused
+        change = uuid4()
+        db.execute(text("select set_config('app.user_id', :u, true), set_config('app.change', :c, true), set_config('app.helper', 'on', true)"),
+                   {"u": str(found.user_id), "c": str(change)})
+        yield Member(db, db.get_one(User, found.user_id), change, *membership(db, found.business_id, found.user_id))
+
+
+HelperDep = Annotated[Member, Depends(helper, scope="function")]

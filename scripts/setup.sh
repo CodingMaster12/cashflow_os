@@ -19,7 +19,7 @@ DATABASE_URL=postgresql+psycopg://cashflow_api:$api@localhost:54322/cashflow
 MIGRATION_DATABASE_URL=postgresql+psycopg://neondb_owner:$owner@localhost:54322/cashflow
 SMTP_HOST=localhost
 SMTP_PORT=54325
-MAIL_FROM="CashFlow OS <hello@cashflow.local>"
+MAIL_FROM="Landfall <hello@landfall.local>"
 ENV
   echo "wrote .env"
 fi

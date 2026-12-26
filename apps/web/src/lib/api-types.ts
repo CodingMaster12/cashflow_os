@@ -21,7 +21,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/auth/businesses": {
+    "/workspaces": {
         parameters: {
             query?: never;
             header?: never;
@@ -30,51 +30,125 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Create Business */
-        post: operations["create_business_auth_businesses_post"];
+        /** Create */
+        post: operations["create_workspaces_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/businesses/{business_id}": {
+    "/workspaces/{workspace_id}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Read Business */
-        get: operations["read_business_businesses__business_id__get"];
+        /** Read */
+        get: operations["read_workspaces__workspace_id__get"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        /** Edit Business */
-        patch: operations["edit_business_businesses__business_id__patch"];
+        /** Rename */
+        patch: operations["rename_workspaces__workspace_id__patch"];
         trace?: never;
     };
-    "/businesses/{business_id}/opening-balances": {
+    "/workspaces/{workspace_id}/brief": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** List Opening */
-        get: operations["list_opening_businesses__business_id__opening_balances_get"];
-        put?: never;
-        /** Set Opening */
-        post: operations["set_opening_businesses__business_id__opening_balances_post"];
+        get?: never;
+        /**
+         * Set Brief
+         * @description Where to look. The first answer also brings in the starting research.
+         */
+        put: operations["set_brief_workspaces__workspace_id__brief_put"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/businesses/{business_id}/audit-log": {
+    "/workspaces/{workspace_id}/weights": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Weights */
+        put: operations["set_weights_workspaces__workspace_id__weights_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/limits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Limits */
+        put: operations["set_limits_workspaces__workspace_id__limits_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/helper-keys": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Keys */
+        get: operations["list_keys_workspaces__workspace_id__helper_keys_get"];
+        put?: never;
+        /**
+         * Make Key
+         * @description The key is shown once. Only a fingerprint of it is kept.
+         */
+        post: operations["make_key_workspaces__workspace_id__helper_keys_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/helper-keys/{key_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Stop Key */
+        delete: operations["stop_key_workspaces__workspace_id__helper_keys__key_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/audit-log": {
         parameters: {
             query?: never;
             header?: never;
@@ -82,7 +156,7 @@ export interface paths {
             cookie?: never;
         };
         /** Audit Log */
-        get: operations["audit_log_businesses__business_id__audit_log_get"];
+        get: operations["audit_log_workspaces__workspace_id__audit_log_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -91,7 +165,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/businesses/{business_id}/members": {
+    "/workspaces/{workspace_id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Undo Change */
+        post: operations["undo_change_workspaces__workspace_id__undo_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Export
+         * @description Everything Landfall holds about this workspace, for a person to keep.
+         */
+        get: operations["export_workspaces__workspace_id__export_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/members": {
         parameters: {
             query?: never;
             header?: never;
@@ -99,7 +210,7 @@ export interface paths {
             cookie?: never;
         };
         /** List Members */
-        get: operations["list_members_businesses__business_id__members_get"];
+        get: operations["list_members_workspaces__workspace_id__members_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -108,7 +219,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/businesses/{business_id}/members/{user_id}": {
+    "/workspaces/{workspace_id}/members/{user_id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -119,14 +230,14 @@ export interface paths {
         put?: never;
         post?: never;
         /** Remove Member */
-        delete: operations["remove_member_businesses__business_id__members__user_id__delete"];
+        delete: operations["remove_member_workspaces__workspace_id__members__user_id__delete"];
         options?: never;
         head?: never;
         /** Change Role */
-        patch: operations["change_role_businesses__business_id__members__user_id__patch"];
+        patch: operations["change_role_workspaces__workspace_id__members__user_id__patch"];
         trace?: never;
     };
-    "/businesses/{business_id}/invites": {
+    "/workspaces/{workspace_id}/invites": {
         parameters: {
             query?: never;
             header?: never;
@@ -134,17 +245,17 @@ export interface paths {
             cookie?: never;
         };
         /** List Invites */
-        get: operations["list_invites_businesses__business_id__invites_get"];
+        get: operations["list_invites_workspaces__workspace_id__invites_get"];
         put?: never;
         /** Invite */
-        post: operations["invite_businesses__business_id__invites_post"];
+        post: operations["invite_workspaces__workspace_id__invites_post"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/businesses/{business_id}/invites/{invite_id}": {
+    "/workspaces/{workspace_id}/invites/{invite_id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -155,7 +266,7 @@ export interface paths {
         put?: never;
         post?: never;
         /** Cancel Invite */
-        delete: operations["cancel_invite_businesses__business_id__invites__invite_id__delete"];
+        delete: operations["cancel_invite_workspaces__workspace_id__invites__invite_id__delete"];
         options?: never;
         head?: never;
         patch?: never;
@@ -195,325 +306,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/businesses/{business_id}/book": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Read */
-        get: operations["read_businesses__business_id__book_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/businesses/{business_id}/undo": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Undo Change */
-        post: operations["undo_change_businesses__business_id__undo_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/businesses/{business_id}/categories": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Add Category */
-        post: operations["add_category_businesses__business_id__categories_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/businesses/{business_id}/categories/{category_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /** Edit Category */
-        patch: operations["edit_category_businesses__business_id__categories__category_id__patch"];
-        trace?: never;
-    };
-    "/businesses/{business_id}/rules/{rule_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /** Edit Rule */
-        patch: operations["edit_rule_businesses__business_id__rules__rule_id__patch"];
-        trace?: never;
-    };
-    "/businesses/{business_id}/notes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Add Note */
-        post: operations["add_note_businesses__business_id__notes_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/businesses/{business_id}/scenarios": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Add Scenario */
-        post: operations["add_scenario_businesses__business_id__scenarios_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/businesses/{business_id}/scenarios/{scenario_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /** Remove Scenario */
-        delete: operations["remove_scenario_businesses__business_id__scenarios__scenario_id__delete"];
-        options?: never;
-        head?: never;
-        /** Rename Scenario */
-        patch: operations["rename_scenario_businesses__business_id__scenarios__scenario_id__patch"];
-        trace?: never;
-    };
-    "/businesses/{business_id}/scenarios/{scenario_id}/assumptions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /** Set Assumptions */
-        put: operations["set_assumptions_businesses__business_id__scenarios__scenario_id__assumptions_put"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/businesses/{business_id}/scenarios/{scenario_id}/snapshots": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Save Snapshot */
-        post: operations["save_snapshot_businesses__business_id__scenarios__scenario_id__snapshots_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/businesses/{business_id}/transactions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Transactions */
-        get: operations["list_transactions_businesses__business_id__transactions_get"];
-        put?: never;
-        /** Add Transaction */
-        post: operations["add_transaction_businesses__business_id__transactions_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/businesses/{business_id}/transactions/{transaction_id}/override": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /**
-         * Correct
-         * @description A correction sits on top of the bank row. The row itself never changes.
-         */
-        put: operations["correct_businesses__business_id__transactions__transaction_id__override_put"];
-        post?: never;
-        /** Reset */
-        delete: operations["reset_businesses__business_id__transactions__transaction_id__override_delete"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/businesses/{business_id}/imports/preview": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Preview Import */
-        post: operations["preview_import_businesses__business_id__imports_preview_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/businesses/{business_id}/imports": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Confirm Import
-         * @description All of it is saved or none of it is. Duplicates are looked for again here, in case someone else just imported the same file.
-         */
-        post: operations["confirm_import_businesses__business_id__imports_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/businesses/{business_id}/imports/{batch_id}/rejected": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Rejected Rows */
-        get: operations["rejected_rows_businesses__business_id__imports__batch_id__rejected_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/businesses/{business_id}/imports/{batch_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /**
-         * Remove Import
-         * @description Takes a whole file back out, with any corrections made to its rows.
-         */
-        delete: operations["remove_import_businesses__business_id__imports__batch_id__delete"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/businesses/{business_id}/cash-items": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Add Item */
-        post: operations["add_item_businesses__business_id__cash_items_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/businesses/{business_id}/cash-items/{item_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /** Edit Item */
-        patch: operations["edit_item_businesses__business_id__cash_items__item_id__patch"];
-        trace?: never;
-    };
-    "/businesses/{business_id}/cash-items/{item_id}/matches": {
+    "/workspaces/{workspace_id}/findings": {
         parameters: {
             query?: never;
             header?: never;
@@ -521,10 +314,10 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Find Matches
-         * @description Bank rows that could be this item's payment, closest amount first.
+         * List Findings
+         * @description The newest 500. Older ones stay saved and still count.
          */
-        get: operations["find_matches_businesses__business_id__cash_items__item_id__matches_get"];
+        get: operations["list_findings_workspaces__workspace_id__findings_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -533,27 +326,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/businesses/{business_id}/cash-items/{item_id}/payments": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Pay
-         * @description Links an item to the bank row that settled it, so the same money is never counted twice.
-         */
-        post: operations["pay_businesses__business_id__cash_items__item_id__payments_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/businesses/{business_id}/cash-items/{item_id}/payments/{transaction_id}": {
+    "/workspaces/{workspace_id}/findings/{finding_id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -563,11 +336,161 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        /**
-         * Take Back
-         * @description Unlinks the two. The bank row stays, because the bank says it happened. One typed in by hand goes too.
-         */
-        delete: operations["take_back_businesses__business_id__cash_items__item_id__payments__transaction_id__delete"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Mark Finding */
+        patch: operations["mark_finding_workspaces__workspace_id__findings__finding_id__patch"];
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/openings/{opening_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change Opening */
+        patch: operations["change_opening_workspaces__workspace_id__openings__opening_id__patch"];
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/openings/{opening_id}/choose": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Choose */
+        post: operations["choose_workspaces__workspace_id__openings__opening_id__choose_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/openings/{opening_id}/price": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Agree Price */
+        put: operations["agree_price_workspaces__workspace_id__openings__opening_id__price_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/openings/{opening_id}/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Agree Live */
+        put: operations["agree_live_workspaces__workspace_id__openings__opening_id__live_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/fixes/{fix_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Answer Fix */
+        patch: operations["answer_fix_workspaces__workspace_id__fixes__fix_id__patch"];
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start Run */
+        post: operations["start_run_workspaces__workspace_id__runs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workspaces/{workspace_id}/runs/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Cancel Run */
+        delete: operations["cancel_run_workspaces__workspace_id__runs__run_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/helper/next": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Take Next */
+        post: operations["take_next_helper_next_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/helper/runs/{run_id}/results": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send Results */
+        post: operations["send_results_helper_runs__run_id__results_post"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -594,22 +517,6 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /** AssumptionsIn */
-        AssumptionsIn: {
-            /**
-             * Delay Days
-             * @default 0
-             */
-            delay_days: number;
-            /** Percents */
-            percents?: {
-                [key: string]: number;
-            };
-            /** Extras */
-            extras?: components["schemas"]["ScenarioExtra-Input"][];
-            /** Reserve Amount */
-            reserve_amount?: (number | string) | null;
-        };
         /** AuditOut */
         AuditOut: {
             /** Id */
@@ -651,312 +558,323 @@ export interface components {
             /** Next Before */
             next_before: number | null;
         };
-        /** BatchOut */
-        BatchOut: {
+        /** BriefIn */
+        BriefIn: {
+            /** Fields */
+            fields: ("fin" | "edu" | "act")[];
             /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Filename */
-            filename: string;
-            /** Row Count */
-            row_count: number;
-            /** Accepted Count */
-            accepted_count: number;
-            /** Duplicate Count */
-            duplicate_count: number;
-            /** Rejected Count */
-            rejected_count: number;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
-        };
-        /** BatchRows */
-        BatchRows: {
-            /** Header */
-            header: string[];
-            /** Rejected */
-            rejected: components["schemas"]["RejectedRow"][];
-        };
-        /**
-         * BookOut
-         * @description Everything the app's screens need except the bank rows, which are read a page at a time.
-         */
-        BookOut: {
-            /**
-             * Today
-             * Format: date
-             */
-            today: string;
-            /** Categories */
-            categories: components["schemas"]["CategoryOut"][];
-            /** Rules */
-            rules: components["schemas"]["RuleOut"][];
-            /** Items */
-            items: components["schemas"]["ItemOut"][];
-            /** Scenarios */
-            scenarios: components["schemas"]["ScenarioOut"][];
-            /** Batches */
-            batches: components["schemas"]["BatchOut"][];
-            /** Notes */
-            notes: components["schemas"]["NoteOut"][];
-            forecast: components["schemas"]["ForecastOut"];
-            /** Last Bank Day */
-            last_bank_day: string | null;
-            /** Uncategorised */
-            uncategorised: number;
-        };
-        /** BusinessIn */
-        BusinessIn: {
-            /** Name */
-            name: string;
-            /**
-             * Industry
+             * Hours
              * @enum {string}
              */
-            industry: "hvac" | "plumbing" | "electrical" | "landscaping" | "cleaning" | "other";
+            hours: "under_2" | "2_to_5" | "over_5";
             /**
-             * Province
-             * @default ON
+             * Budget
              * @enum {string}
              */
-            province: "AB" | "BC" | "MB" | "NB" | "NL" | "NS" | "NT" | "NU" | "ON" | "PE" | "QC" | "SK" | "YT";
+            budget: "nothing" | "up_to_20" | "up_to_100";
             /**
-             * Timezone
-             * @default America/Toronto
-             */
-            timezone: string;
-            /**
-             * Fiscal Year Start Month
-             * @default 1
-             */
-            fiscal_year_start_month: number;
-            /**
-             * Week Start Day
-             * @description 1 is Monday, 7 is Sunday
-             * @default 1
-             */
-            week_start_day: number;
-            /** Reserve Amount */
-            reserve_amount: number | string;
-            opening: components["schemas"]["OpeningIn"];
-        };
-        /** BusinessOut */
-        BusinessOut: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /** Industry */
-            industry: string;
-            /** Province */
-            province: string;
-            /** Currency */
-            currency: string;
-            /** Timezone */
-            timezone: string;
-            /** Fiscal Year Start Month */
-            fiscal_year_start_month: number;
-            /** Week Start Day */
-            week_start_day: number;
-            /** Reserve Amount */
-            reserve_amount: string;
-            /**
-             * Role
-             * @enum {string}
-             */
-            role: "owner" | "admin" | "member" | "viewer";
-            /**
-             * Today
-             * Format: date
-             */
-            today: string;
-            opening: components["schemas"]["OpeningOut"];
-            /** Over Reserve */
-            over_reserve: string;
-        };
-        /** BusinessPatch */
-        BusinessPatch: {
-            /** Name */
-            name?: string | null;
-            /** Industry */
-            industry?: ("hvac" | "plumbing" | "electrical" | "landscaping" | "cleaning" | "other") | null;
-            /** Province */
-            province?: ("AB" | "BC" | "MB" | "NB" | "NL" | "NS" | "NT" | "NU" | "ON" | "PE" | "QC" | "SK" | "YT") | null;
-            /** Timezone */
-            timezone?: string | null;
-            /** Fiscal Year Start Month */
-            fiscal_year_start_month?: number | null;
-            /** Week Start Day */
-            week_start_day?: number | null;
-            /** Reserve Amount */
-            reserve_amount?: (number | string) | null;
-            /**
-             * Reason
+             * Knows
              * @default
              */
-            reason: string;
+            knows: string;
         };
-        /** BusinessRef */
-        BusinessRef: {
+        /** BriefOut */
+        BriefOut: {
+            /** Fields */
+            fields: ("fin" | "edu" | "act")[];
             /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /**
-             * Role
+             * Hours
              * @enum {string}
              */
-            role: "owner" | "admin" | "member" | "viewer";
-        };
-        /** CategoryIn */
-        CategoryIn: {
+            hours: "under_2" | "2_to_5" | "over_5";
             /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /**
-             * Direction
+             * Budget
              * @enum {string}
              */
-            direction: "in" | "out" | "both";
+            budget: "nothing" | "up_to_20" | "up_to_100";
+            /** Knows */
+            knows: string;
+            weights: components["schemas"]["Weights"];
+            /** Weekly Search */
+            weekly_search: boolean;
+            /** Build Alone */
+            build_alone: boolean;
+            /** Monthly Limit */
+            monthly_limit: number;
+            /** Chosen Opening */
+            chosen_opening: string | null;
         };
-        /** CategoryOut */
-        CategoryOut: {
+        /** BuildIn */
+        BuildIn: {
+            /** Parts */
+            parts: components["schemas"]["BuildPart"][];
+            /** Checks */
+            checks: components["schemas"]["BuildPart"][];
+            /** Preview Url */
+            preview_url?: string | null;
+        };
+        /** BuildItemOut */
+        BuildItemOut: {
+            /**
+             * Opening Id
+             * Format: uuid
+             */
+            opening_id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "part" | "check";
+            /** Position */
+            position: number;
+            /** Title */
+            title: string;
+            /** Detail */
+            detail: string;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "reused" | "done" | "now" | "next" | "failed";
+        };
+        /** BuildPart */
+        BuildPart: {
+            /** Title */
+            title: string;
+            /**
+             * Detail
+             * @default
+             */
+            detail: string;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "reused" | "done" | "now" | "next" | "failed";
+        };
+        /** Channel */
+        Channel: {
+            /** Name */
+            name: string;
+            /** Detail */
+            detail: string;
+            /** Cost */
+            cost: string;
+            /** Strength */
+            strength: number;
+        };
+        /** Feature */
+        Feature: {
+            /**
+             * Group
+             * @enum {string}
+             */
+            group: "first" | "later" | "never";
+            /** Name */
+            name: string;
+            /** Detail */
+            detail: string;
+            /**
+             * Ready
+             * @description True only if working code for it already exists
+             * @default false
+             */
+            ready: boolean;
+        };
+        /** FindingNew */
+        FindingNew: {
+            /**
+             * Field
+             * @enum {string}
+             */
+            field: "fin" | "edu" | "act";
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "price" | "complaint" | "demand" | "rule" | "rival" | "against";
+            /** Claim */
+            claim: string;
+            /** Source */
+            source: string;
+            /** Url */
+            url: string;
+            /**
+             * Trust
+             * @description 3 first-hand, 2 review site or press, 1 blog or seller
+             */
+            trust: number;
+            /**
+             * Read On
+             * Format: date
+             */
+            read_on: string;
+            /** Opening Id */
+            opening_id?: string | null;
+        };
+        /** FindingOut */
+        FindingOut: {
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Name */
-            name: string;
-            /** Direction */
-            direction: string;
-            /** System Key */
-            system_key: string | null;
-            /** Active */
-            active: boolean;
-            /** Rows */
-            rows: number;
-        };
-        /** CategoryPatch */
-        CategoryPatch: {
-            /** Active */
-            active: boolean;
-        };
-        /**
-         * Changed
-         * @description What one request did. Send change_id to /undo to put it back.
-         */
-        Changed: {
+            /** Opening Id */
+            opening_id: string | null;
             /**
-             * Change Id
+             * Field
+             * @enum {string}
+             */
+            field: "fin" | "edu" | "act";
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "price" | "complaint" | "demand" | "rule" | "rival" | "against";
+            /** Claim */
+            claim: string;
+            /** Source */
+            source: string;
+            /** Url */
+            url: string;
+            /** Trust */
+            trust: number;
+            /**
+             * Read On
+             * Format: date
+             */
+            read_on: string;
+            /** Wrong */
+            wrong: boolean;
+        };
+        /** FindingPatch */
+        FindingPatch: {
+            /** Wrong */
+            wrong: boolean;
+        };
+        /** FixNew */
+        FixNew: {
+            /** Title */
+            title: string;
+            /** Seen */
+            seen: string;
+            /** Fix */
+            fix: string;
+            /**
+             * Size
+             * @enum {string}
+             */
+            size: "small" | "medium" | "large";
+            /**
+             * Risk
+             * @enum {string}
+             */
+            risk: "low" | "medium" | "high";
+        };
+        /** FixOut */
+        FixOut: {
+            /**
+             * Id
              * Format: uuid
              */
-            change_id: string;
+            id: string;
+            /**
+             * Opening Id
+             * Format: uuid
+             */
+            opening_id: string;
+            /** Title */
+            title: string;
+            /** Seen */
+            seen: string;
+            /** Fix */
+            fix: string;
+            /**
+             * Size
+             * @enum {string}
+             */
+            size: "small" | "medium" | "large";
+            /**
+             * Risk
+             * @enum {string}
+             */
+            risk: "low" | "medium" | "high";
+            /** Answer */
+            answer: ("yes" | "later") | null;
+            /** Done At */
+            done_at: string | null;
         };
-        /** Duplicate */
-        Duplicate: {
-            /** Row */
-            row: number;
-            /** Why */
-            why: string;
-        };
-        /** ForecastOut */
-        ForecastOut: {
-            /** Cash */
-            cash: string;
-            /** Reserve */
-            reserve: string;
-            /** Weeks */
-            weeks: components["schemas"]["WeekOut"][];
-            /** Late */
-            late: string[];
+        /** FixPatch */
+        FixPatch: {
+            /** Answer */
+            answer: ("yes" | "later") | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
-        /** ImportDone */
-        ImportDone: {
+        /** HelperKeyCreated */
+        HelperKeyCreated: {
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Filename */
-            filename: string;
-            /** Row Count */
-            row_count: number;
-            /** Accepted Count */
-            accepted_count: number;
-            /** Duplicate Count */
-            duplicate_count: number;
-            /** Rejected Count */
-            rejected_count: number;
+            /** Title */
+            title: string;
             /**
              * Created At
              * Format: date-time
              */
             created_at: string;
-            /**
-             * Change Id
-             * Format: uuid
-             */
-            change_id: string;
+            /** Last Used At */
+            last_used_at: string | null;
+            /** Key */
+            key: string;
         };
-        /** ImportIn */
-        ImportIn: {
-            /** Rows */
-            rows: components["schemas"]["ImportRow"][];
+        /** HelperKeyIn */
+        HelperKeyIn: {
+            /**
+             * Title
+             * @default Research helper
+             */
+            title: string;
+        };
+        /** HelperKeyOut */
+        HelperKeyOut: {
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Filename */
-            filename: string;
-            /** Header */
-            header: string[];
+            /** Title */
+            title: string;
             /**
-             * Keep
-             * @description Likely duplicates someone looked at and wants anyway
+             * Created At
+             * Format: date-time
              */
-            keep: number[];
-            /** Rejected */
-            rejected: components["schemas"]["RejectedRow"][];
+            created_at: string;
+            /** Last Used At */
+            last_used_at: string | null;
         };
-        /** ImportRow */
-        ImportRow: {
-            /** Row */
-            row: number;
-            /**
-             * Day
-             * Format: date
-             */
-            day: string;
-            /** Description */
-            description: string;
-            /** Amount */
-            amount: number | string;
-            /**
-             * Reference
-             * @default
-             */
-            reference: string;
+        /** HelperWork */
+        HelperWork: {
+            run: components["schemas"]["RunOut"] | null;
+            /** Why Nothing */
+            why_nothing: string;
+            /** Workspace */
+            workspace: string;
+            brief: components["schemas"]["BriefOut"];
+            /** Openings */
+            openings: components["schemas"]["OpeningOut"][];
+            /** Findings */
+            findings: components["schemas"]["FindingOut"][];
+            plan: components["schemas"]["PlanOut"] | null;
+            /** Build */
+            build: components["schemas"]["BuildItemOut"][];
+            /** Fixes */
+            fixes: components["schemas"]["FixOut"][];
         };
         /** InviteCreated */
         InviteCreated: {
@@ -1022,179 +940,27 @@ export interface components {
             /** Email Matches */
             email_matches: boolean;
         };
-        /** ItemIn */
-        ItemIn: {
-            /** Title */
-            title: string;
+        /** LimitsIn */
+        LimitsIn: {
+            /** Weekly Search */
+            weekly_search: boolean;
+            /** Build Alone */
+            build_alone: boolean;
             /**
-             * Party
-             * @default
+             * Monthly Limit
+             * @description Dollars. 0 means only work that costs nothing.
              */
-            party: string;
-            /**
-             * Direction
-             * @enum {string}
-             */
-            direction: "in" | "out";
-            /**
-             * Kind
-             * @enum {string}
-             */
-            kind: "invoice" | "bill" | "payroll" | "tax" | "rent" | "loan" | "income" | "other";
-            /** Amount */
-            amount: number | string;
-            /**
-             * Expected On
-             * Format: date
-             */
-            expected_on: string;
-            /** Due On */
-            due_on?: string | null;
-            /** Issued On */
-            issued_on?: string | null;
-            /**
-             * Status
-             * @enum {string}
-             */
-            status: "draft" | "expected" | "confirmed" | "cancelled";
-            /**
-             * Confidence
-             * @enum {string}
-             */
-            confidence: "high" | "medium" | "low";
-            /**
-             * Category Id
-             * Format: uuid
-             */
-            category_id: string;
-            /**
-             * Repeat
-             * @default none
-             * @enum {string}
-             */
-            repeat: "none" | "weekly" | "biweekly" | "monthly" | "quarterly" | "annual";
-            /** Repeat Until */
-            repeat_until?: string | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
+            monthly_limit: number;
         };
-        /** ItemOut */
-        ItemOut: {
+        /** LiveIn */
+        LiveIn: {
+            /** Agree */
+            agree: boolean;
             /**
-             * Id
-             * Format: uuid
+             * Preview Url
+             * @description The preview the person looked at. If it has changed since, the yes is refused.
              */
-            id: string;
-            /** Title */
-            title: string;
-            /** Party */
-            party: string;
-            /**
-             * Direction
-             * @enum {string}
-             */
-            direction: "in" | "out";
-            /**
-             * Kind
-             * @enum {string}
-             */
-            kind: "invoice" | "bill" | "payroll" | "tax" | "rent" | "loan" | "income" | "other";
-            /** Amount */
-            amount: string;
-            /**
-             * Expected On
-             * Format: date
-             */
-            expected_on: string;
-            /** Due On */
-            due_on: string | null;
-            /** Issued On */
-            issued_on: string | null;
-            /**
-             * Status
-             * @enum {string}
-             */
-            status: "draft" | "expected" | "confirmed" | "paid" | "cancelled";
-            /**
-             * Confidence
-             * @enum {string}
-             */
-            confidence: "high" | "medium" | "low";
-            /**
-             * Category Id
-             * Format: uuid
-             */
-            category_id: string;
-            /**
-             * Repeat
-             * @enum {string}
-             */
-            repeat: "none" | "weekly" | "biweekly" | "monthly" | "quarterly" | "annual";
-            /** Repeat Until */
-            repeat_until: string | null;
-            /** Original Amount */
-            original_amount: string;
-            /**
-             * Original On
-             * Format: date
-             */
-            original_on: string;
-            /** Payments */
-            payments: components["schemas"]["PaymentOut"][];
-        };
-        /** ItemPatch */
-        ItemPatch: {
-            /** Title */
-            title?: string | null;
-            /** Party */
-            party?: string | null;
-            /** Direction */
-            direction?: ("in" | "out") | null;
-            /** Kind */
-            kind?: ("invoice" | "bill" | "payroll" | "tax" | "rent" | "loan" | "income" | "other") | null;
-            /** Amount */
-            amount?: (number | string) | null;
-            /** Expected On */
-            expected_on?: string | null;
-            /** Due On */
-            due_on?: string | null;
-            /** Issued On */
-            issued_on?: string | null;
-            /** Status */
-            status?: ("draft" | "expected" | "confirmed" | "cancelled") | null;
-            /** Confidence */
-            confidence?: ("high" | "medium" | "low") | null;
-            /** Category Id */
-            category_id?: string | null;
-            /** Repeat */
-            repeat?: ("none" | "weekly" | "biweekly" | "monthly" | "quarterly" | "annual") | null;
-            /** Repeat Until */
-            repeat_until?: string | null;
-            /**
-             * Reason
-             * @default
-             */
-            reason: string;
-        };
-        /** LineOut */
-        LineOut: {
-            /**
-             * Source
-             * @description The id of the cash item, or of the scenario's own extra
-             */
-            source: string;
-            /**
-             * Day
-             * Format: date
-             */
-            day: string;
-            /** Amount */
-            amount: string;
-            /** Confirmed */
-            confirmed: boolean;
+            preview_url: string;
         };
         /** MeOut */
         MeOut: {
@@ -1207,8 +973,8 @@ export interface components {
             email: string;
             /** Name */
             name: string;
-            /** Businesses */
-            businesses: components["schemas"]["BusinessRef"][];
+            /** Workspaces */
+            workspaces: components["schemas"]["WorkspaceRef"][];
         };
         /** MemberOut */
         MemberOut: {
@@ -1229,45 +995,35 @@ export interface components {
             /** You */
             you: boolean;
         };
-        /** NoteIn */
-        NoteIn: {
+        /** OpeningNew */
+        OpeningNew: {
+            /** Title */
+            title: string;
             /**
-             * Id
-             * Format: uuid
+             * Field
+             * @enum {string}
              */
-            id: string;
-            /** Body */
-            body: string;
-        };
-        /** NoteOut */
-        NoteOut: {
+            field: "fin" | "edu" | "act";
+            /** Who */
+            who: string;
+            /** Today */
+            today: string;
+            /** Difference */
+            difference: string;
+            scores: components["schemas"]["Scores"];
+            why: components["schemas"]["Why"];
             /**
-             * Id
-             * Format: uuid
+             * Wrong
+             * @description What would prove this wrong
              */
-            id: string;
-            /** Body */
-            body: string;
+            wrong: string[];
             /**
-             * Created At
-             * Format: date-time
+             * Test
+             * @description The cheapest test to run first
              */
-            created_at: string;
-        };
-        /** OpeningIn */
-        OpeningIn: {
-            /** Amount */
-            amount: number | string;
-            /**
-             * As Of
-             * Format: date
-             */
-            as_of: string;
-            /**
-             * Reason
-             * @default
-             */
-            reason: string;
+            test: string;
+            /** Findings */
+            findings: components["schemas"]["FindingNew"][];
         };
         /** OpeningOut */
         OpeningOut: {
@@ -1276,85 +1032,176 @@ export interface components {
              * Format: uuid
              */
             id: string;
-            /** Amount */
-            amount: string;
+            /** Title */
+            title: string;
             /**
-             * As Of
-             * Format: date
+             * Field
+             * @enum {string}
              */
-            as_of: string;
-            /** Reason */
-            reason: string;
-            /**
-             * Created At
-             * Format: date-time
-             */
-            created_at: string;
+            field: "fin" | "edu" | "act";
+            /** Who */
+            who: string;
+            /** Today */
+            today: string;
+            /** Difference */
+            difference: string;
+            scores: components["schemas"]["Scores"];
+            why: components["schemas"]["Why"];
+            /** Wrong */
+            wrong: string[];
+            /** Test */
+            test: string;
+            /** Place */
+            place: number | null;
+            /** Dropped */
+            dropped: boolean;
+            /** Asked */
+            asked: number;
+            /** Said Yes */
+            said_yes: number;
+            /** Starter */
+            starter: boolean;
         };
-        /** OverrideIn */
-        OverrideIn: {
-            /** Category Id */
-            category_id: string | null;
-            /** Excluded */
-            excluded: boolean;
+        /** OpeningPatch */
+        OpeningPatch: {
+            /** Dropped */
+            dropped?: boolean | null;
+            /** Asked */
+            asked?: number | null;
+            /** Said Yes */
+            said_yes?: number | null;
+        };
+        /** PlanIn */
+        PlanIn: {
+            /** Promise */
+            promise: string;
             /**
-             * Reason
+             * Customer
+             * @description What one customer is called, such as club
+             */
+            customer: string;
+            /** Buyer */
+            buyer: string;
+            /**
+             * Price
+             * @description Whole US dollars
+             */
+            price: number;
+            /**
+             * Period
+             * @enum {string}
+             */
+            period: "month" | "year";
+            /**
+             * Price Note
              * @default
              */
-            reason: string;
+            price_note: string;
+            /** Features */
+            features: components["schemas"]["Feature"][];
+            /** Channels */
+            channels: components["schemas"]["Channel"][];
             /**
-             * Rule
-             * @description Also file every matching row this way from now on
+             * Hosting Cost
+             * @description Dollars a year
+             * @default 0
              */
-            rule?: string | null;
-        };
-        /**
-         * PaymentIn
-         * @description Either a bank row that is already here, or a new one typed in by hand.
-         */
-        PaymentIn: {
+            hosting_cost: number;
             /**
-             * Transaction Id
+             * Ai Cost
+             * @description Dollars a year
+             * @default 0
+             */
+            ai_cost: number;
+        };
+        /** PlanOut */
+        PlanOut: {
+            /**
+             * Opening Id
              * Format: uuid
              */
-            transaction_id: string;
-            /** Amount */
-            amount?: (number | string) | null;
-            /** Day */
-            day?: string | null;
-        };
-        /** PaymentOut */
-        PaymentOut: {
+            opening_id: string;
+            /** Promise */
+            promise: string;
+            /** Customer */
+            customer: string;
+            /** Buyer */
+            buyer: string;
+            /** Price */
+            price: number;
             /**
-             * Transaction Id
+             * Period
+             * @enum {string}
+             */
+            period: "month" | "year";
+            /** Price Note */
+            price_note: string;
+            /** Features */
+            features: components["schemas"]["Feature"][];
+            /** Channels */
+            channels: components["schemas"]["Channel"][];
+            /** Hosting Cost */
+            hosting_cost: number;
+            /** Ai Cost */
+            ai_cost: number;
+            /** Price Agreed At */
+            price_agreed_at: string | null;
+            /** Preview Url */
+            preview_url: string | null;
+            /** Live Agreed At */
+            live_agreed_at: string | null;
+        };
+        /** PriceIn */
+        PriceIn: {
+            /** Price */
+            price: number;
+            /** Agree */
+            agree: boolean;
+        };
+        /** Rescore */
+        Rescore: {
+            /**
+             * Opening Id
              * Format: uuid
              */
-            transaction_id: string;
-            /** Amount */
-            amount: string;
+            opening_id: string;
+            scores: components["schemas"]["Scores"];
+            why: components["schemas"]["Why"];
+            /** Wrong */
+            wrong: string[];
+        };
+        /** Results */
+        Results: {
+            /** Summary */
+            summary: string;
             /**
-             * Day
-             * Format: date
+             * Failed
+             * @default false
              */
-            day: string;
-            /** Description */
-            description: string;
-            /** Typed In */
-            typed_in: boolean;
-        };
-        /** PreviewIn */
-        PreviewIn: {
-            /** Rows */
-            rows: components["schemas"]["ImportRow"][];
-        };
-        /** RejectedRow */
-        RejectedRow: {
-            /** Row */
-            row: number;
-            /** Reason */
-            reason: string;
-            /** Cells */
-            cells: string[];
+            failed: boolean;
+            /**
+             * Cost Cents
+             * @description Real money spent on this run. 0 on your own Claude plan.
+             * @default 0
+             */
+            cost_cents: number;
+            /** Findings */
+            findings?: components["schemas"]["FindingNew"][];
+            /** Openings */
+            openings?: components["schemas"]["OpeningNew"][];
+            /** Scores */
+            scores?: components["schemas"]["Rescore"][];
+            plan?: components["schemas"]["PlanIn"] | null;
+            build?: components["schemas"]["BuildIn"] | null;
+            /** Fixes */
+            fixes?: components["schemas"]["FixNew"][];
+            /**
+             * Fixed
+             * @description Agreed fixes that are now live
+             */
+            fixed?: string[];
+            /** Steps */
+            steps?: components["schemas"]["StepNew"][];
         };
         /** RoleIn */
         RoleIn: {
@@ -1364,246 +1211,107 @@ export interface components {
              */
             role: "owner" | "admin" | "member" | "viewer";
         };
-        /** RuleOut */
-        RuleOut: {
+        /** RunIn */
+        RunIn: {
+            /**
+             * Stage
+             * @enum {string}
+             */
+            stage: "research" | "identify" | "evaluate" | "strategize" | "build" | "optimize";
+            /** Opening Id */
+            opening_id?: string | null;
+            /**
+             * Note
+             * @default
+             */
+            note: string;
+        };
+        /** RunOut */
+        RunOut: {
             /**
              * Id
              * Format: uuid
              */
             id: string;
-            /** Contains */
-            contains: string;
             /**
-             * Category Id
-             * Format: uuid
+             * Stage
+             * @enum {string}
              */
-            category_id: string;
-            /** Enabled */
-            enabled: boolean;
-        };
-        /** RulePatch */
-        RulePatch: {
-            /** Enabled */
-            enabled: boolean;
-        };
-        /** ScenarioExtra */
-        "ScenarioExtra-Input": {
+            stage: "research" | "identify" | "evaluate" | "strategize" | "build" | "optimize";
+            /** Opening Id */
+            opening_id: string | null;
+            /** Note */
+            note: string;
             /**
-             * Id
-             * Format: uuid
+             * State
+             * @enum {string}
              */
-            id: string;
+            state: "queued" | "working" | "done" | "failed" | "cancelled";
+            /** Summary */
+            summary: string;
+            /** Cost Cents */
+            cost_cents: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Finished At */
+            finished_at: string | null;
+        };
+        /** Saved */
+        Saved: {
+            /** Findings */
+            findings: number;
+            /** Openings */
+            openings: number;
+            /**
+             * Skipped
+             * @description Already known, so not saved twice
+             */
+            skipped: number;
+        };
+        /** Scores */
+        Scores: {
+            /** Profit */
+            profit: number;
+            /** Demand */
+            demand: number;
+            /** Room */
+            room: number;
+            /** Ease */
+            ease: number;
+            /** Paying */
+            paying: number;
+        };
+        /** StepNew */
+        StepNew: {
             /** Title */
             title: string;
-            /**
-             * Direction
-             * @enum {string}
-             */
-            direction: "in" | "out";
-            /** Amount */
-            amount: number | string;
-            /**
-             * Day
-             * Format: date
-             */
-            day: string;
-            /**
-             * Repeat
-             * @default none
-             * @enum {string}
-             */
-            repeat: "none" | "weekly" | "biweekly" | "monthly" | "quarterly" | "annual";
+            /** People */
+            people: number;
         };
-        /** ScenarioExtra */
-        "ScenarioExtra-Output": {
+        /** StepOut */
+        StepOut: {
             /**
-             * Id
+             * Opening Id
              * Format: uuid
              */
-            id: string;
+            opening_id: string;
+            /**
+             * Counted On
+             * Format: date
+             */
+            counted_on: string;
             /** Title */
             title: string;
-            /**
-             * Direction
-             * @enum {string}
-             */
-            direction: "in" | "out";
-            /** Amount */
-            amount: string;
-            /**
-             * Day
-             * Format: date
-             */
-            day: string;
-            /**
-             * Repeat
-             * @default none
-             * @enum {string}
-             */
-            repeat: "none" | "weekly" | "biweekly" | "monthly" | "quarterly" | "annual";
-        };
-        /** ScenarioIn */
-        ScenarioIn: {
-            /**
-             * Delay Days
-             * @default 0
-             */
-            delay_days: number;
-            /** Percents */
-            percents?: {
-                [key: string]: number;
-            };
-            /** Extras */
-            extras?: components["schemas"]["ScenarioExtra-Input"][];
-            /** Reserve Amount */
-            reserve_amount?: (number | string) | null;
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /**
-             * Scenario Type
-             * @default custom
-             * @enum {string}
-             */
-            scenario_type: "cautious" | "optimistic" | "custom";
-        };
-        /** ScenarioOut */
-        ScenarioOut: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Name */
-            name: string;
-            /**
-             * Scenario Type
-             * @enum {string}
-             */
-            scenario_type: "cautious" | "optimistic" | "custom";
-            /** Delay Days */
-            delay_days: number;
-            /** Percents */
-            percents: {
-                [key: string]: number;
-            };
-            /** Extras */
-            extras: components["schemas"]["ScenarioExtra-Output"][];
-            /** Reserve Amount */
-            reserve_amount: string | null;
-            /** Snapshots */
-            snapshots: components["schemas"]["SnapshotOut"][];
-            forecast: components["schemas"]["ForecastOut"];
-        };
-        /** ScenarioPatch */
-        ScenarioPatch: {
-            /** Name */
-            name: string;
-        };
-        /** SnapshotIn */
-        SnapshotIn: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-        };
-        /** SnapshotOut */
-        SnapshotOut: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Version */
-            version: number;
-            /**
-             * As Of
-             * Format: date
-             */
-            as_of: string;
-            /** Low Amount */
-            low_amount: string;
-            /** Low Week */
-            low_week: number;
-            /** End Amount */
-            end_amount: string;
-            /** Weeks Below */
-            weeks_below: number;
+            /** People */
+            people: number;
         };
         /** TokenIn */
         TokenIn: {
             /** Token */
             token: string;
-        };
-        /** TransactionIn */
-        TransactionIn: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /**
-             * Day
-             * Format: date
-             */
-            day: string;
-            /** Description */
-            description: string;
-            /**
-             * Amount
-             * @description Money in is positive, money out is negative
-             */
-            amount: number | string;
-            /** Category Id */
-            category_id?: string | null;
-        };
-        /** TransactionOut */
-        TransactionOut: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Batch Id */
-            batch_id: string | null;
-            /** Source Row */
-            source_row: number | null;
-            /**
-             * Day
-             * Format: date
-             */
-            day: string;
-            /** Description */
-            description: string;
-            /** Amount */
-            amount: string;
-            /** Reference */
-            reference: string;
-            /**
-             * Category Id
-             * @description What the file or a rule gave this row. A correction never replaces it.
-             */
-            category_id: string | null;
-            /** Fixed Category Id */
-            fixed_category_id: string | null;
-            /** Excluded */
-            excluded: boolean;
-            /** Fix Reason */
-            fix_reason: string;
-        };
-        /** TransactionPage */
-        TransactionPage: {
-            /** Rows */
-            rows: components["schemas"]["TransactionOut"][];
-            /** Count */
-            count: number;
-            /** Net */
-            net: string;
         };
         /** UndoIn */
         UndoIn: {
@@ -1626,29 +1334,99 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
-        /** WeekOut */
-        WeekOut: {
-            /** Number */
-            number: number;
+        /** Weights */
+        Weights: {
+            /** Profit */
+            profit: number;
+            /** Demand */
+            demand: number;
+            /** Room */
+            room: number;
+            /** Ease */
+            ease: number;
+            /** Paying */
+            paying: number;
+        };
+        /** Why */
+        Why: {
+            /** Profit */
+            profit: string;
+            /** Demand */
+            demand: string;
+            /** Room */
+            room: string;
+            /** Ease */
+            ease: string;
+            /** Paying */
+            paying: string;
+        };
+        /** WorkspaceIn */
+        WorkspaceIn: {
+            /** Name */
+            name: string;
+            brief: components["schemas"]["BriefIn"];
+        };
+        /**
+         * WorkspaceOut
+         * @description Everything the pages share, apart from the findings themselves.
+         */
+        WorkspaceOut: {
             /**
-             * Start
-             * Format: date
+             * Id
+             * Format: uuid
              */
-            start: string;
-            /** Opening */
-            opening: string;
-            /** Confirmed In */
-            confirmed_in: string;
-            /** Expected In */
-            expected_in: string;
-            /** Confirmed Out */
-            confirmed_out: string;
-            /** Expected Out */
-            expected_out: string;
-            /** Closing */
-            closing: string;
-            /** Lines */
-            lines: components["schemas"]["LineOut"][];
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "owner" | "admin" | "member" | "viewer";
+            brief: components["schemas"]["BriefOut"] | null;
+            /** Openings */
+            openings: components["schemas"]["OpeningOut"][];
+            /** Plans */
+            plans: components["schemas"]["PlanOut"][];
+            /** Build */
+            build: components["schemas"]["BuildItemOut"][];
+            /** Fixes */
+            fixes: components["schemas"]["FixOut"][];
+            /** Steps */
+            steps: components["schemas"]["StepOut"][];
+            /** Runs */
+            runs: components["schemas"]["RunOut"][];
+            /** Findings */
+            findings: number;
+            /** Against */
+            against: number;
+            /** Spent Cents */
+            spent_cents: number;
+            /**
+             * Helper Ready
+             * @description Whether a helper key exists. Null for people who may not know.
+             */
+            helper_ready: boolean | null;
+        };
+        /** WorkspacePatch */
+        WorkspacePatch: {
+            /** Name */
+            name: string;
+        };
+        /** WorkspaceRef */
+        WorkspaceRef: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Role
+             * @enum {string}
+             */
+            role: "owner" | "admin" | "member" | "viewer";
         };
     };
     responses: never;
@@ -1679,7 +1457,7 @@ export interface operations {
             };
         };
     };
-    create_business_auth_businesses_post: {
+    create_workspaces_post: {
         parameters: {
             query?: never;
             header?: never;
@@ -1688,7 +1466,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["BusinessIn"];
+                "application/json": components["schemas"]["WorkspaceIn"];
             };
         };
         responses: {
@@ -1698,7 +1476,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["BusinessOut"];
+                    "application/json": components["schemas"]["WorkspaceOut"];
                 };
             };
             /** @description Validation Error */
@@ -1712,12 +1490,12 @@ export interface operations {
             };
         };
     };
-    read_business_businesses__business_id__get: {
+    read_workspaces__workspace_id__get: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                business_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
@@ -1729,7 +1507,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["BusinessOut"];
+                    "application/json": components["schemas"]["WorkspaceOut"];
                 };
             };
             /** @description Validation Error */
@@ -1743,18 +1521,18 @@ export interface operations {
             };
         };
     };
-    edit_business_businesses__business_id__patch: {
+    rename_workspaces__workspace_id__patch: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                business_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["BusinessPatch"];
+                "application/json": components["schemas"]["WorkspacePatch"];
             };
         };
         responses: {
@@ -1764,7 +1542,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["BusinessOut"];
+                    "application/json": components["schemas"]["WorkspaceOut"];
                 };
             };
             /** @description Validation Error */
@@ -1778,12 +1556,117 @@ export interface operations {
             };
         };
     };
-    list_opening_businesses__business_id__opening_balances_get: {
+    set_brief_workspaces__workspace_id__brief_put: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                business_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BriefIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspaceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_weights_workspaces__workspace_id__weights_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Weights"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspaceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    set_limits_workspaces__workspace_id__limits_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LimitsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspaceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_keys_workspaces__workspace_id__helper_keys_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
             };
             cookie?: never;
         };
@@ -1795,7 +1678,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["OpeningOut"][];
+                    "application/json": components["schemas"]["HelperKeyOut"][];
                 };
             };
             /** @description Validation Error */
@@ -1809,18 +1692,18 @@ export interface operations {
             };
         };
     };
-    set_opening_businesses__business_id__opening_balances_post: {
+    make_key_workspaces__workspace_id__helper_keys_post: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                business_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["OpeningIn"];
+                "application/json": components["schemas"]["HelperKeyIn"];
             };
         };
         responses: {
@@ -1830,7 +1713,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["BusinessOut"];
+                    "application/json": components["schemas"]["HelperKeyCreated"];
                 };
             };
             /** @description Validation Error */
@@ -1844,7 +1727,37 @@ export interface operations {
             };
         };
     };
-    audit_log_businesses__business_id__audit_log_get: {
+    stop_key_workspaces__workspace_id__helper_keys__key_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    audit_log_workspaces__workspace_id__audit_log_get: {
         parameters: {
             query?: {
                 before?: number | null;
@@ -1852,7 +1765,7 @@ export interface operations {
             };
             header?: never;
             path: {
-                business_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
@@ -1878,12 +1791,80 @@ export interface operations {
             };
         };
     };
-    list_members_businesses__business_id__members_get: {
+    undo_change_workspaces__workspace_id__undo_post: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                business_id: string;
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UndoIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspaceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    export_workspaces__workspace_id__export_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_members_workspaces__workspace_id__members_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
             };
             cookie?: never;
         };
@@ -1909,13 +1890,13 @@ export interface operations {
             };
         };
     };
-    remove_member_businesses__business_id__members__user_id__delete: {
+    remove_member_workspaces__workspace_id__members__user_id__delete: {
         parameters: {
             query?: never;
             header?: never;
             path: {
                 user_id: string;
-                business_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
@@ -1939,13 +1920,13 @@ export interface operations {
             };
         };
     };
-    change_role_businesses__business_id__members__user_id__patch: {
+    change_role_workspaces__workspace_id__members__user_id__patch: {
         parameters: {
             query?: never;
             header?: never;
             path: {
                 user_id: string;
-                business_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
@@ -1975,12 +1956,12 @@ export interface operations {
             };
         };
     };
-    list_invites_businesses__business_id__invites_get: {
+    list_invites_workspaces__workspace_id__invites_get: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                business_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
@@ -2006,12 +1987,12 @@ export interface operations {
             };
         };
     };
-    invite_businesses__business_id__invites_post: {
+    invite_workspaces__workspace_id__invites_post: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                business_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
@@ -2041,13 +2022,13 @@ export interface operations {
             };
         };
     };
-    cancel_invite_businesses__business_id__invites__invite_id__delete: {
+    cancel_invite_workspaces__workspace_id__invites__invite_id__delete: {
         parameters: {
             query?: never;
             header?: never;
             path: {
                 invite_id: string;
-                business_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
@@ -2123,7 +2104,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["BusinessRef"];
+                    "application/json": components["schemas"]["WorkspaceRef"];
                 };
             };
             /** @description Validation Error */
@@ -2137,12 +2118,12 @@ export interface operations {
             };
         };
     };
-    read_businesses__business_id__book_get: {
+    list_findings_workspaces__workspace_id__findings_get: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                business_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
@@ -2154,7 +2135,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["BookOut"];
+                    "application/json": components["schemas"]["FindingOut"][];
                 };
             };
             /** @description Validation Error */
@@ -2168,18 +2149,19 @@ export interface operations {
             };
         };
     };
-    undo_change_businesses__business_id__undo_post: {
+    mark_finding_workspaces__workspace_id__findings__finding_id__patch: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                business_id: string;
+                finding_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["UndoIn"];
+                "application/json": components["schemas"]["FindingPatch"];
             };
         };
         responses: {
@@ -2189,7 +2171,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Changed"];
+                    "application/json": components["schemas"]["FindingOut"];
                 };
             };
             /** @description Validation Error */
@@ -2203,54 +2185,19 @@ export interface operations {
             };
         };
     };
-    add_category_businesses__business_id__categories_post: {
+    change_opening_workspaces__workspace_id__openings__opening_id__patch: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                business_id: string;
+                opening_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["CategoryIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Changed"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    edit_category_businesses__business_id__categories__category_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                category_id: string;
-                business_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CategoryPatch"];
+                "application/json": components["schemas"]["OpeningPatch"];
             };
         };
         responses: {
@@ -2260,7 +2207,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Changed"];
+                    "application/json": components["schemas"]["WorkspaceOut"];
                 };
             };
             /** @description Validation Error */
@@ -2274,119 +2221,13 @@ export interface operations {
             };
         };
     };
-    edit_rule_businesses__business_id__rules__rule_id__patch: {
+    choose_workspaces__workspace_id__openings__opening_id__choose_post: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                rule_id: string;
-                business_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RulePatch"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Changed"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    add_note_businesses__business_id__notes_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                business_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["NoteIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Changed"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    add_scenario_businesses__business_id__scenarios_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                business_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ScenarioIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Changed"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    remove_scenario_businesses__business_id__scenarios__scenario_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                scenario_id: string;
-                business_id: string;
+                opening_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
@@ -2398,7 +2239,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Changed"];
+                    "application/json": components["schemas"]["WorkspaceOut"];
                 };
             };
             /** @description Validation Error */
@@ -2412,19 +2253,19 @@ export interface operations {
             };
         };
     };
-    rename_scenario_businesses__business_id__scenarios__scenario_id__patch: {
+    agree_price_workspaces__workspace_id__openings__opening_id__price_put: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                scenario_id: string;
-                business_id: string;
+                opening_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ScenarioPatch"];
+                "application/json": components["schemas"]["PriceIn"];
             };
         };
         responses: {
@@ -2434,7 +2275,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Changed"];
+                    "application/json": components["schemas"]["WorkspaceOut"];
                 };
             };
             /** @description Validation Error */
@@ -2448,19 +2289,19 @@ export interface operations {
             };
         };
     };
-    set_assumptions_businesses__business_id__scenarios__scenario_id__assumptions_put: {
+    agree_live_workspaces__workspace_id__openings__opening_id__live_put: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                scenario_id: string;
-                business_id: string;
+                opening_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["AssumptionsIn"];
+                "application/json": components["schemas"]["LiveIn"];
             };
         };
         responses: {
@@ -2470,7 +2311,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Changed"];
+                    "application/json": components["schemas"]["WorkspaceOut"];
                 };
             };
             /** @description Validation Error */
@@ -2484,19 +2325,54 @@ export interface operations {
             };
         };
     };
-    save_snapshot_businesses__business_id__scenarios__scenario_id__snapshots_post: {
+    answer_fix_workspaces__workspace_id__fixes__fix_id__patch: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                scenario_id: string;
-                business_id: string;
+                fix_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["SnapshotIn"];
+                "application/json": components["schemas"]["FixPatch"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkspaceOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_run_workspaces__workspace_id__runs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workspace_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RunIn"];
             };
         };
         responses: {
@@ -2506,7 +2382,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Changed"];
+                    "application/json": components["schemas"]["WorkspaceOut"];
                 };
             };
             /** @description Validation Error */
@@ -2520,21 +2396,13 @@ export interface operations {
             };
         };
     };
-    list_transactions_businesses__business_id__transactions_get: {
+    cancel_run_workspaces__workspace_id__runs__run_id__delete: {
         parameters: {
-            query?: {
-                q?: string;
-                show?: "all" | "none" | "imported" | "manual" | "excluded";
-                category_id?: string | null;
-                direction?: ("in" | "out") | null;
-                since?: string | null;
-                until?: string | null;
-                offset?: number;
-                limit?: number;
-            };
+            query?: never;
             header?: never;
             path: {
-                business_id: string;
+                run_id: string;
+                workspace_id: string;
             };
             cookie?: never;
         };
@@ -2546,7 +2414,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["TransactionPage"];
+                    "application/json": components["schemas"]["WorkspaceOut"];
                 };
             };
             /** @description Validation Error */
@@ -2560,85 +2428,11 @@ export interface operations {
             };
         };
     };
-    add_transaction_businesses__business_id__transactions_post: {
+    take_next_helper_next_post: {
         parameters: {
             query?: never;
             header?: never;
-            path: {
-                business_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TransactionIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Changed"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    correct_businesses__business_id__transactions__transaction_id__override_put: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                transaction_id: string;
-                business_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["OverrideIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Changed"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    reset_businesses__business_id__transactions__transaction_id__override_delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                transaction_id: string;
-                business_id: string;
-            };
+            path?: never;
             cookie?: never;
         };
         requestBody?: never;
@@ -2649,32 +2443,23 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Changed"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
+                    "application/json": components["schemas"]["HelperWork"];
                 };
             };
         };
     };
-    preview_import_businesses__business_id__imports_preview_post: {
+    send_results_helper_runs__run_id__results_post: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                business_id: string;
+                run_id: string;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["PreviewIn"];
+                "application/json": components["schemas"]["Results"];
             };
         };
         responses: {
@@ -2684,278 +2469,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["Duplicate"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    confirm_import_businesses__business_id__imports_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                business_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ImportIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ImportDone"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    rejected_rows_businesses__business_id__imports__batch_id__rejected_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                batch_id: string;
-                business_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["BatchRows"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    remove_import_businesses__business_id__imports__batch_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                batch_id: string;
-                business_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Changed"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    add_item_businesses__business_id__cash_items_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                business_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ItemIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Changed"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    edit_item_businesses__business_id__cash_items__item_id__patch: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: string;
-                business_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ItemPatch"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Changed"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    find_matches_businesses__business_id__cash_items__item_id__matches_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: string;
-                business_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TransactionOut"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    pay_businesses__business_id__cash_items__item_id__payments_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: string;
-                business_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PaymentIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Changed"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    take_back_businesses__business_id__cash_items__item_id__payments__transaction_id__delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                item_id: string;
-                transaction_id: string;
-                business_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Changed"];
+                    "application/json": components["schemas"]["Saved"];
                 };
             };
             /** @description Validation Error */

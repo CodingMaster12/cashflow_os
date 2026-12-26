@@ -2,7 +2,7 @@ import "server-only";
 import { createNeonAuth } from "@neon/auth/next/server";
 
 /** proxy.ts sets this for our own pages, and always drops whatever a browser sent under the same name. */
-export const TOKEN_HEADER = "x-cashflow-token";
+export const TOKEN_HEADER = "x-landfall-token";
 
 let made: ReturnType<typeof createNeonAuth> | undefined;
 /** Neon's sign-in service. Sessions sit in cookies that page scripts cannot read. */

@@ -1,4 +1,4 @@
-Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody) Anybody-Italic[wdth,wght].ttf: Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-Anybody and Archivo are both licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Sofia Sans and Sofia Sans Extra Condensed: Copyright The Sofia Sans Project Authors. SIL Open Font License 1.1.
+Literata: Copyright The Literata Project Authors. SIL Open Font License 1.1.
+Licence text: https://openfontlicense.org
+Files are the Latin subsets served by Google Fonts.

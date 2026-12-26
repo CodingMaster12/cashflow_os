@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { accountsOn } from "@/lib/accounts";
+import { mainAddress } from "@/lib/address";
 import { checkSession, TOKEN_HEADER } from "@/lib/auth";
 
 const PRIVATE = /^\/(app|onboarding|invite)(\/|$)/;
@@ -7,6 +8,8 @@ const SIGNED_OUT_ONLY = /^\/(login|signup|forgot)$/;
 
 /** Runs before every page: checks the session, guards private pages, sets the script policy. */
 export async function proxy(request: NextRequest) {
+  const main = mainAddress(request.url, request.headers.get("host"));
+  if (main) return NextResponse.redirect(main);
   const dev = process.env.NODE_ENV === "development";
   const nonce = btoa(crypto.randomUUID());
   const policy = [
@@ -17,7 +20,7 @@ export async function proxy(request: NextRequest) {
   ].join("; ");
 
   const { pathname, search } = request.nextUrl, isPrivate = PRIVATE.test(pathname), needsAccounts = isPrivate || SIGNED_OUT_ONLY.test(pathname);
-  if (needsAccounts && !accountsOn()) return NextResponse.redirect(new URL("/demo/overview", request.url));
+  if (needsAccounts && !accountsOn()) return NextResponse.redirect(new URL("/chart", request.url));
   const { token, cookies } = needsAccounts ? await checkSession(request) : { token: null, cookies: [] };
 
   const headers = new Headers(request.headers);
@@ -32,7 +35,7 @@ export async function proxy(request: NextRequest) {
     to.searchParams.set("next", pathname + search);
     response = NextResponse.redirect(to);
   } else if (token && !isPrivate) {
-    response = NextResponse.redirect(new URL("/app/overview", request.url));
+    response = NextResponse.redirect(new URL("/app", request.url));
   }
   for (const c of cookies) response.headers.append("Set-Cookie", c);
   response.headers.set("Content-Security-Policy", policy);

@@ -1,24 +1,27 @@
-import { expect, test } from "vitest";
-import type { AuditEvent } from "./api";
-import { namesFrom, tell } from "./audit";
+import { expect, it } from "vitest";
+import { sentence, tell } from "./audit";
+import { FIRST_WEIGHTS } from "./stages";
+import type { AuditEvent, Member } from "./types";
 
-let id = 1000;
-const e = (change_id: string | null, entity_type: string, action: string, more: Partial<AuditEvent> = {}): AuditEvent => ({ id: id--, actor_id: "u1", actor_name: "Dana", entity_type, entity_id: "x", action, field_name: null, old_value: null, new_value: null, reason: "", source: "app", created_at: "2027-01-04T15:00:00Z", change_id, label: "", ...more });
-const names = namesFrom([{ user_id: "u2", name: "", email: "vic@example.com" }], [{ id: "c1", name: "Fuel" }]), said = (...events: AuditEvent[]) => tell(events, names).map(t => t.text);
+const ME = "u1", CHANGE = "c1";
+const team = [{ user_id: ME, name: "Dana", email: "dana@example.com" }, { user_id: "u2", name: "", email: "sam@example.com" }] as Member[];
+let id = 100;
+const e = (o: Partial<AuditEvent>): AuditEvent => ({ id: id--, actor_id: ME, actor_name: "Dana", entity_type: "openings", entity_id: "x", action: "changed", field_name: null, old_value: null, new_value: null, reason: "", source: "app", created_at: "2026-12-26T12:00:00Z", change_id: null, label: "", ...o });
+const say = (...events: Partial<AuditEvent>[]) => tell(events.map(e), team, ME).map(sentence);
 
-test("one press reads as one line, however many entries it wrote", () => {
-  expect(said(e("a", "cash_items", "changed", { field_name: "status", old_value: "expected", new_value: "paid", label: "Furnace" }), e("a", "cash_item_payments", "created", { label: "Furnace", new_value: '{"amount": 2500.00}' }), e("a", "transactions", "created", { label: "Furnace", new_value: '{"amount": 2500.00, "day": "2027-01-04"}' }))).toEqual(["recorded $2,500 for Furnace"]);
-  const fix = (row: string) => e("b", "transaction_overrides", "created", { entity_id: row, label: `ROW ${row}`, new_value: '{"category_id": "c1", "excluded": false}' });
-  expect(said(fix("3"), fix("2"), e("b", "category_rules", "created", { label: "ROW", new_value: '{"category_id": "c1"}' }), fix("1"))).toEqual(["filed 2 matching rows", "made a rule: “ROW” goes to Fuel", "filed ROW 1 under Fuel"]);
+it("reads as sentences", () => {
+  expect(say({ entity_type: "briefs", field_name: "chosen_opening", new_value: "x", label: "Condo books" })).toEqual(["Dana chose Condo books"]);
+  expect(say({ entity_type: "plans", field_name: "price", old_value: "149", new_value: "99", label: "Condo books" })).toEqual(["Dana changed the price of Condo books from $149 to $99"]);
+  expect(say({ entity_type: "briefs", field_name: "weights", old_value: JSON.stringify(FIRST_WEIGHTS), new_value: JSON.stringify({ ...FIRST_WEIGHTS, room: 45 }) })).toEqual(["Dana changed what matters: room 20 to 45"]);
+  expect(say({ entity_type: "memberships", entity_id: "u2", field_name: "role", old_value: "member", new_value: "admin" })).toEqual(["Dana changed sam@example.com from member to admin"]);
+  expect(say({ entity_type: "findings", action: "created", source: "helper", actor_id: null, actor_name: "Your helper", label: "Rival raised its price" })).toEqual(["Your helper found: Rival raised its price"]);
 });
-
-test("item changes keep their values and cents", () => {
-  const change = (field_name: string, old_value: string, new_value: string, change = "a") => e(change, "cash_items", "changed", { label: "Van", field_name, old_value, new_value });
-  expect(said(change("expected_on", "2027-01-05", "2027-01-12"))).toEqual(["moved Van from Jan 5, 2027 to Jan 12, 2027"]);
-  expect(said(change("amount", "9007199254740993.10", "5.00", "b"), change("category_id", "c1", "c2", "b"))).toEqual(["changed Van: amount from $9,007,199,254,740,993.10 to $5, category"]);
+it("leaves out entries that only repeat another", () => expect(say({ entity_type: "runs", field_name: "state", new_value: "working", label: "build" }, { entity_type: "plans", field_name: "features" })).toEqual([]));
+it("still reads entries from the first version of this site", () => expect(say({ entity_type: "cash_items", action: "created", label: "Van repair" })).toEqual(["Dana created cash items, Van repair"]));
+it("offers one undo for one press, and only for your own changes", () => {
+  const both = [{ field_name: "asked", new_value: "4", change_id: CHANGE, label: "A" }, { field_name: "said_yes", new_value: "2", change_id: CHANGE, label: "A" }].map(e);
+  expect(tell(both, team, ME).map(t => t.undo)).toEqual([null, CHANGE]);
+  expect(tell(both.map(b => ({ ...b, actor_id: "u2" })), team, ME).every(t => t.undo === null)).toBe(true);
+  expect(tell(both.map(b => ({ ...b, source: "helper" })), team, ME).every(t => t.undo === null)).toBe(true);
 });
-
-test("older entries without a change id still read as before", () => {
-  expect(said(e(null, "businesses", "changed", { field_name: "reserve_amount", old_value: "8000.00", new_value: "30000.00" }), e(null, "memberships", "removed", { entity_id: "u2" }), e(null, "opening_balances", "created", { new_value: '{"amount": -12.30, "as_of": "2027-01-04"}' })))
-    .toEqual(["changed the reserve from $8,000 to $30,000", "removed vic@example.com", "set opening cash to −$12.30 as of Jan 4, 2027"]);
-});
+it("does not offer to undo people or keys", () => expect(tell([e({ entity_type: "helper_keys", action: "created", change_id: CHANGE, label: "Key 1" })], team, ME)[0].undo).toBeNull());

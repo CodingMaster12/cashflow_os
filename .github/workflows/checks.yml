@@ -20,11 +20,11 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - name: Demo in a browser
+      - name: Public pages in a browser
         run: |
           npx next start -p 3000 &
           timeout 60 bash -c 'until curl -sf localhost:3000 > /dev/null; do sleep 1; done'
-          npx playwright test demo --trace off
+          npx playwright test public --trace off
   api:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -49,7 +49,7 @@ jobs:
         working-directory: services/api
       - run: npm ci && npm run build && npx playwright install --with-deps chromium
         working-directory: apps/web
-      - name: Sign up, invite, reset a password
+      - name: Accounts, all six stages, and the helper
         run: |
           # Not through `uv run`: it holds uv's cache lock, and the clean-up step then waits for it until it fails.
           (cd services/api && .venv/bin/uvicorn app.main:app --port 8000) &

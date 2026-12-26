@@ -12,8 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Canvas engine carried over from the approved mockup; not React code.
-    "src/landing/*.js",
+    // The drawing engine: plain WebGL, not React code.
+    "src/art/*.js",
     "src/lib/api-types.ts",
   ]),
 ]);

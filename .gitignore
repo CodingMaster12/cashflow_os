@@ -11,3 +11,6 @@ playwright-report/
 .mypy_cache/
 .ruff_cache/
 .pytest_cache/
+# What the helper takes and sends (tools/landfall.py)
+work.json
+results.json

@@ -13,18 +13,18 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 from starlette.exceptions import HTTPException
 
-from app.api import book, businesses, records, team
+from app.api import helper, stages, team, workspaces
 from app.core.config import settings
 from app.core.db import engine
 from app.core.errors import DATABASE, STATES, Problem
 
 MAX_BODY = 64 * 1024
-MAX_IMPORT = 4 * 1024 * 1024  # Vercel itself stops at 4.5 MB.
-log = logging.getLogger("cashflow")
+MAX_RESULTS = 1024 * 1024  # What the helper found in one go.
+log = logging.getLogger("landfall")
 
 
 class JsonLines(logging.Formatter):
-    """One JSON object per line. Never bodies, tokens, emails or amounts."""
+    """One JSON object per line. Never bodies, tokens, emails or keys."""
     def format(self, r: logging.LogRecord) -> str:
         extra = {k: getattr(r, k) for k in ("request_id", "method", "route", "status", "ms", "error") if hasattr(r, k)}
         return json.dumps({"level": r.levelname.lower(), "msg": r.getMessage(), **extra})
@@ -42,11 +42,9 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     yield
 
 
-app = FastAPI(title="CashFlow OS API", version="0.1.0", lifespan=lifespan, openapi_url=None)  # Only our own site calls this, so no public docs page.
-app.include_router(businesses.router)
-app.include_router(team.router)
-app.include_router(book.router)
-app.include_router(records.router)
+app = FastAPI(title="Landfall API", version="1.0.0", lifespan=lifespan, openapi_url=None)  # Only our own site calls this, so no public docs page.
+for part in (workspaces, team, stages, helper):
+    app.include_router(part.router)
 
 
 def problem(request: Request, status: int, code: str, message: str, fields: dict[str, str] | None = None) -> JSONResponse:
@@ -62,7 +60,7 @@ async def around(request: Request, call_next: Callable[[Request], Awaitable[Resp
     request.state.id = given if re.fullmatch(r"[\w-]{8,64}", given) else uuid4().hex
     began = time.perf_counter()
     length = request.headers.get("content-length", "")
-    most = MAX_IMPORT if re.search(r"/imports(/preview)?$", request.url.path) else MAX_BODY
+    most = MAX_RESULTS if request.url.path.endswith("/results") else MAX_BODY
     if "transfer-encoding" in request.headers or (length and (not length.isdigit() or int(length) > most)):
         response: Response = problem(request, 413, "too_large", "That request is too large.")
     else:
