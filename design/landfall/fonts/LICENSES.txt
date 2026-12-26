@@ -1,0 +1,4 @@
+Sofia Sans and Sofia Sans Extra Condensed: Copyright The Sofia Sans Project Authors. SIL Open Font License 1.1.
+Literata: Copyright The Literata Project Authors. SIL Open Font License 1.1.
+Licence text: https://openfontlicense.org
+Files are the Latin subsets served by Google Fonts.
