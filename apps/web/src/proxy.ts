@@ -20,7 +20,7 @@ export async function proxy(request: NextRequest) {
   ].join("; ");
 
   const { pathname, search } = request.nextUrl, isPrivate = PRIVATE.test(pathname), needsAccounts = isPrivate || SIGNED_OUT_ONLY.test(pathname);
-  if (needsAccounts && !accountsOn()) return NextResponse.redirect(new URL("/demo/overview", request.url));
+  if (needsAccounts && !accountsOn()) return NextResponse.redirect(new URL("/chart", request.url));
   const { token, cookies } = needsAccounts ? await checkSession(request) : { token: null, cookies: [] };
 
   const headers = new Headers(request.headers);
@@ -35,7 +35,7 @@ export async function proxy(request: NextRequest) {
     to.searchParams.set("next", pathname + search);
     response = NextResponse.redirect(to);
   } else if (token && !isPrivate) {
-    response = NextResponse.redirect(new URL("/app/overview", request.url));
+    response = NextResponse.redirect(new URL("/app", request.url));
   }
   for (const c of cookies) response.headers.append("Set-Cookie", c);
   response.headers.set("Content-Security-Policy", policy);

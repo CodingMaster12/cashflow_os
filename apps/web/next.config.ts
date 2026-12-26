@@ -3,12 +3,13 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // A bank file of 10,000 rows is about 2 MB once read. Vercel stops anything over 4.5 MB.
-  experimental: { serverActions: { bodySizeLimit: "4mb" } },
-  turbopack: {
-    root: path.resolve(__dirname),
-    rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
-  },
+  turbopack: { root: path.resolve(__dirname) },
+  // Addresses from the first version of this site.
+  redirects: async () => [
+    { source: "/demo/:path*", destination: "/chart", permanent: false },
+    { source: "/app/audit-log", destination: "/app/history", permanent: false },
+    ...["overview", "forecast", "transactions", "cash-items", "scenarios", "insights", "imports"].map(s => ({ source: `/app/${s}`, destination: "/app", permanent: false })),
+  ],
   async headers() {
     return [{
       source: "/:path*",

@@ -17,9 +17,10 @@ def forbidden(message: str = "Your role does not allow this.") -> Problem:
 
 # Rules the database enforces, in words a person can act on.
 DATABASE = {
-    "last_owner": Problem(409, "last_owner", "A business needs at least one owner. Make someone else an owner first."),
+    "last_owner": Problem(409, "last_owner", "A workspace needs at least one owner. Make someone else an owner first."),
     "invite_unusable": Problem(410, "invite_unusable", "This invite has expired, was cancelled or has already been used."),
     "invite_wrong_email": Problem(403, "invite_wrong_email", "This invite was sent to a different email address."),
+    "people_only": Problem(403, "people_only", "Only a person with the right role can decide this."),
 }
 
 # Other rules it enforces, by SQLSTATE.

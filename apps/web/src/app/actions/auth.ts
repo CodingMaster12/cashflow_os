@@ -24,7 +24,7 @@ export async function signUp(_: FormState, f: FormData): Promise<FormState> {
   const email = text(f, "email"), password = String(f.get("password") ?? ""), name = text(f, "name").slice(0, 80);
   const fields: Record<string, string> = {};
   if (!name) fields.name = "Enter your name.";
-  if (!EMAIL.test(email)) fields.email = "Enter an email address, like you@company.ca.";
+  if (!EMAIL.test(email)) fields.email = "Enter an email address, like you@example.com.";
   const bad = passwordProblem(password);
   if (bad) fields.password = bad;
   if (Object.keys(fields).length) return { fields };
@@ -62,7 +62,7 @@ export async function logIn(_: FormState, f: FormData): Promise<FormState> {
 
 export async function forgot(_: FormState, f: FormData): Promise<FormState> {
   const email = text(f, "email");
-  if (!EMAIL.test(email)) return { fields: { email: "Enter an email address, like you@company.ca." } };
+  if (!EMAIL.test(email)) return { fields: { email: "Enter an email address, like you@example.com." } };
   const { error } = await auth().emailOtp.sendVerificationOtp({ email, type: "forget-password" });
   return error ? { error: explain(error) } : { sent: email };
 }
@@ -77,13 +77,13 @@ export async function resetPassword(_: FormState, f: FormData): Promise<FormStat
   const { error } = await auth().emailOtp.resetPassword({ email, otp, password });
   if (error) return { error: error.code === "weak_password" ? explain(error) : wrongCode(error) };
   const again = await auth().signIn.email({ email, password });
-  redirect(again.error ? "/login" : "/app/overview");
+  redirect(again.error ? "/login" : "/app");
 }
 
 export async function logOut() {
   await auth().signOut();
   const jar = await cookies();
   // If the service could not be reached, this browser is still logged out.
-  for (const { name } of jar.getAll()) if (name === "biz" || name.startsWith("__Secure-neon-auth")) jar.set(name, "", { path: "/", maxAge: 0, secure: name !== "biz", httpOnly: true });
+  for (const { name } of jar.getAll()) if (name === "workspace" || name.startsWith("__Secure-neon-auth")) jar.set(name, "", { path: "/", maxAge: 0, secure: name !== "workspace", httpOnly: true });
   redirect("/login");
 }

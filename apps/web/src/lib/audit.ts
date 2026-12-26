@@ -1,93 +1,64 @@
-import type { AuditEvent } from "./api";
-import { showDay } from "./dates";
-import { showMoney } from "./money";
-import { DAYS, INDUSTRIES, MONTHS, PROVINCES, ZONES } from "./options";
+import { CRITERIA, dollars, title } from "./stages";
+import type { AuditEvent, Member } from "./types";
 
-const NAMES: Record<string, string> = {
-  name: "the business name", industry: "the trade", province: "the province", timezone: "the time zone", currency: "the currency",
-  week_start_day: "the start of the week", fiscal_year_start_month: "the start of the fiscal year", reserve_amount: "the reserve",
-};
-const LISTS: Record<string, Record<string, string>> = { industry: INDUSTRIES, province: PROVINCES, timezone: ZONES, week_start_day: DAYS, fiscal_year_start_month: MONTHS };
-const show = (field: string, v: string | null) => (v === null ? "nothing" : field.endsWith("_amount") ? showMoney(v) : LISTS[field]?.[v] ?? v);
-type Row = Record<string, string | null>;
-/** Money inside a stored row must stay text, so quote it before parsing. */
-const row = (v: string | null): Row => JSON.parse((v ?? "{}").replace(/("(?:\w+_)?amount": )(-?[\d.]+)/g, '$1"$2"'));
-const cash = (v: string | null | undefined) => showMoney(v ?? "0.00"), size = (v: string | null | undefined) => cash(v?.replace("-", ""));
-const day = (v: string | null | undefined) => (v ? showDay(v) : "no date");
+type Row = Record<string, unknown>;
+const row = (v: string | null): Row => JSON.parse(v ?? "{}") as Row;
+const LIMITS: Record<string, string> = { weekly_search: "the weekly search", build_alone: "building without asking" };
+const RUNS: Record<string, string> = { research: "a search", identify: "a look for openings", evaluate: "a re-score", strategize: "a plan", build: "a build", optimize: "a check for fixes" };
 
-/** What changed on a cash item, one phrase per field. Fields missing here are named without their values. */
-const ITEM: Record<string, (from: string | null, to: string | null) => string> = {
-  amount: (a, b) => `amount from ${cash(a)} to ${cash(b)}`, expected_on: (a, b) => `date from ${day(a)} to ${day(b)}`, status: (a, b) => `status from ${a} to ${b}`, title: (a, b) => `name from ${a} to ${b}`, confidence: (a, b) => `confidence from ${a} to ${b}`,
-  due_on: (_, b) => (b ? `due date to ${day(b)}` : "removed the due date"), issued_on: (_, b) => (b ? `issue date to ${day(b)}` : "removed the issue date"), repeat_until: (_, b) => (b ? `end date to ${day(b)}` : "removed the end date"),
-};
-const SCENARIO: Record<string, string> = { delay_days: "when invoices are paid", percents: "the percentages", extras: "the added items", reserve_amount: "the reserve" };
-
-export type Names = { person: (id: string) => string; category: (id: string | null | undefined) => string };
-/** Reads after a name: "Dana" + "added Furnace". Null means the entry only repeats what another one says. */
-function one(e: AuditEvent, { person, category }: Names): string | null {
-  const f = e.field_name ?? "", it = e.label, n = row(e.action === "created" ? e.new_value : null), o = row(e.action === "removed" ? e.old_value : null);
+/** Reads after a name: "Dana" + "chose Club treasurer’s handover". Null means another entry already says it. */
+function one(e: AuditEvent, person: (id: string) => string): string | null {
+  const f = e.field_name ?? "", it = e.label, to = e.new_value, n = row(e.action === "created" ? to : null), on = to === "true";
   switch (`${e.entity_type}.${e.action}`) {
-    case "businesses.created": return `set up ${n.name}`;
-    case "businesses.changed": return `changed ${NAMES[f] ?? f} from ${show(f, e.old_value)} to ${show(f, e.new_value)}`;
-    case "opening_balances.created": return `set opening cash to ${cash(n.amount)} as of ${day(n.as_of)}`;
+    case "businesses.created": return `opened this workspace, ${n.name}`;
+    case "businesses.changed": return f === "name" ? `renamed the workspace from ${e.old_value} to ${to}` : `changed ${f.replace(/_/g, " ")}`;
     case "memberships.created": return `joined as ${n.role}`;
-    case "memberships.changed": return `changed ${person(e.entity_id)} from ${e.old_value} to ${e.new_value}`;
+    case "memberships.changed": return `changed ${person(e.entity_id)} from ${e.old_value} to ${to}`;
     case "memberships.removed": return e.entity_id === e.actor_id ? "left" : `removed ${person(e.entity_id)}`;
     case "invites.created": return `invited ${n.email} as ${n.role}`;
     case "invites.changed": return f === "revoked_at" ? "cancelled an invite" : "accepted an invite";
-    case "categories.created": return `added the category ${it}`;
-    case "categories.changed": return `${e.new_value === "true" ? "brought back" : "hid"} the category ${it}`;
-    case "categories.removed": return `removed the category ${it}`;
-    case "category_rules.created": return `made a rule: “${it}” goes to ${category(n.category_id)}`;
-    case "category_rules.changed": return f === "enabled" ? `turned ${e.new_value === "true" ? "on" : "off"} the rule for “${it}”` : `changed the rule for “${it}” to ${category(e.new_value)}`;
-    case "category_rules.removed": return `removed the rule for “${it}”`;
-    case "import_batches.created": return `imported ${n.accepted_count} ${n.accepted_count === "1" || Number(n.accepted_count) === 1 ? "row" : "rows"} from ${it}`;
-    case "import_batches.removed": return `removed ${it} and its rows`;
-    case "transactions.created": return `added ${it}, ${cash(n.amount)} on ${day(n.day)}`;
-    case "transactions.removed": return `removed ${it}, ${cash(o.amount)} on ${day(o.day)}`;
-    case "transaction_overrides.created": return [String(n.excluded) === "true" && `left ${it} out of the forecast`, n.category_id && `filed ${it} under ${category(n.category_id)}`].filter(Boolean).join(" and ") || null;
-    case "transaction_overrides.changed": return f === "excluded" ? (e.new_value === "true" ? `left ${it} out of the forecast` : `counted ${it} in the forecast again`) : f === "category_id" ? (e.new_value ? `filed ${it} under ${category(e.new_value)}` : `put ${it} back in its first category`) : null;
-    case "transaction_overrides.removed": return `reset ${it} to its original values`;
-    case "cash_items.created": return `added ${it}, ${cash(n.amount)} ${n.direction} on ${day(n.expected_on)}`;
-    case "cash_items.removed": return `removed ${it}`;
-    case "cash_item_payments.created": return `recorded ${size(n.amount)} for ${it}`;
-    case "cash_item_payments.removed": return `took back the ${size(o.amount)} payment on ${it}`;
-    case "scenarios.created": return `created scenario ${it}`;
-    case "scenarios.changed": return f === "name" ? `renamed scenario ${e.old_value} to ${e.new_value}` : f === "removed_at" ? `${e.new_value ? "deleted" : "brought back"} scenario ${it}` : `changed ${SCENARIO[f] ?? f} in ${it}`;
-    case "scenarios.removed": return `removed scenario ${it}`;
-    case "forecast_snapshots.created": return `saved version ${n.version} of ${it}`;
-    case "forecast_snapshots.removed": return `removed version ${o.version} of ${it}`;
-    case "review_notes.created": return "saved a review note";
-    case "review_notes.removed": return "removed a review note";
-    default: return `${e.action} ${e.entity_type.replace(/_/g, " ")}`;
+    case "helper_keys.created": return `made a helper key, ${it}`;
+    case "helper_keys.changed": return `turned off the helper key ${it}`;
+    case "briefs.created": return "said where to look";
+    case "briefs.changed":
+      if (f === "chosen_opening") return to ? `chose ${it}` : "took back the choice of what to build";
+      if (f === "weights") { const a = row(e.old_value), b = row(to); return `changed what matters: ${CRITERIA.filter(([k]) => a[k] !== b[k]).map(([k, name]) => `${name.toLowerCase()} ${a[k]} to ${b[k]}`).join(", ")}`; }
+      if (f === "monthly_limit") return `set the most to spend to ${dollars(Number(to))} a month`;
+      return LIMITS[f] ? `turned ${on ? "on" : "off"} ${LIMITS[f]}` : `changed where to look: ${f}`;
+    case "openings.created": return `found an opening, ${it}`;
+    case "openings.changed": return f === "dropped" ? `${on ? "dropped" : "brought back"} ${it}` : f === "asked" ? `asked ${to} people about ${it}` : f === "said_yes" ? `counted ${to} who would pay for ${it}` : f === "scores" ? `re-scored ${it}` : null;
+    case "findings.created": return `found: ${it}`;
+    case "findings.changed": return `${on ? "marked as wrong" : "took back the wrong mark"}: ${it}`;
+    case "plans.created": return `wrote a plan for ${it}`;
+    case "plans.changed":
+      if (f === "price_agreed_at") return to ? `agreed the price of ${it}` : `took back the price of ${it}`;
+      if (f === "live_agreed_at") return to ? `agreed to put ${it} live` : `took back the yes to put ${it} live`;
+      if (f === "price") return `changed the price of ${it} from ${dollars(Number(e.old_value))} to ${dollars(Number(to))}`;
+      return f === "preview_url" ? `sent a new preview of ${it}` : null;
+    case "fixes.created": return `proposed a fix: ${it}`;
+    case "fixes.changed": return f === "done_at" ? `put a fix live: ${it}` : to === "yes" ? `agreed to a fix: ${it}` : to === "later" ? `left a fix for later: ${it}` : `took back the answer on a fix: ${it}`;
+    case "runs.created": return `asked for ${RUNS[it] ?? "work"}`;
+    case "runs.changed": return f !== "state" ? null : to === "done" ? `finished ${RUNS[it] ?? "work"}` : to === "failed" ? `could not finish ${RUNS[it] ?? "work"}` : to === "cancelled" ? `cancelled ${RUNS[it] ?? "work"}` : null;
+    // Entries from the cash forecast this product used to be.
+    default: return `${e.action} ${e.entity_type.replace(/_/g, " ")}${it ? `, ${it}` : ""}`;
   }
 }
 
-export type Told = { id: number; who: string; text: string; reason: string; at: string };
-/** One press of a button can write many entries. They read as one or two lines, newest first, and the raw entries stay in the export. */
-export function tell(events: AuditEvent[], names: Names): Told[] {
+const UNDOABLE = new Set(["briefs", "openings", "findings", "plans", "fixes"]);
+export type Told = { id: number; who: string; text: string; at: string; helper: boolean; reason: string; undo: string | null };
+
+/** One press of a button can write many entries. They read as a few lines, newest first. */
+export function tell(events: AuditEvent[], team: Member[], me: string): Told[] {
+  const person = (id: string) => { const m = team.find(t => t.user_id === id); return m ? m.name || m.email : "a former teammate"; };
   const out: Told[] = [];
-  for (let i = 0; i < events.length; ) {
-    const first = events[i], group = [first];
-    while (first.change_id && events[i + group.length]?.change_id === first.change_id) group.push(events[i + group.length]);
+  for (let i = 0; i < events.length;) {
+    const group = [events[i]];
+    while (group[0].change_id && events[i + group.length]?.change_id === group[0].change_id) group.push(events[i + group.length]);
     i += group.length;
-    const add = (e: AuditEvent, text: string | null) => { if (text) out.push({ id: e.id, who: e.actor_name, text, reason: e.reason, at: e.created_at }); };
-    const paid = group.some(e => e.entity_type === "cash_item_payments"), items = group.filter(e => e.entity_type === "cash_items" && e.action === "changed" && !(paid && e.field_name === "status"));
-    const filed = group.filter(e => e.entity_type === "transaction_overrides"), many = new Set(filed.map(e => e.entity_id)).size > 1, ruled = group.some(e => e.entity_type === "category_rules");
-    // The row someone opened is written first. The rest were filled in by its rule.
-    const main = filed.at(-1)?.entity_id;
-    for (const e of group) {
-      if (paid && e.entity_type === "transactions") continue;
-      if (items.includes(e)) { if (e === items[0]) add(e, items.length === 1 && e.field_name === "expected_on" ? `moved ${e.label} from ${day(e.old_value)} to ${day(e.new_value)}` : `changed ${e.label}: ${items.map(x => ITEM[x.field_name ?? ""]?.(x.old_value, x.new_value) ?? (x.field_name ?? "").replace(/_id$|_/g, " ").trim()).join(", ")}`); continue; }
-      if (e.entity_type === "cash_items" && e.action === "changed") continue;
-      if (many && ruled && e.entity_type === "transaction_overrides" && e.entity_id !== main) { if (e === filed[0]) { const n = new Set(filed.map(x => x.entity_id)).size - 1; add(e, `filed ${n} matching ${n === 1 ? "row" : "rows"}`); } continue; }
-      add(e, one(e, names));
-    }
+    const mine = group.every(e => e.actor_id === me && e.source === "app" && ((UNDOABLE.has(e.entity_type) && e.action === "changed") || (e.entity_type === "runs" && e.action === "created")));
+    const lines = group.flatMap(e => { const text = one(e, person); return text ? [{ e, text }] : []; });
+    lines.forEach(({ e, text }, n) => out.push({ id: e.id, who: e.actor_name, text, at: e.created_at, helper: e.source === "helper", reason: e.reason, undo: mine && n === lines.length - 1 ? e.change_id : null }));
   }
   return out;
 }
-/** Turns the lists the API sends into names. */
-export const namesFrom = (team: { user_id: string; name: string; email: string }[], categories: { id: string; name: string }[]): Names => ({
-  person: id => { const m = team.find(t => t.user_id === id); return m ? m.name || m.email : "a former teammate"; },
-  category: id => categories.find(c => c.id === id)?.name ?? "a category",
-});
+export const sentence = (t: Told) => title(`${t.who} ${t.text}`);

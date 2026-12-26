@@ -17,7 +17,7 @@ from sqlalchemy import create_engine, make_url, text
 from app.core import auth
 from app.core.config import migration_url, settings
 
-NAME = f"cashflow_test_{os.getpid()}"
+NAME = f"landfall_test_{os.getpid()}"
 OWNER = make_url(migration_url())
 KEY = Ed25519PrivateKey.generate()
 
@@ -61,13 +61,13 @@ class Person:
     def __call__(self, method: str, path: str, body: object = None):  # type: ignore[no-untyped-def]
         return self.client.request(method, path, json=body, headers=self.headers)
 
-    def start(self, **over: object) -> str:
-        r = self("POST", "/auth/businesses", {"name": "North Air", "industry": "hvac", "reserve_amount": "8000.00", "opening": {"amount": "24000.00", "as_of": "2026-01-05"}, **over})
+    def start(self, name: str = "Quiet Harbour") -> str:
+        r = self("POST", "/workspaces", {"name": name, "brief": {"fields": ["fin", "edu", "act"], "hours": "2_to_5", "budget": "nothing"}})
         assert r.status_code == 201, r.text
         return str(r.json()["id"])
 
-    def join(self, boss: "Person", biz: str, role: str) -> "Person":
-        link = boss("POST", f"/businesses/{biz}/invites", {"email": self.email, "role": role}).json()["link"]
+    def join(self, boss: "Person", here: str, role: str) -> "Person":
+        link = boss("POST", f"/workspaces/{here}/invites", {"email": self.email, "role": role}).json()["link"]
         assert self("POST", "/invites/accept", {"token": link.rsplit("/", 1)[1]}).status_code == 200
         return self
 
@@ -75,3 +75,43 @@ class Person:
 @pytest.fixture
 def person(client: TestClient):  # type: ignore[no-untyped-def]
     return lambda name="Sam": Person(client, name)
+
+
+class Desk:
+    """A workspace, the person who owns it, and the helper working for it."""
+    def __init__(self, boss: Person) -> None:
+        self.boss, self.id, self.client = boss, boss.start(), boss.client
+        self.key = self("POST", "/helper-keys", {})["key"]
+
+    def __call__(self, method: str = "GET", path: str = "", body: object = None, who: Person | None = None, ok: bool = True):  # type: ignore[no-untyped-def]
+        r = (who or self.boss)(method, f"/workspaces/{self.id}{path}", body)
+        if not ok:
+            return r.status_code, r.json()["error"]["code"]
+        assert r.status_code < 300, r.text
+        return r.json() if r.content else None
+
+    def helper(self, path: str, body: object = None, key: str | None = None):  # type: ignore[no-untyped-def]
+        return self.client.post(f"/helper{path}", json=body, headers={"authorization": f"Bearer {key or self.key}"})
+
+    def take(self) -> dict:  # type: ignore[type-arg]
+        r = self.helper("/next")
+        assert r.status_code == 200, r.text
+        return r.json()  # type: ignore[no-any-return]
+
+    def send(self, run: str, **results: object):  # type: ignore[no-untyped-def]
+        return self.helper(f"/runs/{run}/results", {"summary": "Done.", **results})
+
+    def opening(self, title: str = "Club treasurer’s handover") -> dict:  # type: ignore[type-arg]
+        return next(o for o in self()["openings"] if o["title"] == title)
+
+    def agreed(self) -> str:
+        """An opening that has been chosen and priced, with its build waiting."""
+        a = str(self.opening()["id"])
+        self("POST", f"/openings/{a}/choose")
+        self("PUT", f"/openings/{a}/price", {"price": 149, "agree": True})
+        return a
+
+
+@pytest.fixture
+def desk(person) -> Desk:  # type: ignore[no-untyped-def]
+    return Desk(person("Dana"))

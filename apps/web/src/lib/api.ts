@@ -2,19 +2,8 @@ import "server-only";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
-import type { components } from "./api-types";
 import { TOKEN_HEADER } from "./auth";
-
-type S = components["schemas"];
-export type Business = S["BusinessOut"];
-export type Me = S["MeOut"];
-export type Member = S["MemberOut"];
-export type Invite = S["InviteOut"];
-export type InviteCreated = S["InviteCreated"];
-export type InvitePreview = S["InvitePreview"];
-export type Opening = S["OpeningOut"];
-export type AuditEvent = S["AuditOut"];
-export type AuditPage = S["AuditPage"];
+import type { Me, Workspace } from "./types";
 
 export class ApiError extends Error {
   constructor(readonly status: number, readonly code: string, message: string, readonly fields: Record<string, string> = {}, readonly requestId = "") { super(message); }
@@ -45,11 +34,18 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
 
 export const getMe = cache(() => api<Me>("/me"));
 
-/** The business on screen: the last one chosen, if this person still belongs to it. */
-export const getBusiness = cache(async () => {
-  const me = await getMe();
-  if (!me.businesses.length) redirect("/onboarding");
-  const chosen = (await cookies()).get("biz")?.value;
-  const ref = me.businesses.find(b => b.id === chosen) ?? me.businesses[0];
-  return { me, biz: await api<Business>(`/businesses/${ref.id}`) };
+/** The workspace on screen: the last one chosen, if this person still belongs to it. */
+export const getRef = cache(async () => {
+  const me = await getMe(), chosen = (await cookies()).get("workspace")?.value;
+  return { me, ref: me.workspaces.find(w => w.id === chosen) ?? me.workspaces[0] };
+});
+
+export type Ready = Workspace & { brief: NonNullable<Workspace["brief"]> };
+export const getWorkspace = cache(async (): Promise<{ me: Me; w: Ready }> => {
+  const { me, ref } = await getRef();
+  if (!ref) redirect("/onboarding");
+  const w = await api<Workspace>(`/workspaces/${ref.id}`);
+  // Set up before Landfall existed, or never finished.
+  if (!w.brief) redirect("/onboarding");
+  return { me, w: w as Ready };
 });

@@ -17,7 +17,7 @@ const mail = createTransport({ host: SMTP_HOST, port: Number(SMTP_PORT), secure:
 const SUBJECT = { "email-verification": "Verify your email", "forget-password": "Reset your password" };
 
 const options = {
-  appName: "CashFlow OS",
+  appName: "Landfall",
   baseURL: origin,
   basePath: pathname,
   secret: AUTH_SECRET,
@@ -33,7 +33,7 @@ const options = {
     emailOTP({
       overrideDefaultEmailVerification: true,
       sendVerificationOTP: async ({ email, otp, type }) => {
-        await mail.sendMail({ from: "CashFlow OS <auth@cashflow.local>", to: email, subject: SUBJECT[type] ?? "Your code", text: `Your code is ${otp}. It works for 5 minutes.` });
+        await mail.sendMail({ from: "Landfall <auth@landfall.local>", to: email, subject: SUBJECT[type] ?? "Your code", text: `Your code is ${otp}. It works for 5 minutes.` });
       },
     }),
     jwt({
