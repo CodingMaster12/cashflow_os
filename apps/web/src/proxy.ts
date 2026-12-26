@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { accountsOn } from "@/lib/accounts";
+import { mainAddress } from "@/lib/address";
 import { checkSession, TOKEN_HEADER } from "@/lib/auth";
 
 const PRIVATE = /^\/(app|onboarding|invite)(\/|$)/;
@@ -7,6 +8,8 @@ const SIGNED_OUT_ONLY = /^\/(login|signup|forgot)$/;
 
 /** Runs before every page: checks the session, guards private pages, sets the script policy. */
 export async function proxy(request: NextRequest) {
+  const main = mainAddress(request.url, request.headers.get("host"));
+  if (main) return NextResponse.redirect(main);
   const dev = process.env.NODE_ENV === "development";
   const nonce = btoa(crypto.randomUUID());
   const policy = [
